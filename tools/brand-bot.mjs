@@ -8,9 +8,12 @@ import os from "node:os";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const ACCENT = "#2ee6c5", BG = "#050507";
+const ACCENT = "#7aa2f7", BG = "#050507";
 const font = (f) => pathToFileURL(path.join(root, "tools", "brand-fonts", f)).href;
-const mark = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 64 64"><path d="M16 47V17l16 20 16-20v30" fill="none" stroke="${ACCENT}" stroke-width="6.5" stroke-linejoin="miter" stroke-miterlimit="4"/></svg>`;
+const INK = "#111418", PAPER = "#F5F6F3", BLUE = "#2B63D9";
+const MPATH = "M17 46V29a7.5 7.5 0 0 1 15 0v17M32 29a7.5 7.5 0 0 1 15 0v17";
+const mark = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="${INK}"/><path d="${MPATH}" fill="none" stroke="${PAPER}" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="49.5" cy="14" r="4.2" fill="${BLUE}"/></svg>`;
+const glyph = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 64 64"><path d="${MPATH}" fill="none" stroke="${PAPER}" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="49.5" cy="14" r="4.2" fill="${BLUE}"/></svg>`;
 
 const A = ACCENT;
 const icon = (inner) => `<svg width="120" height="120" viewBox="0 0 64 64" fill="none" stroke="${A}" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter">${inner}</svg>`;
@@ -24,7 +27,7 @@ const html = `<!doctype html><meta charset="utf-8"><style>
 @font-face{font-family:"Onest";src:url("${font("Onest.woff2")}") format("woff2");font-weight:100 900}
 *{box-sizing:border-box;margin:0;padding:0}
 body{width:1280px;height:720px;overflow:hidden;color:#f3f3f5;font-family:"Onest",sans-serif;position:relative;
- background:radial-gradient(50% 70% at 50% 40%, ${A}2b, transparent 70%),${BG}}
+ background:radial-gradient(50% 70% at 50% 40%, #2B63D940, transparent 70%),${BG}}
 .u{font-family:"Unbounded","Onest",sans-serif;font-weight:500;letter-spacing:-.035em}
 .top{position:absolute;left:0;right:0;top:92px;display:flex;flex-direction:column;align-items:center;gap:26px}
 .top .name{font-size:64px}
