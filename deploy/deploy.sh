@@ -15,6 +15,20 @@ rm -rf out/404 out/404.html
 
 caddy validate --config deploy/Caddyfile --adapter caddyfile
 
+# Never drop a live site: a host served now (for example iiko.mirelli.eu, added by hand to /etc/caddy/Caddyfile)
+# must still be served after this deploy. Move such a block to /etc/caddy/sites/<project>.caddy and deploy again.
+if [ -f /etc/caddy/Caddyfile ]; then
+  live_hosts=$(caddy adapt --config /etc/caddy/Caddyfile --adapter caddyfile 2>/dev/null | node tools/caddy-hosts.mjs || true)
+  new_hosts=$(caddy adapt --config deploy/Caddyfile --adapter caddyfile 2>/dev/null | node tools/caddy-hosts.mjs)
+  dropped=$(comm -23 <(printf '%s\n' "$live_hosts") <(printf '%s\n' "$new_hosts") | sed '/^$/d')
+  if [ -n "$dropped" ]; then
+    echo "deploy stopped: the new Caddyfile would stop serving:" >&2
+    echo "$dropped" | sed 's/^/  /' >&2
+    echo "Put those sites in /etc/caddy/sites/<project>.caddy, then run deploy again." >&2
+    exit 1
+  fi
+fi
+
 rel="$ROOT/releases/$(date +%Y%m%d-%H%M%S)-$(git rev-parse --short HEAD)"
 mkdir -p "$rel"
 cp -a out "$rel/site"
