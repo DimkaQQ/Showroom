@@ -21,6 +21,10 @@ const icon = (id) => {
   return `<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,${encodeURIComponent(svg)}">`;
 };
 
+// "Created by Mirelli Studio" badge in the studio's icon style; injected into every demo and links to the studio site.
+const badge = (id) => `<a class="mirelli-by" href="https://mirelli.eu/?utm_source=demo&amp;utm_medium=badge&amp;utm_campaign=${id}" target="_blank" rel="noopener" aria-label="Created by Mirelli Studio"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#111418"/><path d="M17 46V29a7.5 7.5 0 0 1 15 0v17M32 29a7.5 7.5 0 0 1 15 0v17" fill="none" stroke="#F5F6F3" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="49.5" cy="14" r="4.2" fill="#2B63D9"/></svg><span>Created by <b>Mirelli Studio</b></span></a><style>.mirelli-by{position:fixed;left:14px;bottom:14px;z-index:2147483000;display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 14px 0 7px;border-radius:14px;background:#111418;border:1px solid rgba(245,246,243,.16);box-shadow:0 8px 24px rgba(0,0,0,.35);color:#c9ccd1;font:500 12.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;letter-spacing:0}.mirelli-by b{color:#F5F6F3;font-weight:600}.mirelli-by:hover{border-color:#2B63D9}.mirelli-by:focus-visible{outline:2px solid #2B63D9;outline-offset:2px}@media(max-width:520px){.mirelli-by{left:10px;bottom:calc(80px + env(safe-area-inset-bottom,0px));height:36px;font-size:12px}.mirelli-by span{display:none}.mirelli-by{padding:0 5px}}</style>`;
+const withBadge = (html, id) => (html.includes("mirelli-by") ? html : html.replace(/<\/body>/i, () => badge(id) + "</body>"));
+
 const only = process.argv.slice(2);
 for (const f of readdirSync(src).filter((n) => n.endsWith(".html"))) {
   const id = f.replace(/\.html$/, "");
@@ -41,6 +45,19 @@ for (const f of readdirSync(src).filter((n) => n.endsWith(".html"))) {
     .replace(/<link rel="preconnect"[^>]*fonts\.g[^>]*>(<link rel="preconnect"[^>]*>)?\s*/g, "")
     .replace(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/, () => `<style>\n${fontCss}</style>`);
   mkdirSync(outDir, { recursive: true });
-  writeFileSync(join(outDir, "index.html"), withFonts);
+  writeFileSync(join(outDir, "index.html"), withBadge(withFonts, id));
   console.log("built demos/" + id + "/index.html", withFonts.length, "bytes");
+}
+
+// Pages that are not built from demo-src (hand-made folders) get the same badge.
+if (!only.length) {
+  const built = new Set(readdirSync(src).filter((n) => n.endsWith(".html")).map((n) => n.replace(/\.html$/, "")));
+  for (const id of readdirSync(join(root, "demos"), { withFileTypes: true }).filter((d) => d.isDirectory() && !built.has(d.name)).map((d) => d.name)) {
+    const f = join(root, "demos", id, "index.html");
+    try {
+      const h = readFileSync(f, "utf8");
+      const n = withBadge(h, id);
+      if (n !== h) { writeFileSync(f, n); console.log("badge added to demos/" + id + "/index.html"); }
+    } catch { /* no index.html */ }
+  }
 }
