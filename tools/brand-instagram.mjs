@@ -8,9 +8,12 @@ import os from "node:os";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const A = "#2ee6c5", BG = "#050507";
+const A = "#7aa2f7", BG = "#050507";
 const font = (f) => pathToFileURL(path.join(root, "tools", "brand-fonts", f)).href;
-const mark = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 64 64"><path d="M16 47V17l16 20 16-20v30" fill="none" stroke="${A}" stroke-width="6.5" stroke-linejoin="miter" stroke-miterlimit="4"/></svg>`;
+const INK = "#111418", PAPER = "#F5F6F3", BLUE = "#2B63D9";
+const MPATH = "M17 46V29a7.5 7.5 0 0 1 15 0v17M32 29a7.5 7.5 0 0 1 15 0v17";
+const mark = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="${INK}"/><path d="${MPATH}" fill="none" stroke="${PAPER}" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="49.5" cy="14" r="4.2" fill="${BLUE}"/></svg>`;
+const glyph = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 64 64"><path d="${MPATH}" fill="none" stroke="${PAPER}" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="49.5" cy="14" r="4.2" fill="${BLUE}"/></svg>`;
 const ic = (inner) => `<svg width="150" height="150" viewBox="0 0 64 64" fill="none" stroke="${A}" stroke-width="3.2" stroke-linecap="square">${inner}</svg>`;
 const web = ic('<rect x="8" y="12" width="48" height="40"/><path d="M8 24h48"/><path d="M15 18h2M21 18h2"/><path d="M16 34h20M16 42h12"/><rect x="40" y="32" width="10" height="12"/>');
 const bot = ic('<rect x="12" y="20" width="40" height="30"/><path d="M32 20v-8"/><rect x="29" y="8" width="6" height="4"/><path d="M22 32v4M42 32v4"/><path d="M24 43h16"/><path d="M6 30v10M58 30v10"/>');
@@ -20,7 +23,7 @@ const css = `
 @font-face{font-family:"Unbounded";src:url("${font("Unbounded.woff2")}") format("woff2");font-weight:200 900}
 @font-face{font-family:"Onest";src:url("${font("Onest.woff2")}") format("woff2");font-weight:100 900}
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1080px;height:1350px;overflow:hidden;color:#f3f3f5;font-family:"Onest",sans-serif;position:relative;background:radial-gradient(60% 45% at 50% 38%, ${A}26, transparent 70%),${BG}}
+body{width:1080px;height:1350px;overflow:hidden;color:#f3f3f5;font-family:"Onest",sans-serif;position:relative;background:radial-gradient(60% 45% at 50% 38%, #2B63D933, transparent 70%),${BG}}
 .u{font-family:"Unbounded","Onest",sans-serif;font-weight:500;letter-spacing:-.035em}
 .top{position:absolute;left:84px;top:84px;display:flex;align-items:center;gap:16px;font-size:30px;color:#c8c8d0}
 .foot{position:absolute;left:84px;right:84px;bottom:84px;display:flex;justify-content:space-between;font-size:28px;color:#8b8b95}

@@ -7,13 +7,13 @@ import os from "node:os";
 import { pathToFileURL } from "node:url";
 const { chromium } = createRequire(import.meta.url)("playwright");
 
-const ACCENT = "#2ee6c5", PANEL = "#0c0c11", N = 48, S = 512;
+const PANEL = "#111418", N = 48, S = 512;
 const dir = path.join(os.tmpdir(), "mirelli-brand", "frames");
 rmSync(dir, { recursive: true, force: true });
 mkdirSync(dir, { recursive: true });
 const html = path.join(os.tmpdir(), "mirelli-brand", "anim.html");
 writeFileSync(html, `<!doctype html><meta charset="utf-8"><style>*{margin:0}body{width:${S}px;height:${S}px;background:${PANEL};display:grid;place-items:center;overflow:hidden}</style>
-<svg width="${S}" height="${S}" viewBox="0 0 64 64"><path id="m" d="M16 47V17l16 20 16-20v30" fill="none" stroke="${ACCENT}" stroke-width="6.5" stroke-linejoin="miter" stroke-miterlimit="4"/></svg>`);
+<svg width="${S}" height="${S}" viewBox="-14 -14 92 92"><path id="m" d="M17 46V29a7.5 7.5 0 0 1 15 0v17M32 29a7.5 7.5 0 0 1 15 0v17" fill="none" stroke="#F5F6F3" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="49.5" cy="14" r="4.2" fill="#2B63D9"/></svg>`);
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: S, height: S } });
 await p.goto(pathToFileURL(html).href);
