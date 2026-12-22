@@ -5,20 +5,6 @@ import { useEffect } from "react";
 const $ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
 const $$ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<T>(s));
 
-function splitChars(node: HTMLElement): HTMLElement[] {
-  if (node.dataset.split) return $$(".ch", node);
-  node.dataset.split = "1";
-  const text = node.textContent || "";
-  node.textContent = "";
-  return Array.from(text).map((c) => {
-    const s = document.createElement("span");
-    s.className = "ch";
-    s.textContent = c === " " ? " " : c;
-    node.appendChild(s);
-    return s;
-  });
-}
-
 // The motion layer. The page is complete without it (server-rendered text, plain grid layouts), and it only starts
 // when the visitor has not asked for reduced motion. GSAP is loaded on demand.
 export function Fx() {
@@ -56,45 +42,12 @@ export function Fx() {
             onUpdate: (self) => { bar?.classList.toggle("solid", self.scroll() > 80); bar?.classList.toggle("hide", self.direction === 1 && self.scroll() > 600); },
           });
 
-          // Hero: split-letter headline, scrambling keyword
-          const chars = $$("#h1 .split").flatMap(splitChars);
-          gsap.set(chars, { yPercent: 115 });
-          gsap.to(chars, { yPercent: 0, duration: 1.1, ease: "expo.out", stagger: 0.028, delay: 0.15 });
-          gsap.from(".hero .lead, .hero .cta, .hero .hero-stats", { y: 28, opacity: 0.1, duration: 1, ease: "expo.out", delay: 0.9, stagger: 0.12 });
-          gsap.from(".fl", { y: 80, opacity: 0, rotate: () => gsap.utils.random(-8, 8), duration: 1.4, ease: "expo.out", delay: 0.5, stagger: 0.12 });
+          // Hero: the text settles first, then the product rises into view
+          gsap.from("#h1, .hero .lead, .hero .cta", { y: 28, opacity: 0.1, duration: 0.9, ease: "expo.out", stagger: 0.09 });
+          gsap.from(".hero-vis img", { y: (i: number) => 60 + i * 70, opacity: 0.1, duration: 1.3, ease: "expo.out", delay: 0.25, stagger: 0.12 });
 
-          const rot = $("#rot");
-          if (rot) {
-            const words = (rot.dataset.words || "").split("|").filter(Boolean);
-            let wi = 0;
-            const GL = "!<>-_/[]{}=+*^?#";
-            const scramble = (to: string) => {
-              const from = rot.textContent || "", len = Math.max(from.length, to.length), o = { p: 0 };
-              gsap.to(o, {
-                p: 1, duration: 0.9, ease: "none",
-                onUpdate: () => { let s = ""; for (let i = 0; i < len; i++) { const k = i / len; s += o.p > k + 0.15 ? (to[i] || "") : (i < to.length ? GL[(Math.random() * GL.length) | 0] : ""); } rot.textContent = s; },
-                onComplete: () => { rot.textContent = to; },
-              });
-            };
-            if (words.length > 1) gsap.delayedCall(2.4, function loop() { wi = (wi + 1) % words.length; scramble(words[wi]); gsap.delayedCall(2.6, loop); });
-          }
-
-          // Hero: spotlight, grid drift and depth parallax with the pointer
-          const hero = $("#top");
-          const spot = $("#spot");
-          const fl = $$(".fl");
-          const depth = [28, 46, 70, 18];
-          if (hero && spot && fl.length) {
-            const qx = fl.map((n) => gsap.quickTo(n, "x", { duration: 0.9, ease: "power3" }));
-            const qy = fl.map((n) => gsap.quickTo(n, "y", { duration: 0.9, ease: "power3" }));
-            on(hero, "pointermove", ((e: PointerEvent) => {
-              const r = hero.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
-              spot.style.setProperty("--mx", e.clientX - r.left + "px");
-              spot.style.setProperty("--my", e.clientY - r.top + "px");
-              fl.forEach((_, i) => { qx[i](-nx * depth[i % depth.length]); qy[i](-ny * depth[i % depth.length]); });
-            }) as EventListener, { passive: true });
-            gsap.to("#grid", { y: 120, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
-          }
+          // Product screens slide up a little inside their tiles as they enter: shows that the picture continues below
+          $$(".dir-vis img").forEach((n) => gsap.from(n, { y: 90, ease: "none", scrollTrigger: { trigger: n.closest(".dir"), start: "top bottom", end: "top 25%", scrub: 0.6 } }));
 
           // Magnetic controls
           $$(".mag").forEach((b) => {

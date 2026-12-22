@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { projects, siteConfig } from "@/lib/data";
 import { hybrid } from "@/lib/hybrid";
+import { demoUrl } from "@/lib/demo-url";
 import { pathFor, type Lang } from "@/lib/i18n";
 import { translations } from "@/lib/translations";
 
@@ -47,18 +48,18 @@ export function Wizard({ lang }: { lang: Lang }) {
   useEffect(() => { if (step > 0) title.current?.focus({ preventScroll: true }); }, [step]);
 
   const demo = type !== null && TYPES[type].demo ? projects.find((p) => p.id === TYPES[type].demo) : undefined;
-  const demoUrl = demo ? `https://${demo.subdomain}.${siteConfig.domain}` : "";
+  const demoHref = demo ? demoUrl(demo.id, lang) : "";
 
   const brief = useMemo(() => {
     const lines: [string, string][] = [];
     if (type !== null) lines.push([b.kBusiness, b.types[type]]);
     lines.push([b.kNeeds, [...mods].sort((x, y) => x - y).map((i) => b.mods[i]).join(", ") || b.tbd]);
-    if (demo) lines.push([b.kClosest, `${demo.name} (${demoUrl})`]);
+    if (demo) lines.push([b.kClosest, `${demo.name} (${demoHref})`]);
     if (langs.trim()) lines.push([b.kLang, langs.trim()]);
     if (notes.trim()) lines.push([b.kNotes, notes.trim()]);
     if (reach.trim()) lines.push([b.kReach, reach.trim()]);
     return [b.briefHead, ...lines.map(([k, v]) => `${k}: ${v}`)].join("\n");
-  }, [b, type, mods, notes, langs, reach, demo, demoUrl]);
+  }, [b, type, mods, notes, langs, reach, demo, demoHref]);
 
   const pick = (i: number) => {
     setType(i);
@@ -114,7 +115,7 @@ export function Wizard({ lang }: { lang: Lang }) {
       </div>
       <div className="wz-bar" aria-hidden="true"><b style={{ width: `${pct}%` }} /></div>
 
-      <div className="blueprint" aria-label={b.blueprint}>
+      {type !== null && <div className="blueprint" aria-label={b.blueprint}>
         <div className="bp-shot">
           {demo ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -125,7 +126,7 @@ export function Wizard({ lang }: { lang: Lang }) {
           <span className="scan" aria-hidden="true" />
         </div>
         <div className="bp-info">
-          <p className="bp-name">{type !== null ? b.types[type] : b.blueprint}</p>
+          <p className="bp-name">{b.types[type]}</p>
           <p className="bp-count">{mods.length} {b.modsWord}</p>
           <ul className="bp-tiles">
             {[...mods].sort((x, y) => x - y).map((i) => (
@@ -133,7 +134,7 @@ export function Wizard({ lang }: { lang: Lang }) {
             ))}
           </ul>
         </div>
-      </div>
+      </div>}
 
       {step === 0 && (
         <div className="wz-step" key="s0">

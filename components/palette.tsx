@@ -4,7 +4,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { projects, siteConfig } from "@/lib/data";
 import { hybrid } from "@/lib/hybrid";
 import { pricingText } from "@/lib/pricing-text";
-import type { Lang } from "@/lib/i18n";
+import { homeText } from "@/lib/home-text";
+import { demoUrl } from "@/lib/demo-url";
+import { pathFor, type Lang } from "@/lib/i18n";
 import { translations } from "@/lib/translations";
 
 type Item = { label: string; hint: string; run: () => void };
@@ -13,6 +15,7 @@ type Item = { label: string; hint: string; run: () => void };
 export function Palette({ lang }: { lang: Lang }) {
   const p = hybrid[lang].pal;
   const t = translations[lang];
+  const h = homeText[lang];
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
@@ -22,14 +25,15 @@ export function Palette({ lang }: { lang: Lang }) {
   const items = useMemo<Item[]>(() => {
     const reduce = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
     const to = (id: string) => () => document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-    const sections: [string, string][] = [[pricingText[lang].cases.title, "work"], [t.nav.services, "services"], [pricingText[lang].nav, "pricing"], [p.builder, "build"], [t.nav.process, "process"], [t.nav.contact, "contact"]];
+    const sections: [string, string][] = [[h.nav.work, "work"], [h.nav.custom, "services"], [h.nav.process, "process"], [h.nav.faq, "faq"], [h.cta, "contact"]];
     const a: Item[] = sections.map(([label, id]) => ({ label: `${p.go} ${label}`, hint: "", run: to(id) }));
-    projects.forEach((pr, i) => a.push({ label: `${p.project}: ${pr.name}`, hint: t.showroom.projects[i].tagline, run: to(pr.id) }));
-    projects.forEach((pr) => a.push({ label: `${p.openDemo}: ${pr.name}`, hint: `${pr.subdomain}.${siteConfig.domain}`, run: () => window.open(`https://${pr.subdomain}.${siteConfig.domain}`, "_blank", "noopener") }));
+    a.push({ label: pricingText[lang].nav, hint: "", run: () => location.assign(`${pathFor(lang)}price/`) });
+    projects.forEach((pr, i) => a.push({ label: `${p.project}: ${pr.name}`, hint: t.showroom.projects[i].tagline, run: () => location.assign(`${pathFor(lang)}work/${pr.id}/`) }));
+    projects.forEach((pr) => a.push({ label: `${p.openDemo}: ${pr.name}`, hint: `${pr.subdomain}.${siteConfig.domain}`, run: () => window.open(demoUrl(pr.id, lang), "_blank", "noopener") }));
     a.push({ label: p.copyEmail, hint: siteConfig.email, run: () => { navigator.clipboard?.writeText(siteConfig.email).catch(() => {}); to("contact")(); } });
     if (siteConfig.telegramBot) a.push({ label: p.openTg, hint: "t.me", run: () => window.open(`${siteConfig.telegramBot}?start=${lang}`, "_blank", "noopener") });
     return a;
-  }, [p, t, lang]);
+  }, [p, t, h, lang]);
 
   const shown = useMemo(() => {
     const s = q.trim().toLowerCase();

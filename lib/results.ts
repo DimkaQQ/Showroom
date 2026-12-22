@@ -5,7 +5,6 @@ import type { Lang } from "./i18n";
 // Only add a result the client has confirmed. A project without an entry simply shows no result line.
 // Any language without its own line falls back to English.
 type R = Partial<Record<Lang, string>>;
-const eur = (s: string): R => ({ en: s, de: s, fr: s, sk: s, cs: s });
 
 export const results: Record<string, R> = {
   garage: {
@@ -70,15 +69,5 @@ export const results: Record<string, R> = {
     sk: "Približne o 70 % menej času manažéra na základné zaškolenie.",
     cs: "Přibližně o 70 % méně času manažera na základní zaškolení.",
     kk: "Басшының негізгі оқытуға кететін уақыты шамамен 70%-ға азайды.",
-  },
-  // An estimate, not a client result: compares the builder with building a bot from scratch.
-  botfactory: {
-    ...eur("Typically saves about €500-1,000 per bot compared with building it from scratch (estimate)."),
-    de: "Spart typischerweise etwa 500-1.000 € pro Bot gegenüber einer Entwicklung von Grund auf (Schätzung).",
-    fr: "Économise en général environ 500-1 000 € par bot par rapport à un développement sur mesure (estimation).",
-    sk: "Typicky ušetrí približne 500-1 000 € na bota oproti vývoju od nuly (odhad).",
-    cs: "Typicky ušetří přibližně 500-1 000 € na bota oproti vývoji od nuly (odhad).",
-    ru: "В среднем экономит около 250-500 тыс. ₸ на каждом боте по сравнению с разработкой с нуля (оценка).",
-    kk: "Нөлден әзірлеумен салыстырғанда әр ботқа шамамен 250-500 мың ₸ үнемдейді (бағалау).",
   },
 };

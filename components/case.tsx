@@ -1,6 +1,8 @@
 import { Logo } from "@/components/logo";
 import { LangMenu } from "@/components/lang-menu";
 import { projects, siteConfig } from "@/lib/data";
+import { results } from "@/lib/results";
+import { demoUrl, shotOf } from "@/lib/demo-url";
 import { cases } from "@/lib/cases";
 import { translations } from "@/lib/translations";
 import { pathFor, locales, langName, type Lang } from "@/lib/i18n";
@@ -11,7 +13,8 @@ export function CasePage({ lang, slug }: { lang: Lang; slug: string }) {
   const i = projects.findIndex((p) => p.id === slug);
   const p = projects[i];
   const c = cases[slug][lang];
-  const demo = `https://${p.subdomain}.${siteConfig.domain}`;
+  const demo = demoUrl(p.id, lang);
+  const result = results[slug]?.[lang] ?? results[slug]?.en;
   const others = projects.filter((x) => x.id !== slug);
 
   return (
@@ -26,10 +29,11 @@ export function CasePage({ lang, slug }: { lang: Lang; slug: string }) {
       <p className="case-meta">{t.showroom.projects[i].tagline}, {p.year}</p>
       <h1>{p.name}</h1>
       <p className="case-lead">{c.lead}</p>
+      {result && <p className="case-result">{result}</p>}
 
       <div className="case-shot">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/shots/${slug}.webp`} width={1200} height={750} alt={`${p.name}: ${t.showroom.projects[i].tagline}`} decoding="async" />
+        <img src={shotOf(slug, lang)} width={1200} height={750} alt={`${p.name}: ${t.showroom.projects[i].tagline}`} decoding="async" />
       </div>
 
       <section>

@@ -4,10 +4,11 @@ import { cases } from "./cases";
 import { niches, nicheUi } from "./niches";
 import { locales, defaultLang, ogLocale, pathFor, hreflangs, type Lang } from "./i18n";
 import { translations } from "./translations";
+import { homeText } from "./home-text";
 
 export const abs = (path: string) => new URL(path, siteConfig.url).toString();
 
-// "home", "privacy" or "work/<project id>"
+// "home", "privacy", "price" or "work/<project id>"
 export type Page = string;
 const sub = (page: Page) => (page === "home" ? "" : `${page}/`);
 export const urlOf = (lang: Lang, page: Page) => abs(pathFor(lang) + sub(page));
@@ -22,6 +23,7 @@ const fit = (str: string, max: number, dots = false) => {
 function textFor(lang: Lang, page: Page) {
   const tr = translations[lang];
   if (page === "privacy") return { ...tr.meta, title: tr.privacy.metaTitle, description: tr.privacy.metaDescription };
+  if (page === "price") return { ...tr.meta, title: homeText[lang].price.title, description: homeText[lang].price.description };
   if (page.startsWith("work/")) {
     const c = cases[page.slice(5)]?.[lang];
     if (c) return { ...tr.meta, title: fit(c.title, 65), description: fit(c.description, 160, true) };
@@ -151,7 +153,7 @@ export function jsonLdFor(lang: Lang) {
       },
       {
         "@type": "FAQPage",
-        mainEntity: t.faq.items.map((f) => ({
+        mainEntity: homeText[lang].faq.items.map((f) => ({
           "@type": "Question",
           name: f.q,
           acceptedAnswer: { "@type": "Answer", text: f.a },

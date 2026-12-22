@@ -36,8 +36,8 @@ export const fr: Translations = {
     tryOn: "Retour au défilement",
     projects: [
       {
-        tagline: "Système intelligent pour garages",
-        description: "Une réservation qui associe un poste, un mécanicien et les pièces en stock, un tableau d'ordres en direct, l'accord du client sur les travaux supplémentaires via un lien SMS, le contrôle du stock et une vue propriétaire avec journal.",
+        tagline: "Réservation et planning pour garages, cliniques et salons",
+        description: "Le client réserve seul, les rappels partent automatiquement et une liste d'attente comble les annulations. Démo pour garage, clinique et salon.",
       },
       {
         tagline: "Planning intelligent pour cliniques",
@@ -78,9 +78,8 @@ export const fr: Translations = {
           "Plateforme de négoce B2B de carburants pour les terminaux européens, de Rotterdam à Trieste. Référence de prix en direct, place de marché P2P pour gazole, essence et kérosène, calculateur de coût livré et paiements Stripe.",
       },
       {
-        tagline: "Gestion de restaurant",
-        description:
-          "Système de gestion de restaurant : tableau de commandes en direct avec vue cuisine, gestion du menu et des clients, planning du personnel, points de fidélité et analyses multi-établissements.",
+        tagline: "Commande sur téléphone, cuisine et recettes",
+        description: "Le client commande et paie sur son téléphone, la cuisine reçoit le bon aussitôt et le patron suit la recette. Démo avec le nom de votre restaurant.",
       },
       {
         tagline: "Intégration du personnel et RH",
@@ -88,9 +87,8 @@ export const fr: Translations = {
           "Plateforme RH en PWA pour le personnel de restauration. Intégration ludique avec XP et certificats, discussion de groupe assistée par IA et listes de contrôle de service quotidiennes.",
       },
       {
-        tagline: "Créateur de bots Telegram",
-        description:
-          "Constructeur visuel de bots Telegram par blocs, livré sous forme de Mini App. Glissez messages d'accueil, boutons et blocs de livraison, puis publiez un bot en ligne en quelques minutes.",
+        tagline: "Boutique, formation et club dans Telegram",
+        description: "Vendez des produits, animez un cours et un club payant dans Telegram et gérez tout depuis un seul espace. Démo avec le nom de votre marque.",
       },
     ],
   },
@@ -216,63 +214,6 @@ export const fr: Translations = {
     contactCta: "Parler d'un projet similaire",
     other: "Autres réalisations",
     sample: "La démo fonctionne avec des données d'exemple.",
-  },
-  faq: {
-    title: "Questions et réponses",
-    items: [
-      {
-        q: "Que fait Mirelli Studio ?",
-        a: "Mirelli Studio aide les entreprises du monde entier avec le logiciel dont elles ont réellement besoin : un site qui apporte des demandes, la réservation en ligne et les commandes, un système simple à la place d'Excel, des liens entre les outils que vous utilisez déjà, des bots Telegram, ainsi que l'hébergement et le support pour que tout fonctionne. Vous avez un seul interlocuteur, du premier échange jusqu'au système final documenté.",
-      },
-      {
-        q: "Quels produits ont déjà été créés ?",
-        a: "Douze produits, chacun avec une démo en ligne sur des données d'exemple : un système intelligent pour garages, un planning intelligent pour cliniques, un système de coworking avec accès aux portes, un ERP de distribution de carburant, une place de marché B2B de négoce de carburant, un système de gestion de restaurant, la gestion des stocks et des achats de restauration, une application d'intégration du personnel, une place de marché de location de voitures entre particuliers, une plateforme de formation au trading avec simulateur, un planificateur de lancement par IA et un créateur de bots Telegram.",
-      },
-      {
-        q: "Quelles technologies utilisez-vous ?",
-        a: "TypeScript, React et Next.js côté interface ; Python avec FastAPI, Node.js et PostgreSQL côté serveur ; Redis, Docker et Linux pour l'infrastructure ; Stripe pour les paiements et l'API Bot de Telegram pour les bots. Le choix suit le projet, et non l'inverse.",
-      },
-      {
-        q: "Pouvez-vous créer un bot ou une Mini App Telegram ?",
-        a: "Oui. BotFactory, l'un des douze produits, est un créateur visuel de bots Telegram livré sous forme de Mini App, avec paiements, entonnoir de vente et tableau de bord des acheteurs. Les bots pour la vente, le support, les formations et les communautés font partie du cœur de l'offre.",
-      },
-      {
-        q: "Comment se déroule un projet ?",
-        a: "En quatre étapes : cadrage avec périmètre et estimation écrits, conception avec prototypes cliquables, réalisation avec un logiciel fonctionnel sur une URL de préproduction chaque semaine, puis lancement et suivi avec supervision et documentation. Vous voyez le produit grandir au lieu de lire des rapports d'avancement.",
-      },
-      {
-        q: "Signe-t-on un contrat ?",
-        a: "Comme vous préférez : un contrat, ou un simple accord écrit qui précise ce qui est réalisé, pour quand et à quel prix. Dans les deux cas, le périmètre et le prix sont fixés par écrit avant le début du travail, et nous échangeons directement, sans service commercial entre nous.",
-      },
-      {
-        q: "Dois-je m'y connaître en informatique ?",
-        a: "Non. Décrivez le problème avec vos mots : ce qui prend trop de temps, ce que demandent vos clients, ce que vous faites à la main aujourd'hui. Nous expliquons les options simplement et proposons la plus simple qui règle le problème.",
-      },
-      {
-        q: "Où le logiciel est-il hébergé et comment les données sont-elles traitées ?",
-        a: "Ce site et ses démos fonctionnent sur des serveurs rapides et fiables et n'utilisent ni cookies, ni outil d'analyse, ni requêtes vers des tiers. Pour les projets clients, nous hébergeons le système, le gardons en ligne en permanence et le concevons dans une logique de minimisation des données, avec une documentation pour que vous ne soyez jamais prisonnier.",
-      },
-      {
-        q: "Combien coûte un projet ?",
-        a: "Cela dépend du périmètre. Après un court échange de cadrage, vous recevez une estimation écrite à périmètre fixe : vous savez donc ce que vous obtenez et ce que cela coûte avant tout développement.",
-      },
-      {
-        q: "Quels systèmes peuvent être créés ou intégrés ?",
-        a: "ERP et outils internes, plateformes SaaS, places de marché, portails clients, applications mobile-first et PWA, bots et Mini Apps Telegram, intégrations de paiement et d'API, et automatisation autour des systèmes que vous utilisez déjà. Si un processus métier repose sur un logiciel, Mirelli Studio peut le créer, le relier à vos outils existants ou le remplacer. Si un sujet sort des points forts du studio, vous en serez informé avant d'investir quoi que ce soit.",
-      },
-      {
-        q: "Les clients reviennent-ils ?",
-        a: "Oui. Nous avons travaillé avec plus de 100 clients, et chacun d'eux est revenu avec une nouvelle idée.",
-      },
-      {
-        q: "Dans quelles langues travaillez-vous ?",
-        a: "En anglais et en russe. Ce site est disponible en anglais, russe, kazakh, allemand, français, slovaque et tchèque.",
-      },
-      {
-        q: "Mirelli Studio est-il la même chose que Studio Mirelli ?",
-        a: "Non. Mirelli Studio (mirelli.eu) est un studio de logiciels et de sites web : systèmes de réservation, systèmes de gestion, sites web et bots Telegram. Il n'a aucun lien avec Studio Mirelli (studiomirelli.com), une boutique de vêtements en ligne, ni avec d'autres entreprises au nom proche.",
-      },
-    ],
   },
   privacy: {
     metaTitle: "Confidentialité – Mirelli Studio",
