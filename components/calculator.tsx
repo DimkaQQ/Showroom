@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import pricing from "@/lib/pricing.json";
 import { calcText } from "@/lib/calc-text";
-import type { Lang } from "@/lib/i18n";
+import { pathFor, type Lang } from "@/lib/i18n";
 
 // Typical tasks per sector (indexes into calcText.tasks). Presets only pre-tick; everything stays editable.
 const PRESETS: number[][] = [[1, 2, 3, 5, 6], [0, 1, 4, 7], [1, 3, 5, 6], [1, 2, 3, 7], []];
@@ -88,10 +88,10 @@ export function Calculator({ lang, cur, money }: { lang: Lang; cur: string; mone
             <div><p className="calc-k">{c.outHoursFree}</p><p className="calc-v acc">{Math.round(back)}</p></div>
           </div>
           <p className="calc-note">
-            {c.compare} {money.format(pa)} – {money.format(pb)}.
-            {m1 > 0 && <> {c.payback} {m1 === m2 ? m1 : `${m1}–${m2}`} {c.months}.</>}
+            {c.compare} {money.format(pa)} - {money.format(pb)}.
+            {m1 > 0 && <> {c.payback} {m1 === m2 ? m1 : `${m1}-${m2}`} {c.months}.</>}
           </p>
-          <p className="pr-cta"><a className="btn btn-primary" href="#build">{c.cta}</a></p>
+          <p className="pr-cta"><a className="btn btn-primary" href={`${pathFor(lang)}#contact`}>{c.cta}</a></p>
         </>
       ) : (
         <p className="calc-note calc-empty">{c.empty}</p>

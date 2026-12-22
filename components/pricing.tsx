@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import pricing from "@/lib/pricing.json";
 import { pricingText } from "@/lib/pricing-text";
 import { Calculator } from "@/components/calculator";
-import type { Lang } from "@/lib/i18n";
+import { pathFor, type Lang } from "@/lib/i18n";
 
 type Region = "cis" | "intl";
 const SYMBOL: Record<string, string> = { KZT: "₸", RUB: "₽", EUR: "€", USD: "$" };
@@ -54,7 +54,7 @@ export function Pricing({ lang }: { lang: Lang }) {
     <section className="sec pricing" id="pricing" aria-labelledby="pricing-h">
       <div className="wrap">
         <div className="head">
-          <h2 id="pricing-h">{t.title}</h2>
+          <h1 id="pricing-h">{t.title}</h1>
           <p className="sub">{t.sub}</p>
         </div>
 
@@ -95,7 +95,7 @@ export function Pricing({ lang }: { lang: Lang }) {
         )}
 
         <p className="pr-foot">{t.note}</p>
-        <p className="pr-cta"><a className="btn btn-primary" href="#build">{t.cta}</a></p>
+        <p className="pr-cta"><a className="btn btn-primary" href={`${pathFor(lang)}#contact`}>{t.cta}</a></p>
 
         <Calculator lang={lang} cur={cur} money={money} />
       </div>

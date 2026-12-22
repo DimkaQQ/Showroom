@@ -41,8 +41,8 @@ const en = {
     tryOn: "Back to scrolling",
     projects: [
       {
-        tagline: "Smart car-service system",
-        description: "Booking that matches a bay, a mechanic and parts in stock, a live job board, customer approval of extra work from an SMS link, stock control and an owner view with an audit log.",
+        tagline: "Booking and schedule for services, clinics and salons",
+        description: "Clients book themselves, reminders go out on their own and a waiting list fills cancelled slots. Try the live demo as a car service, clinic or salon.",
       },
       {
         tagline: "Smart scheduling for clinics",
@@ -83,9 +83,8 @@ const en = {
           "B2B fuel trading platform for European terminals from Rotterdam to Trieste. Live price reference, P2P marketplace for diesel, gasoline and jet fuel, delivery-cost calculator and Stripe payments.",
       },
       {
-        tagline: "Restaurant operations",
-        description:
-          "Restaurant operating system: live order board with kitchen view, menu and guest management, staff scheduling, loyalty points and multi-venue analytics.",
+        tagline: "Ordering from the phone, kitchen and revenue",
+        description: "Guests order and pay on their phone, the kitchen gets the ticket at once and the owner sees revenue all day. Try the live demo with your restaurant's name.",
       },
       {
         tagline: "Staff onboarding & HR",
@@ -93,9 +92,8 @@ const en = {
           "PWA-based HR platform for restaurant staff. Gamified onboarding with XP and certificates, AI-assisted group chat and daily shift checklists.",
       },
       {
-        tagline: "Telegram bot builder",
-        description:
-          "Visual block-based Telegram bot constructor delivered as a Mini App. Drag welcome messages, buttons and delivery blocks, then publish a live bot in minutes.",
+        tagline: "A shop, a course and a club in Telegram",
+        description: "Sell goods, run a course and a paid club inside Telegram, and manage it all from one workspace. Live demo with your brand name.",
       },
     ],
   },
@@ -222,63 +220,6 @@ const en = {
     other: "More projects",
     sample: "The demo runs on sample data.",
   },
-  faq: {
-    title: "Frequently asked questions",
-    items: [
-      {
-        q: "What does Mirelli Studio do?",
-        a: "Mirelli Studio helps businesses around the world with the software they actually need: a website that brings enquiries, online booking and orders, a simple system instead of Excel, connections between the tools you already use, Telegram bots, and the hosting and support to keep it all running. You deal with one person, from the first conversation to the finished, documented system.",
-      },
-      {
-        q: "What kinds of products have you built?",
-        a: "Twelve products, each with a live demo on sample data: a smart car-service system, smart scheduling for clinics, a coworking system with door access, a fuel-distribution ERP, a B2B fuel trading marketplace, a restaurant operating system, restaurant inventory and purchasing, an employee onboarding app, a peer-to-peer car rental marketplace, a trading education platform with a simulator, an AI launch planner and a Telegram bot builder.",
-      },
-      {
-        q: "Which technologies do you use?",
-        a: "TypeScript, React and Next.js on the front end; Python with FastAPI, Node.js and PostgreSQL on the back end; Redis, Docker and Linux for infrastructure; Stripe for payments and the Telegram Bot API for bots. The choice follows the project, not the other way round.",
-      },
-      {
-        q: "Can you build a Telegram bot or Mini App?",
-        a: "Yes. BotFactory, one of the twelve products, is a visual Telegram bot builder delivered as a Mini App, with payments, a sales funnel and a buyers dashboard. Bots for sales, support, courses and communities are a core service.",
-      },
-      {
-        q: "How does a project run?",
-        a: "Four steps: discovery with a written scope and estimate, design with clickable prototypes, build with working software on a staging URL every week, then launch and support with monitoring and documentation. You see the product grow instead of reading status reports.",
-      },
-      {
-        q: "Do we sign a contract?",
-        a: "Whatever is easier for you: a contract, or a simple written agreement that states what is built, by when and for what price. Either way, scope and price are fixed in writing before any work starts, and we deal person to person, with no sales department in between.",
-      },
-      {
-        q: "Do I need to understand IT?",
-        a: "No. Describe the problem in your own words: what takes too much time, what customers ask for, what you do by hand today. We explain the options in plain language and propose the simplest one that solves it.",
-      },
-      {
-        q: "Where is the software hosted and how is data handled?",
-        a: "This site and its demos run on fast, reliable servers and use no cookies, analytics or third-party requests. For client projects we host the system, keep it online around the clock and design it around data minimisation, with documentation so you are never locked in.",
-      },
-      {
-        q: "How much does a project cost?",
-        a: "It depends on scope. After a short first conversation you receive a written estimate with a fixed scope, so you know what you get and what it costs before anything is built.",
-      },
-      {
-        q: "What kinds of systems can you build or work with?",
-        a: "ERP and internal tools, SaaS platforms, marketplaces, customer portals, mobile-first apps and PWAs, Telegram bots and Mini Apps, payment and API integrations, and automation around the systems you already run. If a business process runs on software, Mirelli Studio can build it, connect it to your existing tools, or replace it. If something is outside the studio's strengths, you will hear so before you spend anything.",
-      },
-      {
-        q: "Do clients come back?",
-        a: "Yes. We have worked with more than 100 clients, and every one of them has come back with a new idea.",
-      },
-      {
-        q: "Which languages do you work in?",
-        a: "English and Russian. This site is available in English, Russian, Kazakh, German, French, Slovak and Czech.",
-      },
-      {
-        q: "Is Mirelli Studio the same as Studio Mirelli?",
-        a: "No. Mirelli Studio (mirelli.eu) is a software and website studio: booking systems, business systems, websites and Telegram bots. It is not connected to Studio Mirelli (studiomirelli.com), an online clothing shop, or to other businesses with a similar name.",
-      },
-    ],
-  },
   privacy: {
     metaTitle: "Privacy — Mirelli Studio",
     metaDescription: "What this website and its demos do with your data: no cookies, no analytics, no third-party requests.",
@@ -360,8 +301,8 @@ const ru: Translations = {
     tryOn: "Вернуть прокрутку",
     projects: [
       {
-        tagline: "Умная система для автосервиса",
-        description: "Запись, которая подбирает пост, мастера и проверяет детали на складе, живая доска работ, согласование доп. работ клиентом по ссылке из SMS, контроль склада и панель владельца с журналом действий.",
+        tagline: "Запись и расписание для сервисов, клиник и салонов",
+        description: "Клиент записывается сам, напоминания уходят без администратора, а лист ожидания заполняет отменённое время. Демо для автосервиса, клиники и салона.",
       },
       {
         tagline: "Умное расписание для клиник",
@@ -402,9 +343,8 @@ const ru: Translations = {
           "B2B-платформа торговли топливом для европейских терминалов от Роттердама до Триеста. Котировки в реальном времени, P2P-маркетплейс дизеля, бензина и авиатоплива, калькулятор доставки и оплата через Stripe.",
       },
       {
-        tagline: "Операции ресторана",
-        description:
-          "Операционная система ресторана: живая доска заказов с видом кухни, меню и гости, расписание персонала, баллы лояльности и аналитика по заведениям.",
+        tagline: "Заказ с телефона, кухня и выручка",
+        description: "Гость заказывает и платит с телефона, кухня сразу видит заказ, а владелец видит выручку в течение дня. Попробуйте демо с названием своего ресторана.",
       },
       {
         tagline: "HR и онбординг персонала",
@@ -412,9 +352,8 @@ const ru: Translations = {
           "PWA-платформа для сотрудников ресторана. Геймифицированный онбординг с XP и сертификатами, чат с ИИ и ежедневные чек-листы смены.",
       },
       {
-        tagline: "Конструктор Telegram-ботов",
-        description:
-          "Визуальный блочный конструктор Telegram-ботов в формате Mini App. Соберите приветствие, кнопки и выдачу и опубликуйте живого бота за минуты.",
+        tagline: "Магазин, обучение и клуб в Telegram",
+        description: "Продавайте товары, ведите курс и платный клуб внутри Telegram и управляйте всем из одного кабинета. Демо с названием вашего бренда.",
       },
     ],
   },
@@ -540,63 +479,6 @@ const ru: Translations = {
     contactCta: "Обсудить похожий проект",
     other: "Другие работы",
     sample: "Демо работает на примерных данных.",
-  },
-  faq: {
-    title: "Вопросы и ответы",
-    items: [
-      {
-        q: "Чем занимается Mirelli Studio?",
-        a: "Mirelli Studio помогает бизнесу по всему миру с нужным ему софтом: сайт, который приносит заявки, онлайн-запись и заказы, простая система вместо Excel, связь между инструментами, которыми вы уже пользуетесь, Telegram-боты, а также хостинг и поддержка, чтобы всё работало. Вы общаетесь с одним человеком от первого разговора до готовой документированной системы.",
-      },
-      {
-        q: "Какие продукты вы делали?",
-        a: "Двенадцать продуктов, у каждого есть живое демо на примерных данных: умная система для автосервиса, умное расписание для клиник, коворкинг с доступом в двери, ERP для дистрибуции топлива, B2B-маркетплейс топлива, операционная система ресторана, склад и закупки для ресторанов, приложение для онбординга персонала, P2P-маркетплейс аренды авто, платформа обучения трейдингу с симулятором, ИИ-планировщик запуска и конструктор Telegram-ботов.",
-      },
-      {
-        q: "Какие технологии вы используете?",
-        a: "TypeScript, React и Next.js на фронтенде; Python с FastAPI, Node.js и PostgreSQL на бэкенде; Redis, Docker и Linux для инфраструктуры; Stripe для платежей и Telegram Bot API для ботов. Технологии выбираются под проект, а не наоборот.",
-      },
-      {
-        q: "Вы делаете Telegram-ботов и Mini App?",
-        a: "Да. BotFactory, один из двенадцати продуктов, — визуальный конструктор Telegram-ботов в формате Mini App с оплатой, воронкой продаж и панелью покупателей. Боты для продаж, поддержки, курсов и сообществ — одна из основных услуг.",
-      },
-      {
-        q: "Как идёт проект?",
-        a: "Четыре шага: погружение с письменным объёмом работ и оценкой, дизайн с кликабельными прототипами, разработка с рабочей версией на тестовом адресе каждую неделю, затем запуск и поддержка с мониторингом и документацией. Вы видите, как растёт продукт, а не отчёты о статусе.",
-      },
-      {
-        q: "Мы подписываем договор?",
-        a: "Как вам удобнее: договор или простая письменная договорённость, где указано, что делается, к какому сроку и за какую цену. В любом случае объём и цена фиксируются письменно до начала работы, а мы общаемся напрямую, без отдела продаж.",
-      },
-      {
-        q: "Нужно ли мне разбираться в IT?",
-        a: "Нет. Опишите задачу своими словами: что занимает слишком много времени, о чём просят клиенты, что вы делаете вручную. Мы объясним варианты простым языком и предложим самый простой, который решает задачу.",
-      },
-      {
-        q: "Где хостится софт и как обрабатываются данные?",
-        a: "Этот сайт и его демо работают на быстрых и надёжных серверах и не используют cookie, аналитику и сторонние запросы. Для клиентских проектов мы размещаем систему, держим её онлайн круглосуточно и проектируем с минимизацией данных, с документацией, чтобы вы никогда не были привязаны.",
-      },
-      {
-        q: "Сколько стоит проект?",
-        a: "Зависит от объёма. После короткого разговора вы получаете письменную оценку с зафиксированным объёмом работ, поэтому до начала разработки известно, что вы получите и сколько это стоит.",
-      },
-      {
-        q: "С какими системами вы можете работать и что можете создать?",
-        a: "ERP и внутренние системы, SaaS-платформы, маркетплейсы, клиентские порталы, mobile-first приложения и PWA, Telegram-ботов и Mini App, платёжные и API-интеграции и автоматизацию вокруг систем, которые у вас уже работают. Если бизнес-процесс держится на программе, Mirelli Studio может создать её, подключить к вашим инструментам или заменить. Если задача вне сильных сторон студии, вы узнаете об этом до того, как что-то потратите.",
-      },
-      {
-        q: "Клиенты возвращаются?",
-        a: "Да. Мы работали с более чем 100 клиентами, и каждый из них возвращался с новой идеей.",
-      },
-      {
-        q: "На каких языках вы работаете?",
-        a: "На английском и русском, можно писать и по-казахски. Сайт доступен на английском, русском, казахском, немецком, французском, словацком и чешском.",
-      },
-      {
-        q: "Mirelli Studio и Studio Mirelli — это одно и то же?",
-        a: "Нет. Mirelli Studio (mirelli.eu) — студия софта и сайтов: системы записи, системы для бизнеса, сайты и Telegram-боты. Она не связана с Studio Mirelli (studiomirelli.com), интернет-магазином одежды, и с другими компаниями со схожим названием.",
-      },
-    ],
   },
   privacy: {
     metaTitle: "Конфиденциальность — Mirelli Studio",

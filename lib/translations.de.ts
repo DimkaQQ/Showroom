@@ -36,8 +36,8 @@ export const de: Translations = {
     tryOn: "Zurück zum Scrollen",
     projects: [
       {
-        tagline: "Intelligentes System für Autowerkstätten",
-        description: "Buchung, die Arbeitsplatz, Mechaniker und Teile auf Lager abgleicht, eine Live-Auftragstafel, Freigabe von Zusatzarbeiten per SMS-Link, Lagerkontrolle und Inhaberansicht mit Protokoll.",
+        tagline: "Buchung und Kalender für Werkstätten, Praxen und Salons",
+        description: "Kunden buchen selbst, Erinnerungen gehen automatisch raus und eine Warteliste füllt abgesagte Zeiten. Live-Demo für Werkstatt, Praxis und Salon.",
       },
       {
         tagline: "Intelligente Terminplanung für Praxen",
@@ -78,9 +78,8 @@ export const de: Translations = {
           "B2B-Handelsplattform für Kraftstoffe an europäischen Terminals von Rotterdam bis Triest. Live-Preisreferenz, P2P-Marktplatz für Diesel, Benzin und Kerosin, Rechner für Lieferkosten und Stripe-Zahlungen.",
       },
       {
-        tagline: "Restaurantbetrieb",
-        description:
-          "Betriebssystem für Restaurants: Live-Bestellboard mit Küchenansicht, Menü- und Gästeverwaltung, Personaleinsatzplanung, Treuepunkte und standortübergreifende Auswertungen.",
+        tagline: "Bestellung am Handy, Küche und Umsatz",
+        description: "Gäste bestellen und zahlen am Handy, die Küche sieht den Bon sofort, der Inhaber den Umsatz den ganzen Tag. Live-Demo mit Ihrem Restaurantnamen.",
       },
       {
         tagline: "Mitarbeiter-Onboarding und HR",
@@ -88,9 +87,8 @@ export const de: Translations = {
           "PWA-basierte HR-Plattform für Restaurantpersonal. Spielerisches Onboarding mit XP und Zertifikaten, KI-gestützter Gruppenchat und tägliche Schicht-Checklisten.",
       },
       {
-        tagline: "Telegram-Bot-Baukasten",
-        description:
-          "Visueller, blockbasierter Telegram-Bot-Konstruktor als Mini-App. Begrüßungen, Buttons und Auslieferungsblöcke ziehen und in Minuten einen Live-Bot veröffentlichen.",
+        tagline: "Shop, Kurs und Club in Telegram",
+        description: "Waren verkaufen, Kurse und einen bezahlten Club in Telegram führen und alles an einem Ort verwalten. Live-Demo mit Ihrem Markennamen.",
       },
     ],
   },
@@ -216,63 +214,6 @@ export const de: Translations = {
     contactCta: "Ähnliches Projekt besprechen",
     other: "Weitere Projekte",
     sample: "Die Demo läuft mit Beispieldaten.",
-  },
-  faq: {
-    title: "Fragen und Antworten",
-    items: [
-      {
-        q: "Was macht Mirelli Studio?",
-        a: "Mirelli Studio unterstützt Unternehmen auf der ganzen Welt mit der Software, die sie wirklich brauchen: eine Website, die Anfragen bringt, Online-Buchung und Bestellungen, ein einfaches System statt Excel, Verbindungen zwischen den Werkzeugen, die Sie schon nutzen, Telegram-Bots sowie Hosting und Support, damit alles läuft. Sie haben vom ersten Gespräch bis zum fertigen, dokumentierten System einen persönlichen Ansprechpartner.",
-      },
-      {
-        q: "Welche Produkte wurden bereits entwickelt?",
-        a: "Zwölf Produkte, jedes mit Live-Demo auf Beispieldaten: ein intelligentes System für Autowerkstätten, intelligente Terminplanung für Praxen, ein Coworking-System mit Türzutritt, ein ERP für den Kraftstoffvertrieb, ein B2B-Handelsplatz für Kraftstoffe, ein Betriebssystem für Restaurants, Lager und Einkauf für die Gastronomie, eine Onboarding-App für Mitarbeiter, ein Peer-to-Peer-Marktplatz für Autovermietung, eine Trading-Lernplattform mit Simulator, ein KI-Launch-Planer und ein Telegram-Bot-Baukasten.",
-      },
-      {
-        q: "Welche Technologien kommen zum Einsatz?",
-        a: "TypeScript, React und Next.js im Frontend; Python mit FastAPI, Node.js und PostgreSQL im Backend; Redis, Docker und Linux für die Infrastruktur; Stripe für Zahlungen und die Telegram Bot API für Bots. Die Wahl richtet sich nach dem Projekt, nicht umgekehrt.",
-      },
-      {
-        q: "Können Sie einen Telegram-Bot oder eine Mini-App entwickeln?",
-        a: "Ja. BotFactory, eines der zwölf Produkte, ist ein visueller Telegram-Bot-Baukasten als Mini-App, mit Zahlungen, Verkaufstrichter und Käufer-Dashboard. Bots für Vertrieb, Support, Kurse und Communitys sind eine Kernleistung.",
-      },
-      {
-        q: "Wie läuft ein Projekt ab?",
-        a: "In vier Schritten: Analyse mit schriftlichem Umfang und Schätzung, Design mit klickbaren Prototypen, Umsetzung mit lauffähiger Software auf einer Staging-URL jede Woche, dann Start und Betrieb mit Monitoring und Dokumentation. Sie sehen das Produkt wachsen, statt Statusberichte zu lesen.",
-      },
-      {
-        q: "Schließen wir einen Vertrag?",
-        a: "Ganz wie Sie möchten: einen Vertrag oder eine einfache schriftliche Vereinbarung, die festhält, was gebaut wird, bis wann und zu welchem Preis. In beiden Fällen werden Umfang und Preis vor Arbeitsbeginn schriftlich fixiert, und wir sprechen direkt miteinander, ohne Vertriebsabteilung dazwischen.",
-      },
-      {
-        q: "Muss ich mich mit IT auskennen?",
-        a: "Nein. Beschreiben Sie das Problem mit Ihren eigenen Worten: was zu viel Zeit kostet, was Kunden verlangen, was Sie heute von Hand erledigen. Wir erklären die Möglichkeiten verständlich und schlagen die einfachste Lösung vor.",
-      },
-      {
-        q: "Wo wird die Software gehostet und wie wird mit Daten umgegangen?",
-        a: "Diese Website und ihre Demos laufen auf schnellen, zuverlässigen Servern und verwenden keine Cookies, keine Analyse-Tools und keine Anfragen an Dritte. Für Kundenprojekte hosten wir das System, halten es rund um die Uhr online und legen es datensparsam aus, mit Dokumentation, damit Sie nie gebunden sind.",
-      },
-      {
-        q: "Was kostet ein Projekt?",
-        a: "Das hängt vom Umfang ab. Nach einem kurzen Erstgespräch erhalten Sie eine schriftliche Schätzung mit festem Leistungsumfang. Sie wissen also vor dem Start, was Sie bekommen und was es kostet.",
-      },
-      {
-        q: "Welche Systeme können entwickelt oder angebunden werden?",
-        a: "ERP und interne Tools, SaaS-Plattformen, Marktplätze, Kundenportale, Mobile-first-Apps und PWAs, Telegram-Bots und Mini-Apps, Zahlungs- und API-Integrationen sowie Automatisierung rund um Ihre bestehenden Systeme. Wenn ein Geschäftsprozess auf Software läuft, kann Mirelli Studio sie entwickeln, an Ihre vorhandenen Werkzeuge anbinden oder ersetzen. Liegt etwas außerhalb der Stärken des Studios, erfahren Sie das, bevor Sie etwas investieren.",
-      },
-      {
-        q: "Kommen Kunden wieder?",
-        a: "Ja. Wir haben mit mehr als 100 Kunden gearbeitet, und jeder von ihnen kam mit einer neuen Idee wieder.",
-      },
-      {
-        q: "In welchen Sprachen wird gearbeitet?",
-        a: "Englisch und Russisch. Diese Website gibt es auf Englisch, Russisch, Kasachisch, Deutsch, Französisch, Slowakisch und Tschechisch.",
-      },
-      {
-        q: "Ist Mirelli Studio dasselbe wie Studio Mirelli?",
-        a: "Nein. Mirelli Studio (mirelli.eu) ist ein Studio für Software und Websites: Buchungssysteme, Geschäftssysteme, Websites und Telegram-Bots. Es hat nichts mit Studio Mirelli (studiomirelli.com), einem Online-Modeshop, oder anderen Unternehmen mit ähnlichem Namen zu tun.",
-      },
-    ],
   },
   privacy: {
     metaTitle: "Datenschutz – Mirelli Studio",

@@ -1,0 +1,370 @@
+import type { Lang } from "./i18n";
+
+// All copy of the home page and of /price/. The FAQ here is also what jsonLdFor() publishes, so the two never differ.
+type Pair = { t: string; d: string };
+export type HomeText = {
+  h1: [string, string];
+  lead: string;
+  cta: string;
+  see: string;
+  nav: { work: string; custom: string; process: string; faq: string };
+  work: { title: string; sub: string; rest: Pair & { soon: string }; service: Pair; tg: Pair; demoAlt: string };
+  custom: { title: string; text: string; list: Pair[]; caseTitle: string; caseText: string; faster: string; less: string };
+  process: { title: string; steps: Pair[] };
+  faq: { title: string; items: { q: string; a: string }[] };
+  projects: string;
+  price: { title: string; description: string };
+};
+
+export const homeText: Record<Lang, HomeText> = {
+  ru: {
+    h1: ["Строим цифровые системы,", "на которых держится бизнес"],
+    lead: "Заказы, запись, продажи и учёт идут сами. Команда занята клиентами, а вы видите деньги в реальном времени.",
+    cta: "Обсудить проект",
+    see: "Смотреть решения",
+    nav: { work: "Решения", custom: "Под ваш процесс", process: "Как работаем", faq: "Вопросы" },
+    work: {
+      title: "Попробуйте на своём бизнесе",
+      sub: "Впишите название, пройдите путь клиента и посчитайте выгоду на своих цифрах. Всё открывается прямо в браузере.",
+      rest: { t: "Ресторан, который не теряет заказы", d: "Гость выбирает и платит со своего телефона. Кухня видит заказ сразу, стоп-лист обновляется в меню, а выручка видна в течение дня.", soon: "Скоро: Telegram-бот, который передаёт заказы прямо в iiko." },
+      service: { t: "Расписание без пустых окон", d: "Клиент записывается сам в любое время. Система напоминает о визите, а отменённое время предлагает следующему в очереди." },
+      tg: { t: "Бизнес внутри Telegram", d: "Магазин, обучение, закрытый клуб. Клиент покупает там, где уже общается, и ничего не устанавливает." },
+      demoAlt: "Экран демо",
+    },
+    custom: {
+      title: "Проектируем под ваш процесс",
+      text: "Когда готовых программ мало, а таблиц уже слишком много, мы собираем одну систему вокруг того, как работает ваша компания.",
+      list: [
+        { t: "Управление компанией", d: "Заказы, склад, финансы и сотрудники в одном месте, с правами для каждой роли." },
+        { t: "Сервисы для клиентов", d: "Личные кабинеты, оплата, бронирование, торговые площадки." },
+        { t: "Связь ваших программ", d: "Касса, бухгалтерия и CRM обмениваются данными без ручного ввода." },
+        { t: "Сайты", d: "Быстрые страницы, которые понятно объясняют, почему выбрать вас, и приводят заявки." },
+      ],
+      caseTitle: "DizelTrade, поставки топлива",
+      caseText: "Автопарк, отгрузки, долги клиентов и финансы в одной системе.",
+      faster: "быстрее оформление",
+      less: "меньше времени на бухгалтерию и документы",
+    },
+    process: {
+      title: "От разговора до запуска",
+      steps: [
+        { t: "Разбираем процесс", d: "Смотрим, где уходят время и деньги. Письменно фиксируем состав работ и стоимость." },
+        { t: "Строим и показываем", d: "Каждую неделю вы открываете рабочую версию и решаете, что дальше." },
+        { t: "Запускаем и ведём", d: "Размещаем систему, показываем команде, как с ней работать, и остаёмся на поддержке." },
+      ],
+    },
+    faq: {
+      title: "Вопросы до старта",
+      items: [
+        { q: "Сколько стоит проект?", a: "Зависит от состава работ. После первого разговора вы получаете письменную оценку с фиксированным составом, и только потом начинается работа. Ориентиры есть на странице «Цены»." },
+        { q: "Можно взять готовое решение и доработать?", a: "Да. Ресторан, запись и Telegram уже собраны как основа. Мы добавляем ваш бренд, ваши правила и нужные подключения, поэтому запуск проходит быстрее, чем с нуля." },
+        { q: "Подключите к тому, чем мы уже пользуемся?", a: "Да. Кассы, бухгалтерия, платежи, CRM, мессенджеры: если у программы есть способ обмена данными, мы её подключим. Проверяем это до договора." },
+        { q: "Мы подписываем договор?", a: "Да, договор или простое письменное соглашение: что делаем, к какому сроку и за какую цену." },
+        { q: "Нужно ли разбираться в IT?", a: "Нет. Расскажите своими словами, что занимает время и где теряются клиенты. Мы предложим самый простой вариант, который решает задачу." },
+        { q: "Что будет после запуска?", a: "Мы размещаем систему, следим за её работой и быстро исправляем, если что-то сломалось. Документация остаётся у вас, поэтому вы не привязаны к нам." },
+      ],
+    },
+    projects: "Проекты",
+    price: { title: "Сколько стоит система, сайт или Telegram-бот | Mirelli Studio", description: "Ориентиры по ценам и срокам на системы для бизнеса, сайты, онлайн-запись и Telegram-ботов. Калькулятор показывает, сколько стоит ручная работа сейчас." },
+  },
+  kk: {
+    h1: ["Бизнеске тірек болатын", "цифрлық жүйелер құрамыз"],
+    lead: "Тапсырыс, жазылу, сату және есеп өзі жүреді. Команда клиентпен айналысады, ал сіз ақшаны нақты уақытта көресіз.",
+    cta: "Жобаны талқылау",
+    see: "Шешімдерді көру",
+    nav: { work: "Шешімдер", custom: "Сіздің процеске", process: "Қалай жұмыс істейміз", faq: "Сұрақтар" },
+    work: {
+      title: "Өз бизнесіңізде байқап көріңіз",
+      sub: "Атауын жазыңыз, клиенттің жолынан өтіңіз және пайданы өз сандарыңызбен есептеңіз. Барлығы браузерде ашылады.",
+      rest: { t: "Тапсырыс жоғалтпайтын мейрамхана", d: "Қонақ телефонынан таңдап, төлейді. Ас үй тапсырысты бірден көреді, стоп-лист мәзірде жаңарады, ал түсім күн бойы көз алдыңызда.", soon: "Жақында: тапсырысты тікелей iiko жүйесіне жіберетін Telegram-бот." },
+      service: { t: "Бос уақыты жоқ кесте", d: "Клиент кез келген уақытта өзі жазылады. Жүйе келетінін еске салады, ал босаған уақытты кезектегі келесі адамға ұсынады." },
+      tg: { t: "Telegram ішіндегі бизнес", d: "Дүкен, оқу курсы, жабық клуб. Клиент өзі сөйлесіп жүрген жерден сатып алады және ештеңе орнатпайды." },
+      demoAlt: "Демо экраны",
+    },
+    custom: {
+      title: "Сіздің процеске арнап жобалаймыз",
+      text: "Дайын бағдарлама жетпей, кесте тым көбейіп кеткенде, компанияңыздың жұмыс тәртібіне сай бір жүйе жинаймыз.",
+      list: [
+        { t: "Компанияны басқару", d: "Тапсырыс, қойма, қаржы және қызметкерлер бір жерде, әр рөлдің өз құқығы бар." },
+        { t: "Клиенттерге арналған сервистер", d: "Жеке кабинет, төлем, брондау, сауда алаңдары." },
+        { t: "Бағдарламаларды байланыстыру", d: "Касса, бухгалтерия және CRM дерекпен өзі алмасады, қолмен енгізудің қажеті жоқ." },
+        { t: "Сайттар", d: "Неге сізді таңдау керегін түсінікті айтып, өтінім әкелетін жылдам беттер." },
+      ],
+      caseTitle: "DizelTrade, жанармай жеткізу",
+      caseText: "Автопарк, жөнелту, клиент қарыздары және қаржы бір жүйеде.",
+      faster: "рәсімдеу жылдамдады",
+      less: "бухгалтерия мен құжаттарға кететін уақыт азайды",
+    },
+    process: {
+      title: "Әңгімеден іске қосуға дейін",
+      steps: [
+        { t: "Процесті талдаймыз", d: "Уақыт пен ақша қайда кетіп жатқанын қараймыз. Жұмыс құрамы мен құнын жазбаша бекітеміз." },
+        { t: "Жасап, көрсетеміз", d: "Апта сайын жұмыс істейтін нұсқаны ашып, әрі қарай не істейтінін шешесіз." },
+        { t: "Іске қосып, қолдаймыз", d: "Жүйені орналастырамыз, командаға қалай жұмыс істеу керегін көрсетеміз және қолдауда қаламыз." },
+      ],
+    },
+    faq: {
+      title: "Бастамас бұрынғы сұрақтар",
+      items: [
+        { q: "Жоба қанша тұрады?", a: "Жұмыс құрамына байланысты. Алғашқы әңгімеден кейін құрамы бекітілген жазбаша баға аласыз, жұмыс содан кейін ғана басталады. Шамамен бағалар «Бағалар» бетінде." },
+        { q: "Дайын шешімді алып, бейімдеуге бола ма?", a: "Иә. Мейрамхана, жазылу және Telegram негізі дайын. Біз сіздің брендті, ережелерді және қажетті қосылымдарды қосамыз, сондықтан нөлден бастағаннан тезірек іске қосылады." },
+        { q: "Қазір қолданып жүрген бағдарламаларға қосасыз ба?", a: "Иә. Касса, бухгалтерия, төлем, CRM, мессенджерлер: бағдарламада дерек алмасу жолы болса, қосамыз. Мұны келісімшартқа дейін тексереміз." },
+        { q: "Келісімшарт жасаймыз ба?", a: "Иә, келісімшарт немесе қарапайым жазбаша келісім: не жасаймыз, қай мерзімге және қандай бағаға." },
+        { q: "IT-ді түсіну керек пе?", a: "Жоқ. Уақытты не алатынын және клиент қай жерде жоғалатынын өз сөзіңізбен айтыңыз. Біз мәселені шешетін ең қарапайым нұсқаны ұсынамыз." },
+        { q: "Іске қосқаннан кейін не болады?", a: "Жүйені орналастырамыз, жұмысын бақылаймыз және бірдеңе бұзылса, тез түзетеміз. Құжаттама сізде қалады, сондықтан бізге тәуелді болмайсыз." },
+      ],
+    },
+    projects: "Жобалар",
+    price: { title: "Жүйе, сайт немесе Telegram-бот қанша тұрады | Mirelli Studio", description: "Бизнеске арналған жүйелер, сайттар, онлайн жазылу және Telegram-боттардың шамамен бағасы мен мерзімі. Калькулятор қол еңбегі қазір қанша тұратынын көрсетеді." },
+  },
+  en: {
+    h1: ["We build the digital systems", "your business runs on"],
+    lead: "Orders, bookings, sales and records run themselves. Your team looks after clients, and you see the money in real time.",
+    cta: "Discuss a project",
+    see: "See the solutions",
+    nav: { work: "Solutions", custom: "Built around you", process: "How we work", faq: "Questions" },
+    work: {
+      title: "Try it on your own business",
+      sub: "Type in your name, walk the client's path and work out the gain on your own figures. It all opens in the browser.",
+      rest: { t: "A restaurant that never loses an order", d: "Guests choose and pay on their own phone. The kitchen sees the order at once, sold-out dishes leave the menu, and takings are visible all day.", soon: "Coming next: a Telegram bot that sends orders straight into iiko." },
+      service: { t: "A schedule without empty slots", d: "Clients book themselves at any hour. The system reminds them of the visit and offers a cancelled slot to the next person in line." },
+      tg: { t: "A business inside Telegram", d: "A shop, a course, a private club. Clients buy where they already talk, with nothing to install." },
+      demoAlt: "Demo screen",
+    },
+    custom: {
+      title: "Designed around your process",
+      text: "When off-the-shelf software is not enough and there are already too many spreadsheets, we build one system around the way your company works.",
+      list: [
+        { t: "Running the company", d: "Orders, stock, finance and staff in one place, with access rights for every role." },
+        { t: "Services for your clients", d: "Client accounts, payments, bookings, marketplaces." },
+        { t: "Connecting your software", d: "Till, accounting and CRM exchange data with no retyping." },
+        { t: "Websites", d: "Fast pages that make clear why to choose you, and bring enquiries." },
+      ],
+      caseTitle: "DizelTrade, fuel supply",
+      caseText: "Fleet, shipments, client debts and finance in one system.",
+      faster: "faster processing",
+      less: "less time on accounting and documents",
+    },
+    process: {
+      title: "From first talk to launch",
+      steps: [
+        { t: "We study the process", d: "We find where time and money go, then put the scope and the price in writing." },
+        { t: "We build and show", d: "Every week you open a working version and decide what comes next." },
+        { t: "We launch and look after it", d: "We host the system, show your team how to use it and stay on for support." },
+      ],
+    },
+    faq: {
+      title: "Before we start",
+      items: [
+        { q: "How much does a project cost?", a: "It depends on the scope. After a first conversation you get a written estimate with a fixed scope, and only then does work begin. The Pricing page has indicative ranges." },
+        { q: "Can we take a ready solution and adapt it?", a: "Yes. The restaurant, booking and Telegram systems already exist as a base. We add your brand, your rules and the connections you need, so launch is quicker than starting from zero." },
+        { q: "Will it connect to what we already use?", a: "Yes. Tills, accounting, payments, CRM, messengers: if the software has a way to exchange data, we connect it. We check this before you sign." },
+        { q: "Do we sign a contract?", a: "Yes, a contract or a simple written agreement that says what is built, by when and for what price." },
+        { q: "Do I need to understand IT?", a: "No. Tell us in your own words what takes up time and where clients get lost. We suggest the simplest option that solves it." },
+        { q: "What happens after launch?", a: "We host the system, watch over it and fix problems quickly. The documentation stays with you, so you are never locked in." },
+      ],
+    },
+    projects: "Projects",
+    price: { title: "What a business system, website or Telegram bot costs | Mirelli Studio", description: "Indicative prices and timelines for business systems, websites, online booking and Telegram bots. The calculator shows what manual work costs you today." },
+  },
+  de: {
+    h1: ["Wir bauen digitale Systeme,", "auf denen Ihr Geschäft läuft"],
+    lead: "Bestellungen, Termine, Verkauf und Buchführung laufen von selbst. Ihr Team ist für Kunden da, und Sie sehen die Einnahmen in Echtzeit.",
+    cta: "Projekt besprechen",
+    see: "Lösungen ansehen",
+    nav: { work: "Lösungen", custom: "Nach Maß", process: "Ablauf", faq: "Fragen" },
+    work: {
+      title: "Testen Sie es an Ihrem Betrieb",
+      sub: "Namen eingeben, den Weg des Kunden gehen und den Nutzen mit eigenen Zahlen berechnen. Alles direkt im Browser, die Demos sind auf Englisch.",
+      rest: { t: "Ein Restaurant, das keine Bestellung verliert", d: "Gäste wählen und bezahlen am eigenen Handy. Die Küche sieht die Bestellung sofort, Ausverkauftes verschwindet aus der Karte, der Umsatz ist den ganzen Tag sichtbar.", soon: "Demnächst: ein Telegram-Bot, der Bestellungen direkt an iiko übergibt." },
+      service: { t: "Ein Kalender ohne Lücken", d: "Kunden buchen selbst, zu jeder Uhrzeit. Das System erinnert an den Termin und bietet abgesagte Zeiten der nächsten Person auf der Warteliste an." },
+      tg: { t: "Ihr Geschäft in Telegram", d: "Shop, Kurs, geschlossener Club. Kunden kaufen dort, wo sie ohnehin schreiben, ohne etwas zu installieren." },
+      demoAlt: "Demo-Ansicht",
+    },
+    custom: {
+      title: "Entwickelt für Ihre Abläufe",
+      text: "Wenn Standardsoftware nicht reicht und es schon zu viele Tabellen gibt, bauen wir ein System rund um die Arbeitsweise Ihres Unternehmens.",
+      list: [
+        { t: "Unternehmenssteuerung", d: "Aufträge, Lager, Finanzen und Personal an einem Ort, mit Rechten für jede Rolle." },
+        { t: "Dienste für Ihre Kunden", d: "Kundenkonten, Zahlungen, Buchungen, Marktplätze." },
+        { t: "Verbindung Ihrer Programme", d: "Kasse, Buchhaltung und CRM tauschen Daten ohne Abtippen aus." },
+        { t: "Websites", d: "Schnelle Seiten, die klar zeigen, warum man Sie wählen sollte, und Anfragen bringen." },
+      ],
+      caseTitle: "DizelTrade, Kraftstofflieferung",
+      caseText: "Fuhrpark, Lieferungen, offene Posten und Finanzen in einem System.",
+      faster: "schnellere Abwicklung",
+      less: "weniger Zeit für Buchhaltung und Dokumente",
+    },
+    process: {
+      title: "Vom Gespräch bis zum Start",
+      steps: [
+        { t: "Wir analysieren den Ablauf", d: "Wir sehen, wo Zeit und Geld verloren gehen, und halten Umfang und Preis schriftlich fest." },
+        { t: "Wir bauen und zeigen", d: "Jede Woche öffnen Sie eine funktionierende Version und entscheiden, wie es weitergeht." },
+        { t: "Wir starten und betreuen", d: "Wir hosten das System, zeigen Ihrem Team die Bedienung und bleiben als Support an Ihrer Seite." },
+      ],
+    },
+    faq: {
+      title: "Fragen vor dem Start",
+      items: [
+        { q: "Was kostet ein Projekt?", a: "Das hängt vom Umfang ab. Nach dem ersten Gespräch erhalten Sie ein schriftliches Angebot mit festem Umfang, erst dann beginnt die Arbeit. Richtwerte stehen auf der Preisseite." },
+        { q: "Können wir eine fertige Lösung anpassen lassen?", a: "Ja. Restaurant, Terminbuchung und Telegram gibt es bereits als Grundlage. Wir ergänzen Ihre Marke, Ihre Regeln und die nötigen Anbindungen, daher geht es schneller als bei null." },
+        { q: "Lässt sich das mit unseren Programmen verbinden?", a: "Ja. Kasse, Buchhaltung, Zahlungen, CRM, Messenger: Wenn ein Programm Daten austauschen kann, binden wir es an. Das prüfen wir vor Vertragsabschluss." },
+        { q: "Gibt es einen Vertrag?", a: "Ja, einen Vertrag oder eine einfache schriftliche Vereinbarung: was gebaut wird, bis wann und zu welchem Preis." },
+        { q: "Muss ich mich mit IT auskennen?", a: "Nein. Erzählen Sie in eigenen Worten, was Zeit kostet und wo Kunden verloren gehen. Wir schlagen die einfachste Lösung vor." },
+        { q: "Was passiert nach dem Start?", a: "Wir hosten das System, behalten es im Blick und beheben Fehler schnell. Die Dokumentation bleibt bei Ihnen, Sie sind also nicht an uns gebunden." },
+      ],
+    },
+    projects: "Projekte",
+    price: { title: "Was kosten System, Website oder Telegram-Bot | Mirelli Studio", description: "Richtpreise und Zeiten für Unternehmenssoftware, Websites, Online-Buchung und Telegram-Bots. Der Rechner zeigt, was Handarbeit Sie heute kostet." },
+  },
+  fr: {
+    h1: ["Des systèmes numériques", "qui portent votre entreprise"],
+    lead: "Commandes, réservations, ventes et suivi avancent seuls. Votre équipe s'occupe des clients et vous voyez les recettes en temps réel.",
+    cta: "Parler du projet",
+    see: "Voir les solutions",
+    nav: { work: "Solutions", custom: "Sur mesure", process: "Méthode", faq: "Questions" },
+    work: {
+      title: "Essayez avec votre entreprise",
+      sub: "Saisissez votre nom, suivez le parcours du client et calculez le gain avec vos chiffres. Tout s'ouvre dans le navigateur, les démos sont en anglais.",
+      rest: { t: "Un restaurant qui ne perd aucune commande", d: "Le client choisit et paie sur son téléphone. La cuisine voit la commande aussitôt, les plats épuisés quittent la carte et la recette se lit toute la journée.", soon: "Bientôt : un bot Telegram qui envoie les commandes directement dans iiko." },
+      service: { t: "Un planning sans créneaux vides", d: "Le client réserve seul, à toute heure. Le système rappelle le rendez-vous et propose le créneau annulé à la personne suivante." },
+      tg: { t: "Votre activité dans Telegram", d: "Boutique, formation, club privé. Le client achète là où il discute déjà, sans rien installer." },
+      demoAlt: "Écran de démo",
+    },
+    custom: {
+      title: "Conçu autour de votre fonctionnement",
+      text: "Quand les logiciels standards ne suffisent plus et que les tableaux se multiplient, nous construisons un seul système autour de votre façon de travailler.",
+      list: [
+        { t: "Pilotage de l'entreprise", d: "Commandes, stock, finances et équipe au même endroit, avec des droits pour chaque rôle." },
+        { t: "Services pour vos clients", d: "Espaces clients, paiement, réservation, places de marché." },
+        { t: "Liaison de vos logiciels", d: "Caisse, comptabilité et CRM échangent les données sans ressaisie." },
+        { t: "Sites web", d: "Des pages rapides qui montrent clairement pourquoi vous choisir et amènent des demandes." },
+      ],
+      caseTitle: "DizelTrade, livraison de carburant",
+      caseText: "Flotte, livraisons, créances clients et finances dans un seul système.",
+      faster: "de rapidité en plus au traitement",
+      less: "de temps en moins pour la comptabilité et les documents",
+    },
+    process: {
+      title: "Du premier échange au lancement",
+      steps: [
+        { t: "Nous étudions le processus", d: "Nous repérons où partent le temps et l'argent, puis nous fixons par écrit le périmètre et le prix." },
+        { t: "Nous construisons et montrons", d: "Chaque semaine, vous ouvrez une version qui fonctionne et décidez de la suite." },
+        { t: "Nous lançons et suivons", d: "Nous hébergeons le système, formons votre équipe à son usage et assurons le support." },
+      ],
+    },
+    faq: {
+      title: "Avant de commencer",
+      items: [
+        { q: "Combien coûte un projet ?", a: "Cela dépend du périmètre. Après un premier échange, vous recevez une estimation écrite au périmètre fixe, et le travail ne commence qu'ensuite. La page Tarifs donne des repères." },
+        { q: "Peut-on adapter une solution existante ?", a: "Oui. Les systèmes restaurant, réservation et Telegram existent déjà comme base. Nous ajoutons votre marque, vos règles et les connexions utiles, le lancement est donc plus rapide." },
+        { q: "Est-ce compatible avec nos logiciels ?", a: "Oui. Caisse, comptabilité, paiement, CRM, messageries : si le logiciel peut échanger des données, nous le connectons. Nous le vérifions avant la signature." },
+        { q: "Signons-nous un contrat ?", a: "Oui, un contrat ou un simple accord écrit : ce qui est réalisé, dans quel délai et à quel prix." },
+        { q: "Faut-il s'y connaître en informatique ?", a: "Non. Dites avec vos mots ce qui prend du temps et où vous perdez des clients. Nous proposons la solution la plus simple." },
+        { q: "Que se passe-t-il après le lancement ?", a: "Nous hébergeons le système, le surveillons et corrigeons vite les problèmes. La documentation vous appartient, vous n'êtes donc jamais captif." },
+      ],
+    },
+    projects: "Projets",
+    price: { title: "Prix d'un système, d'un site ou d'un bot Telegram | Mirelli Studio", description: "Prix et délais indicatifs pour logiciels métier, sites web, réservation en ligne et bots Telegram. Le calculateur montre ce que coûte le travail manuel." },
+  },
+  sk: {
+    h1: ["Staviame digitálne systémy,", "na ktorých stojí vaša firma"],
+    lead: "Objednávky, rezervácie, predaj a evidencia bežia samy. Váš tím sa venuje klientom a vy vidíte peniaze v reálnom čase.",
+    cta: "Prebrať projekt",
+    see: "Pozrieť riešenia",
+    nav: { work: "Riešenia", custom: "Na mieru", process: "Ako pracujeme", faq: "Otázky" },
+    work: {
+      title: "Vyskúšajte to na svojej firme",
+      sub: "Zadajte názov, prejdite cestu zákazníka a spočítajte prínos na vlastných číslach. Všetko sa otvorí v prehliadači, ukážky sú v angličtine.",
+      rest: { t: "Reštaurácia, ktorá nestráca objednávky", d: "Hosť si vyberie a zaplatí na svojom telefóne. Kuchyňa vidí objednávku hneď, vypredané jedlá zmiznú z menu a tržby vidíte celý deň.", soon: "Čoskoro: Telegram bot, ktorý posiela objednávky priamo do iiko." },
+      service: { t: "Rozvrh bez prázdnych miest", d: "Klient sa objedná sám v ktorúkoľvek hodinu. Systém mu termín pripomenie a zrušený čas ponúkne ďalšiemu v poradí." },
+      tg: { t: "Firma v Telegrame", d: "Obchod, kurz, uzavretý klub. Klient nakupuje tam, kde si už píše, a nič neinštaluje." },
+      demoAlt: "Obrazovka ukážky",
+    },
+    custom: {
+      title: "Navrhnuté podľa vašich procesov",
+      text: "Keď hotové programy nestačia a tabuliek je už priveľa, postavíme jeden systém podľa toho, ako vaša firma pracuje.",
+      list: [
+        { t: "Riadenie firmy", d: "Objednávky, sklad, financie a ľudia na jednom mieste, s právami pre každú rolu." },
+        { t: "Služby pre klientov", d: "Klientske účty, platby, rezervácie, trhoviská." },
+        { t: "Prepojenie vašich programov", d: "Pokladňa, účtovníctvo a CRM si vymieňajú údaje bez prepisovania." },
+        { t: "Weby", d: "Rýchle stránky, ktoré jasne ukážu, prečo si vybrať vás, a prinesú dopyty." },
+      ],
+      caseTitle: "DizelTrade, dodávky paliva",
+      caseText: "Vozový park, dodávky, pohľadávky a financie v jednom systéme.",
+      faster: "rýchlejšie spracovanie",
+      less: "menej času na účtovníctvo a dokumenty",
+    },
+    process: {
+      title: "Od rozhovoru po spustenie",
+      steps: [
+        { t: "Rozoberieme proces", d: "Zistíme, kam odchádza čas a peniaze, a písomne dohodneme rozsah aj cenu." },
+        { t: "Staviame a ukazujeme", d: "Každý týždeň otvoríte funkčnú verziu a rozhodnete, čo ďalej." },
+        { t: "Spustíme a staráme sa", d: "Systém prevádzkujeme, ukážeme tímu, ako s ním pracovať, a ostávame na podpore." },
+      ],
+    },
+    faq: {
+      title: "Otázky pred začiatkom",
+      items: [
+        { q: "Koľko stojí projekt?", a: "Závisí od rozsahu. Po prvom rozhovore dostanete písomný odhad s pevným rozsahom a až potom sa začína pracovať. Orientačné ceny sú na stránke Cenník." },
+        { q: "Dá sa upraviť hotové riešenie?", a: "Áno. Reštaurácia, rezervácie a Telegram už existujú ako základ. Doplníme vašu značku, pravidlá a potrebné prepojenia, takže spustenie je rýchlejšie než od nuly." },
+        { q: "Prepojíte to s tým, čo už používame?", a: "Áno. Pokladne, účtovníctvo, platby, CRM, messengery: ak si program vie vymieňať údaje, pripojíme ho. Overíme to pred podpisom." },
+        { q: "Podpisujeme zmluvu?", a: "Áno, zmluvu alebo jednoduchú písomnú dohodu: čo robíme, do kedy a za akú cenu." },
+        { q: "Musím rozumieť IT?", a: "Nie. Povedzte vlastnými slovami, čo vám berie čas a kde strácate klientov. Navrhneme najjednoduchšie riešenie." },
+        { q: "Čo bude po spustení?", a: "Systém prevádzkujeme, sledujeme a chyby rýchlo opravíme. Dokumentácia zostáva vám, takže nie ste na nás závislí." },
+      ],
+    },
+    projects: "Projekty",
+    price: { title: "Koľko stojí systém, web alebo Telegram bot | Mirelli Studio", description: "Orientačné ceny a termíny pre firemné systémy, weby, online rezervácie a Telegram boty. Kalkulačka ukáže, koľko vás dnes stojí ručná práca." },
+  },
+  cs: {
+    h1: ["Stavíme digitální systémy,", "na kterých stojí vaše firma"],
+    lead: "Objednávky, rezervace, prodej a evidence běží samy. Váš tým se věnuje klientům a vy vidíte peníze v reálném čase.",
+    cta: "Probrat projekt",
+    see: "Prohlédnout řešení",
+    nav: { work: "Řešení", custom: "Na míru", process: "Jak pracujeme", faq: "Otázky" },
+    work: {
+      title: "Vyzkoušejte to na své firmě",
+      sub: "Zadejte název, projděte cestu zákazníka a spočítejte přínos na vlastních číslech. Vše se otevře v prohlížeči, ukázky jsou v angličtině.",
+      rest: { t: "Restaurace, která neztrácí objednávky", d: "Host si vybere a zaplatí na svém telefonu. Kuchyně vidí objednávku hned, vyprodaná jídla zmizí z menu a tržby vidíte celý den.", soon: "Již brzy: Telegram bot, který posílá objednávky přímo do iiko." },
+      service: { t: "Rozvrh bez prázdných míst", d: "Klient se objedná sám v kteroukoli hodinu. Systém mu termín připomene a zrušený čas nabídne dalšímu v pořadí." },
+      tg: { t: "Firma v Telegramu", d: "Obchod, kurz, uzavřený klub. Klient nakupuje tam, kde si už píše, a nic neinstaluje." },
+      demoAlt: "Obrazovka ukázky",
+    },
+    custom: {
+      title: "Navrženo podle vašich procesů",
+      text: "Když hotové programy nestačí a tabulek je už příliš, postavíme jeden systém podle toho, jak vaše firma pracuje.",
+      list: [
+        { t: "Řízení firmy", d: "Objednávky, sklad, finance a lidé na jednom místě, s právy pro každou roli." },
+        { t: "Služby pro klienty", d: "Klientské účty, platby, rezervace, tržiště." },
+        { t: "Propojení vašich programů", d: "Pokladna, účetnictví a CRM si vyměňují data bez přepisování." },
+        { t: "Weby", d: "Rychlé stránky, které jasně ukážou, proč si vybrat vás, a přinesou poptávky." },
+      ],
+      caseTitle: "DizelTrade, dodávky paliva",
+      caseText: "Vozový park, dodávky, pohledávky a finance v jednom systému.",
+      faster: "rychlejší zpracování",
+      less: "méně času na účetnictví a dokumenty",
+    },
+    process: {
+      title: "Od rozhovoru po spuštění",
+      steps: [
+        { t: "Rozebereme proces", d: "Zjistíme, kam mizí čas a peníze, a písemně dohodneme rozsah i cenu." },
+        { t: "Stavíme a ukazujeme", d: "Každý týden otevřete funkční verzi a rozhodnete, co dál." },
+        { t: "Spustíme a staráme se", d: "Systém provozujeme, ukážeme týmu, jak s ním pracovat, a zůstáváme na podpoře." },
+      ],
+    },
+    faq: {
+      title: "Otázky před začátkem",
+      items: [
+        { q: "Kolik stojí projekt?", a: "Záleží na rozsahu. Po prvním rozhovoru dostanete písemný odhad s pevným rozsahem a teprve pak se začíná pracovat. Orientační ceny jsou na stránce Ceník." },
+        { q: "Dá se upravit hotové řešení?", a: "Ano. Restaurace, rezervace a Telegram už existují jako základ. Doplníme vaši značku, pravidla a potřebná propojení, takže spuštění je rychlejší než od nuly." },
+        { q: "Propojíte to s tím, co už používáme?", a: "Ano. Pokladny, účetnictví, platby, CRM, messengery: pokud si program umí vyměňovat data, připojíme ho. Ověříme to před podpisem." },
+        { q: "Podepisujeme smlouvu?", a: "Ano, smlouvu nebo jednoduchou písemnou dohodu: co děláme, do kdy a za jakou cenu." },
+        { q: "Musím rozumět IT?", a: "Ne. Řekněte vlastními slovy, co vám bere čas a kde ztrácíte klienty. Navrhneme nejjednodušší řešení." },
+        { q: "Co bude po spuštění?", a: "Systém provozujeme, sledujeme a chyby rychle opravíme. Dokumentace zůstává vám, takže na nás nejste závislí." },
+      ],
+    },
+    projects: "Projekty",
+    price: { title: "Kolik stojí systém, web nebo Telegram bot | Mirelli Studio", description: "Orientační ceny a termíny pro firemní systémy, weby, online rezervace a Telegram boty. Kalkulačka ukáže, kolik vás dnes stojí ruční práce." },
+  },
+};

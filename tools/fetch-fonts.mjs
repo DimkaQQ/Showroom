@@ -10,8 +10,13 @@ const out = join(src, "fonts");
 mkdirSync(out, { recursive: true });
 const UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
 
+// Demos with a Russian and Kazakh version also need the Cyrillic subsets.
+const CYRILLIC = ["restaurant", "garage", "botfactory"];
+const only = process.argv.slice(2);
 for (const f of readdirSync(src).filter((n) => n.endsWith(".html"))) {
   const id = f.replace(/\.html$/, "");
+  if (only.length && !only.includes(id)) continue;
+  const subsets = ["latin", "latin-ext", ...(CYRILLIC.includes(id) ? ["cyrillic", "cyrillic-ext"] : [])];
   const html = readFileSync(join(src, f), "utf8");
   const urls = [...html.matchAll(/https:\/\/fonts\.googleapis\.com\/css2\?[^"']+/g)].map((m) => m[0].replace(/&amp;/g, "&"));
   let css = "";
@@ -19,7 +24,7 @@ for (const f of readdirSync(src).filter((n) => n.endsWith(".html"))) {
     const text = await (await fetch(u, { headers: { "user-agent": UA } })).text();
     for (const block of text.split("/* ").slice(1)) {
       const subset = block.slice(0, block.indexOf(" */"));
-      if (subset !== "latin" && subset !== "latin-ext") continue;
+      if (!subsets.includes(subset)) continue;
       const family = /font-family: '([^']+)'/.exec(block)[1];
       const url = /url\((https:[^)]+\.woff2)\)/.exec(block)[1];
       const name = `${family.toLowerCase().replace(/\s+/g, "-")}-${subset}-${url.split("/").pop().slice(0, 14)}.woff2`;

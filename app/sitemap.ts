@@ -14,5 +14,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages },
     }));
   };
-  return [...page("", 1), ...nicheSlugs.flatMap((n) => page(`for/${n}/`, 0.9)), ...projects.flatMap((p) => page(`work/${p.id}/`, 0.8)), ...page("privacy/", 0.3)];
+  return [...page("", 1), ...nicheSlugs.flatMap((n) => page(`for/${n}/`, 0.9)), ...projects.flatMap((p) => page(`work/${p.id}/`, 0.8)), ...page("price/", 0.7), ...page("privacy/", 0.3)];
 }

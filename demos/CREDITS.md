@@ -13,14 +13,8 @@ Photos in `demos/*/img/` come from Wikimedia Commons. Only files marked CC0 or p
 - 2021 Toyota RAV4 PHV.jpg — CC0 — https://commons.wikimedia.org/wiki/File:2021_Toyota_RAV4_PHV.jpg
 - 2022 Lada Vesta sedan white front.jpg — CC0 — https://commons.wikimedia.org/wiki/File:2022_Lada_Vesta_sedan_white_front.jpg
 
-## restaurant
-- A Caesar salad.jpg — CC0 — https://commons.wikimedia.org/wiki/File:A_Caesar_salad.jpg
-- Pizza 11.jpg — CC0 — https://commons.wikimedia.org/wiki/File:Pizza_11.jpg
-- Fried egg sunny side up 2.jpg — CC0 — https://commons.wikimedia.org/wiki/File:Fried_egg_sunny_side_up_2.jpg
-- Tomahawk steaks on the grill.jpg — CC0 — https://commons.wikimedia.org/wiki/File:Tomahawk_steaks_on_the_grill.jpg
-- Cup of tea image.jpg — CC0 — https://commons.wikimedia.org/wiki/File:Cup_of_tea_image.jpg
-- Strawberry cocktail drink (Unsplash).jpg — CC0 — https://commons.wikimedia.org/wiki/File:Strawberry_cocktail_drink_(Unsplash).jpg
-- Bolo de chocolate em Mogi das Cruzes.jpg — CC0 — https://commons.wikimedia.org/wiki/File:Bolo_de_chocolate_em_Mogi_das_Cruzes.jpg
+## restaurant, botfactory
+Dishes, drinks and coffee goods are AI-generated images made for the demos. They show no real product or place.
 
 ## storage
 - Tomahawk steaks on the grill.jpg — CC0 — https://commons.wikimedia.org/wiki/File:Tomahawk_steaks_on_the_grill.jpg

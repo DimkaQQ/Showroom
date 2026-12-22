@@ -22,7 +22,7 @@ export const nicheUi: Record<Lang, NicheUi> = {
     "others": "Other business types",
     "back": "Back to home",
     "areas": "We work with businesses all over the world, remotely.",
-    "label": "For"
+    "label": "Industries"
   },
   "ru": {
     "feat": "Что входит",
@@ -41,7 +41,7 @@ export const nicheUi: Record<Lang, NicheUi> = {
     "others": "Другие виды бизнеса",
     "back": "На главную",
     "areas": "Работаем с бизнесом по всему миру, удалённо.",
-    "label": "Для"
+    "label": "Отрасли"
   },
   "de": {
     "feat": "Was enthalten ist",
@@ -60,7 +60,7 @@ export const nicheUi: Record<Lang, NicheUi> = {
     "others": "Weitere Branchen",
     "back": "Zur Startseite",
     "areas": "Wir arbeiten mit Unternehmen auf der ganzen Welt, remote.",
-    "label": "Für"
+    "label": "Branchen"
   },
   "fr": {
     "feat": "Ce qui est inclus",
@@ -79,7 +79,7 @@ export const nicheUi: Record<Lang, NicheUi> = {
     "others": "Autres types d'activité",
     "back": "Retour à l'accueil",
     "areas": "Nous travaillons avec des entreprises du monde entier, à distance.",
-    "label": "Pour"
+    "label": "Secteurs"
   },
   "sk": {
     "feat": "Čo obsahuje",
@@ -98,7 +98,7 @@ export const nicheUi: Record<Lang, NicheUi> = {
     "others": "Ďalšie druhy podnikania",
     "back": "Späť na úvod",
     "areas": "Pracujeme s firmami po celom svete, na diaľku.",
-    "label": "Pre"
+    "label": "Odvetvia"
   },
   "cs": {
     "feat": "Co obsahuje",
@@ -117,7 +117,7 @@ export const nicheUi: Record<Lang, NicheUi> = {
     "others": "Další druhy podnikání",
     "back": "Zpět na úvod",
     "areas": "Pracujeme s firmami po celém světě, na dálku.",
-    "label": "Pro"
+    "label": "Obory"
   },
   "kk": {
     "feat": "Не кіреді",
@@ -136,7 +136,7 @@ export const nicheUi: Record<Lang, NicheUi> = {
     "others": "Бизнестің басқа түрлері",
     "back": "Басты бетке",
     "areas": "Біз бүкіл әлемде бизнеспен қашықтан жұмыс істейміз.",
-    "label": "Үшін"
+    "label": "Салалар"
   }
 };
 
@@ -162,7 +162,7 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
         "Approve, reschedule or cancel a booking in one click",
         "Customer and car history, and the day's workload at a glance"
       ],
-      "example": "Our Servisio demo shows a service centre run this way: a booking that finds a bay, a mechanic and parts, a live job board, and the customer approving extra work from an SMS link. Your version is built around your services and staff.",
+      "example": "Our Servisio demo shows it working: a client books on the phone, answers the reminder with one tap, and a waiting list takes over a cancelled slot. Your version is built around your services and staff.",
       "faq": [
         {
           "q": "Can it connect to our garage software?",
@@ -193,7 +193,7 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
         "Подтвердить, перенести или отменить запись в один клик",
         "История клиентов и автомобилей, загрузка дня на одном экране"
       ],
-      "example": "Наше демо Servisio показывает сервис, работающий так: запись подбирает пост, мастера и детали, живая доска работ и клиент, который согласует доп. работы по ссылке из SMS. Ваша версия строится под ваши услуги и сотрудников.",
+      "example": "Наше демо Servisio показывает это в работе: клиент записывается с телефона, отвечает на напоминание одним нажатием, а отменённое время занимает лист ожидания. Ваша версия строится под ваши услуги и сотрудников.",
       "faq": [
         {
           "q": "Можно ли связать систему с нашей программой для сервиса?",
@@ -224,7 +224,7 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
         "Buchung mit einem Klick bestätigen, verschieben oder stornieren",
         "Kunden- und Fahrzeughistorie sowie die Tagesauslastung auf einen Blick"
       ],
-      "example": "Unsere Servisio-Demo zeigt eine so geführte Werkstatt: eine Buchung, die Arbeitsplatz, Mechaniker und Teile findet, eine Live-Auftragstafel und den Kunden, der Zusatzarbeiten per SMS-Link freigibt. Ihre Version richtet sich nach Ihren Leistungen und Ihrem Team.",
+      "example": "Unsere Servisio-Demo zeigt es in Aktion: Kunden buchen am Handy, beantworten die Erinnerung mit einem Tippen, und die Warteliste übernimmt abgesagte Zeiten. Ihre Version richtet sich nach Ihren Leistungen und Ihrem Team.",
       "faq": [
         {
           "q": "Lässt sich das System an unsere Werkstattsoftware anbinden?",
@@ -255,7 +255,7 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
         "Valider, déplacer ou annuler une réservation en un clic",
         "Historique des clients et des véhicules, charge du jour en un coup d'œil"
       ],
-      "example": "Notre démo Servisio montre un garage géré ainsi : une réservation qui trouve un poste, un mécanicien et les pièces, un tableau d'ordres en direct et le client qui approuve les travaux supplémentaires via un lien SMS. Votre version est conçue autour de vos prestations et de votre équipe.",
+      "example": "Notre démo Servisio le montre en action : le client réserve sur son téléphone, répond au rappel en un geste, et la liste d'attente reprend les créneaux annulés. Votre version est conçue autour de vos prestations et de votre équipe.",
       "faq": [
         {
           "q": "Peut-on le relier à notre logiciel de garage ?",
@@ -286,7 +286,7 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
         "Schváliť, presunúť alebo zrušiť rezerváciu jedným klikom",
         "História zákazníkov a áut a vyťaženosť dňa na prvý pohľad"
       ],
-      "example": "Naša ukážka Servisio ukazuje takto vedený servis: rezerváciu, ktorá nájde stanovište, mechanika a diely, živú tabuľu zákaziek a zákazníka, ktorý schváli práce navyše cez odkaz v SMS. Verzia pre váš servis sa robí podľa vašich služieb a ľudí.",
+      "example": "Naša ukážka Servisio to ukazuje v praxi: klient sa objedná v telefóne, na pripomienku odpovie jedným ťuknutím a zrušený čas obsadí čakacia listina. Verzia pre váš servis sa robí podľa vašich služieb a ľudí.",
       "faq": [
         {
           "q": "Dá sa prepojiť s naším softvérom pre servis?",
@@ -317,7 +317,7 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
         "Schválit, přesunout nebo zrušit rezervaci jedním klikem",
         "Historie zákazníků a aut a vytížení dne na první pohled"
       ],
-      "example": "Naše ukázka Servisio ukazuje takto vedený servis: rezervaci, která najde stání, mechanika a díly, živou tabuli zakázek a zákazníka, který schválí práce navíc přes odkaz v SMS. Verze pro váš servis se dělá podle vašich služeb a lidí.",
+      "example": "Naše ukázka Servisio to ukazuje v praxi: klient se objedná v telefonu, na připomínku odpoví jedním klepnutím a zrušený čas obsadí čekací listina. Verze pro váš servis se dělá podle vašich služeb a lidí.",
       "faq": [
         {
           "q": "Dá se propojit s naším softwarem pro servis?",
@@ -348,7 +348,7 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
         "Жазылуды бір рет басумен растау, ауыстыру немесе болдырмау",
         "Клиенттер мен көліктер тарихы, күн жүктемесі бір экранда"
       ],
-      "example": "Біздің Servisio демосы осындай сервисті көрсетеді: бос орынды, шебер мен қосалқы бөлшектерді өзі таңдайтын жазылу, жұмыстардың тірі тақтасы және қосымша жұмыстарды SMS-сілтеме арқылы келісетін клиент. Сервисіңізге арналған нұсқа қызметтеріңіз бен қызметкерлеріңізге бейімделеді.",
+      "example": "Біздің Servisio демосы мұны іс жүзінде көрсетеді: клиент телефоннан жазылады, еске салуға бір басумен жауап береді, ал босаған уақытты күту тізімі толтырады. Сізге арналған нұсқа қызметтеріңіз бен қызметкерлеріңізге бейімделеді.",
       "faq": [
         {
           "q": "Жүйені біздің сервис бағдарламасымен байланыстыруға бола ма?",
@@ -602,7 +602,7 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
         "Daily takings, average bill and best-selling dishes",
         "Several locations in one system"
       ],
-      "example": "Our RestOS demo shows the live order board, menu management and analytics running on sample data. Your version is shaped around your menu and your team.",
+      "example": "Our RestOS demo shows it working on sample data: ordering and payment on the phone, the kitchen screen, the menu with sold-out dishes and revenue by hour. Your version is shaped around your menu and your team.",
       "faq": [
         {
           "q": "Do we have to replace our till?",
@@ -633,7 +633,7 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
         "Выручка за день, средний чек и самые продаваемые блюда",
         "Несколько заведений в одной системе"
       ],
-      "example": "Наше демо RestOS показывает живую доску заказов, управление меню и аналитику на тестовых данных. Ваша версия строится под ваше меню и вашу команду.",
+      "example": "Наше демо RestOS показывает это на тестовых данных: заказ и оплата с телефона, экран кухни, меню со стоп-листом и выручка по часам. Ваша версия строится под ваше меню и вашу команду.",
       "faq": [
         {
           "q": "Нужно ли менять нашу кассу?",
@@ -664,7 +664,7 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
         "Tagesumsatz, durchschnittliche Rechnung und beliebteste Gerichte",
         "Mehrere Standorte in einem System"
       ],
-      "example": "Unsere RestOS-Demo zeigt die Live-Bestelltafel, Speisekartenverwaltung und Auswertungen mit Beispieldaten. Ihre Version richtet sich nach Ihrer Speisekarte und Ihrem Team.",
+      "example": "Unsere RestOS-Demo zeigt es mit Beispieldaten: Bestellung und Zahlung am Handy, Küchenbildschirm, Karte mit ausverkauften Gerichten und Umsatz pro Stunde. Ihre Version richtet sich nach Ihrer Speisekarte und Ihrem Team.",
       "faq": [
         {
           "q": "Müssen wir unsere Kasse ersetzen?",
@@ -695,7 +695,7 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
         "Recette du jour, ticket moyen et plats les plus vendus",
         "Plusieurs établissements dans un seul système"
       ],
-      "example": "Notre démo RestOS montre le tableau de commandes en direct, la gestion de la carte et les statistiques avec des données d'exemple. Votre version est conçue autour de votre carte et de votre équipe.",
+      "example": "Notre démo RestOS le montre avec des données d'exemple : commande et paiement sur téléphone, écran de cuisine, carte avec plats épuisés et recette par heure. Votre version est conçue autour de votre carte et de votre équipe.",
       "faq": [
         {
           "q": "Faut-il remplacer notre caisse ?",
@@ -726,7 +726,7 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
         "Denné tržby, priemerný účet a najpredávanejšie jedlá",
         "Viac prevádzok v jednom systéme"
       ],
-      "example": "Naša ukážka RestOS ukazuje živú tabuľu objednávok, správu menu a analytiku na vzorových dátach. Vaša verzia sa robí podľa vášho menu a tímu.",
+      "example": "Naša ukážka RestOS to ukazuje na vzorových dátach: objednávka a platba v telefóne, obrazovka kuchyne, menu s vypredanými jedlami a tržby po hodinách. Vaša verzia sa robí podľa vášho menu a tímu.",
       "faq": [
         {
           "q": "Musíme meniť našu pokladňu?",
@@ -757,7 +757,7 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
         "Denní tržby, průměrný účet a nejprodávanější jídla",
         "Více provozoven v jednom systému"
       ],
-      "example": "Naše ukázka RestOS ukazuje živou tabuli objednávek, správu menu a analytiku na vzorových datech. Vaše verze se dělá podle vašeho menu a týmu.",
+      "example": "Naše ukázka RestOS to ukazuje na vzorových datech: objednávka a platba v telefonu, obrazovka kuchyně, menu s vyprodanými jídly a tržby po hodinách. Vaše verze se dělá podle vašeho menu a týmu.",
       "faq": [
         {
           "q": "Musíme měnit naši pokladnu?",
@@ -788,7 +788,7 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
         "Күн түсімі, орташа чек және ең көп сатылатын тағамдар",
         "Бір жүйеде бірнеше нүкте"
       ],
-      "example": "Біздің RestOS демосы тапсырыстардың тірі тақтасын, мәзірді басқаруды және аналитиканы мысал деректермен көрсетеді. Сіздің нұсқаңыз мәзіріңіз бен командаңызға бейімделеді.",
+      "example": "Біздің RestOS демосы мұны мысал деректермен көрсетеді: телефоннан тапсырыс пен төлем, ас үй экраны, стоп-листі бар мәзір және сағат бойынша түсім. Сіздің нұсқаңыз мәзіріңіз бен командаңызға бейімделеді.",
       "faq": [
         {
           "q": "Кассамызды ауыстыру керек пе?",

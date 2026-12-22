@@ -36,8 +36,8 @@ export const cs: Translations = {
     tryOn: "Zpět k posouvání",
     projects: [
       {
-        tagline: "Chytrý systém pro autoservis",
-        description: "Rezervace, která přiřadí stání, mechanika a díly na skladě, živá tabule zakázek, schvalování prací navíc zákazníkem přes odkaz v SMS, kontrola skladu a pohled majitele se záznamem změn.",
+        tagline: "Rezervace a rozvrh pro servisy, ordinace a salony",
+        description: "Klient se objedná sám, připomínky odcházejí automaticky a zrušený čas zaplní čekací listina. Ukázka pro autoservis, ordinaci a salon.",
       },
       {
         tagline: "Chytrý rozvrh pro ordinace",
@@ -78,9 +78,8 @@ export const cs: Translations = {
           "B2B obchodní platforma pro paliva na evropských terminálech od Rotterdamu po Terst. Živá cenová reference, P2P marketplace pro naftu, benzin a letecký petrolej, kalkulačka ceny s dodáním a platby přes Stripe.",
       },
       {
-        tagline: "Provoz restaurace",
-        description:
-          "Provozní systém pro restaurace: živá tabule objednávek s pohledem pro kuchyň, správa menu a hostů, plánování směn personálu, věrnostní body a analytika napříč provozy.",
+        tagline: "Objednávka z telefonu, kuchyně a tržby",
+        description: "Host objedná a zaplatí v telefonu, kuchyně vidí objednávku hned a majitel tržby celý den. Vyzkoušejte ukázku s názvem své restaurace.",
       },
       {
         tagline: "Zaškolování zaměstnanců a HR",
@@ -88,9 +87,8 @@ export const cs: Translations = {
           "HR platforma ve formě PWA pro personál restaurací. Hravé zaškolování s XP a certifikáty, skupinový chat s AI a denní kontrolní seznamy směn.",
       },
       {
-        tagline: "Konstruktér Telegram botů",
-        description:
-          "Vizuální konstruktér Telegram botů z bloků, jako Mini App. Přetáhněte uvítací zprávy, tlačítka a bloky doručení a za pár minut zveřejněte živého bota.",
+        tagline: "Obchod, kurz a klub v Telegramu",
+        description: "Prodávejte zboží, veďte kurz a placený klub v Telegramu a vše řiďte z jednoho místa. Ukázka s názvem vaší značky.",
       },
     ],
   },
@@ -216,63 +214,6 @@ export const cs: Translations = {
     contactCta: "Probrat podobný projekt",
     other: "Další projekty",
     sample: "Ukázka běží na vzorových datech.",
-  },
-  faq: {
-    title: "Otázky a odpovědi",
-    items: [
-      {
-        q: "Čím se zabývá Mirelli Studio?",
-        a: "Mirelli Studio pomáhá firmám po celém světě se softwarem, který skutečně potřebují: web, který přináší poptávky, online rezervace a objednávky, jednoduchý systém místo Excelu, propojení nástrojů, které už používáte, Telegram boty a hosting a podpora, aby vše fungovalo. Od prvního rozhovoru až po hotový zdokumentovaný systém máte jednoho člověka.",
-      },
-      {
-        q: "Jaké produkty už byly vytvořeny?",
-        a: "Dvanáct produktů, každý se živou ukázkou na vzorových datech: chytrý systém pro autoservis, chytrý rozvrh pro ordinace, coworkingový systém s přístupem dveřmi, ERP pro distribuci paliva, B2B obchodní platforma pro paliva, provozní systém pro restaurace, sklad a nákup pro gastronomii, aplikace pro zaškolování zaměstnanců, peer-to-peer marketplace pro pronájem aut, vzdělávací platforma pro trading se simulátorem, AI plánovač spuštění produktu a konstruktér Telegram botů.",
-      },
-      {
-        q: "Jaké technologie se používají?",
-        a: "TypeScript, React a Next.js ve frontendu; Python s FastAPI, Node.js a PostgreSQL v backendu; Redis, Docker a Linux pro infrastrukturu; Stripe pro platby a Telegram Bot API pro boty. Technologie se vybírá podle projektu, ne naopak.",
-      },
-      {
-        q: "Umíte vytvořit Telegram bota nebo Mini App?",
-        a: "Ano. BotFactory, jeden z dvanácti produktů, je vizuální konstruktér Telegram botů jako Mini App, s platbami, prodejním trychtýřem a přehledem kupujících. Boti pro prodej, podporu, kurzy a komunity jsou základní služba.",
-      },
-      {
-        q: "Jak probíhá projekt?",
-        a: "Ve čtyřech krocích: analýza s písemným rozsahem a odhadem, design s klikacími prototypy, vývoj s funkčním softwarem na staging adrese každý týden, poté spuštění a provoz s monitoringem a dokumentací. Produkt vidíte růst místo čtení stavových zpráv.",
-      },
-      {
-        q: "Podepisujeme smlouvu?",
-        a: "Jak vám vyhovuje: smlouvu nebo jednoduchou písemnou dohodu, ve které je uvedeno, co se dělá, dokdy a za jakou cenu. V obou případech se rozsah a cena písemně dohodnou před začátkem práce a komunikujeme přímo, bez obchodního oddělení mezi námi.",
-      },
-      {
-        q: "Musím se vyznat v IT?",
-        a: "Ne. Popište problém vlastními slovy: co zabírá příliš mnoho času, na co se ptají zákazníci, co děláte dnes ručně. Možnosti vysvětlíme jednoduše a navrhneme nejjednodušší, která problém vyřeší.",
-      },
-      {
-        q: "Kde se software hostuje a jak se nakládá s daty?",
-        a: "Tento web a jeho ukázky běží na rychlých a spolehlivých serverech a nepoužívají cookies, analytické nástroje ani požadavky na třetí strany. U projektů pro klienty systém hostujeme, držíme ho online nepřetržitě a navrhujeme ho šetrně k datům, s dokumentací, abyste nikdy nebyli svázaní.",
-      },
-      {
-        q: "Kolik stojí projekt?",
-        a: "Záleží na rozsahu. Po krátkém úvodním rozhovoru dostanete písemný odhad s pevně daným rozsahem, takže ještě před začátkem víte, co dostanete a kolik to bude stát.",
-      },
-      {
-        q: "Jaké systémy lze vytvořit nebo propojit?",
-        a: "ERP a interní nástroje, SaaS platformy, marketplace, zákaznické portály, mobile-first aplikace a PWA, Telegram boty a Mini Apps, platební a API integrace a automatizace kolem vašich stávajících systémů. Pokud váš obchodní proces běží na softwaru, Mirelli Studio ho umí vytvořit, propojit s vašimi nástroji nebo nahradit. Pokud něco leží mimo silné stránky studia, dozvíte se to dřív, než do toho investujete.",
-      },
-      {
-        q: "Vracejí se klienti?",
-        a: "Ano. Spolupracovali jsme s více než 100 klienty a každý z nich se vrátil s novým nápadem.",
-      },
-      {
-        q: "V jakých jazycích pracujete?",
-        a: "V angličtině a ruštině. Tento web je dostupný v angličtině, ruštině, kazaštině, němčině, francouzštině, slovenštině a češtině.",
-      },
-      {
-        q: "Je Mirelli Studio totéž co Studio Mirelli?",
-        a: "Ne. Mirelli Studio (mirelli.eu) je studio softwaru a webů: rezervační systémy, firemní systémy, weby a Telegram boty. Není spojeno se Studio Mirelli (studiomirelli.com), online obchodem s oblečením, ani s jinými firmami s podobným názvem.",
-      },
-    ],
   },
   privacy: {
     metaTitle: "Ochrana osobních údajů – Mirelli Studio",

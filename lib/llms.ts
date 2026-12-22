@@ -2,6 +2,7 @@ import { niches, nicheSlugs } from "./niches";
 import { siteConfig, projects } from "./data";
 import { cases } from "./cases";
 import { translations } from "./translations";
+import { homeText } from "./home-text";
 import { urlOf, abs } from "./seo";
 
 // Plain-text summary for AI assistants and search crawlers (llms.txt convention). English; Russian pages are linked.
@@ -50,12 +51,13 @@ export function llmsTxt(): string {
   lines.push("");
 
   lines.push("## Frequently asked questions", "");
-  for (const f of en.faq.items) lines.push(`- ${f.q} ${f.a}`);
+  for (const f of homeText.en.faq.items) lines.push(`- ${f.q} ${f.a}`);
   lines.push("");
 
   lines.push("## Optional", "");
   lines.push(`- [Full text for language models](${abs("/llms-full.txt")})`);
   lines.push(`- [Russian version](${abs("/ru/")}), [Kazakh version](${abs("/kk/")}), [German version](${abs("/de/")}), [French version](${abs("/fr/")}), [Slovak version](${abs("/sk/")}), [Czech version](${abs("/cs/")})`);
+  lines.push(`- [Pricing](${urlOf("en", "price")}): indicative ranges and a calculator`);
   lines.push(`- [Privacy](${urlOf("en", "privacy")})`);
   lines.push(`- [Sitemap](${abs("/sitemap.xml")})`, "");
   return lines.join("\n");
@@ -77,6 +79,6 @@ export function llmsFullTxt(): string {
     lines.push(`Case study: ${urlOf("en", `work/${p.id}`)}`, `Live demo (sample data): https://${p.subdomain}.${siteConfig.domain}`, "");
   });
   lines.push("## Frequently asked questions", "");
-  for (const f of en.faq.items) lines.push(`### ${f.q}`, f.a, "");
+  for (const f of homeText.en.faq.items) lines.push(`### ${f.q}`, f.a, "");
   return lines.join("\n");
 }

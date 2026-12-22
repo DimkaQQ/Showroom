@@ -21,3 +21,4 @@ tsconfig.tsbuildinfo
 # secrets
 server/contact/.env
 bot/lang.json
+tools/.shots/

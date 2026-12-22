@@ -21,14 +21,17 @@ const server = createServer((req, res) => {
 mkdirSync(join(root, "tools", ".shots"), { recursive: true });
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : readdirSync(join(root, "demos"), { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== "cv").map((d) => d.name);
 const browser = await chromium.launch();
-for (const id of ids) {
-  const page = await browser.newPage({ viewport: { width: 1200, height: 750 }, deviceScaleFactor: 1 });
+// The two-sided demos have their own languages: English is the default picture, Russian and Kazakh get their own.
+const NEW = ["restaurant", "garage", "botfactory"];
+const shots = ids.flatMap((id) => (NEW.includes(id) ? [[id, "?lang=en&skip=1", id], [id, "?lang=ru&skip=1", `${id}-ru`], [id, "?lang=kk&skip=1", `${id}-kk`]] : [[id, "", id]]));
+for (const [id, query, name] of shots) {
+  const page = await browser.newPage({ viewport: NEW.includes(id) ? { width: 1320, height: 825 } : { width: 1200, height: 750 }, deviceScaleFactor: NEW.includes(id) ? 2 : 1 });
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto(`http://localhost:4174/${id}/`, { waitUntil: "networkidle" }).catch(() => {});
+  await page.goto(`http://localhost:4174/${id}/${query}`, { waitUntil: "networkidle" }).catch(() => {});
   await page.waitForTimeout(1200);
-  await page.screenshot({ path: join(root, "tools", ".shots", `${id}.png`) });
-  console.log(id, errors.length ? "PAGE ERRORS: " + errors.join(" | ") : "ok");
+  await page.screenshot({ path: join(root, "tools", ".shots", `${name}.png`) });
+  console.log(name, errors.length ? "PAGE ERRORS: " + errors.join(" | ") : "ok");
   await page.close();
 }
 await browser.close();

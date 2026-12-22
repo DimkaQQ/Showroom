@@ -1,354 +1,339 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light" data-fx="push">
+<!doctype html>
+<html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Servisio — smart service-centre system (demo)</title>
-<meta name="description" content="Demo: smart booking for a car service. Slots are matched to bay, mechanic and parts in stock; jobs move through a live board; customers approve extra work from their phone. Sample data shown.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Servisio</title>
+<meta name="description" content="Book a visit as a client and watch the schedule fill itself: reminders, cancellations and the waiting list.">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&display=swap" rel="stylesheet">
 <style>
-/*@kit.css*/
-:root[data-theme="light"] {
-  --bg: #eef1f5; --surface: #ffffff; --raised: #f4f6f9; --hover: #e9edf3; --border: #dde3ec; --rule: #edf0f5;
-  --text: #13202e; --muted: #56657a; --faint: #6b7a8e;
-  --accent: #1456d9; --accent-ink: #ffffff; --accent-bg: #e3ecfd;
-  --font: "Hanken Grotesk", system-ui, sans-serif; --display: "Hanken Grotesk", system-ui, sans-serif;
+/*@studio.css*/
+:root { --f: "Onest", system-ui, sans-serif; }
+/* client */
+.c-pad { padding: 26px 20px 120px; }
+.c-pad h3 { font-size: 27px; line-height: 1.12; font-weight: 600; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.c-pad .sub { color: var(--mut); margin: 6px 0 20px; }
+.opt { display: flex; align-items: center; width: 100%; min-height: 72px; padding: 12px 16px; margin-bottom: 10px; border-radius: 18px; background: var(--soft); }
+.opt span { flex: 1; font-weight: 600; font-size: 16px; line-height: 1.25; padding-right: 12px; }
+.opt small { display: block; font-weight: 400; color: var(--mut); font-size: 14px; margin-top: 2px; }
+.opt > b { font-weight: 600; white-space: nowrap; }
+.back { display: inline-flex; align-items: center; min-height: 44px; margin: -10px 0 6px -4px; padding: 0 8px 0 4px; font-size: 15px; color: var(--mut); }
+.back .i { font-size: 19px; margin-right: 8px; }
+.days { display: grid; grid-template-columns: repeat(3, 1fr); grid-gap: 8px; margin-bottom: 18px; }
+.days button { min-height: 58px; border-radius: 15px; background: var(--soft); text-align: center; font-size: 14px; line-height: 1.3; }
+.days button[aria-pressed=true] { background: var(--ink); color: #fff; }
+.days b { display: block; font-weight: 600; font-size: 15.5px; }
+.who { display: flex; overflow-x: auto; margin: 0 -20px 16px; padding: 0 20px; scrollbar-width: none; }
+.who::-webkit-scrollbar { display: none; }
+.who button { flex: none; min-height: 42px; padding: 0 15px; margin-right: 6px; border-radius: 21px; background: var(--soft); font-size: 14.5px; }
+.who button[aria-pressed=true] { background: var(--b); color: #fff; font-weight: 600; }
+.times { display: grid; grid-template-columns: repeat(4, 1fr); grid-gap: 8px; }
+.times button { min-height: 46px; border-radius: 13px; text-align: center; box-shadow: inset 0 0 0 1px #c3c9cf; font-weight: 500; }
+.times button[aria-pressed=true] { background: var(--b); color: #fff; box-shadow: none; }
+.dock { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 16px 20px; background: #fff; border-top: 1px solid var(--line); }
+.dock .btn { min-height: 54px; border-radius: 17px; font-size: 16px; }
+.tick { background: var(--b); color: #fff; border-radius: 26px; padding: 24px; }
+.tick p { opacity: .85; }
+.tick .tm { font-size: 46px; line-height: 1; font-weight: 600; letter-spacing: -.04em; margin: 6px 0 20px; }
+.tick li { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid rgba(255,255,255,.22); }
+.tick li span:last-child { font-weight: 600; text-align: right; padding-left: 14px; }
+.push { position: absolute; left: 10px; right: 10px; top: 12px; z-index: 5; background: #fff; border-radius: 22px; padding: 16px; box-shadow: 0 16px 40px rgba(21,24,28,.26); animation: drop .5s cubic-bezier(.16,1,.3,1); }
+@keyframes drop { from { transform: translateY(-120%); } }
+.push .h { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--mut); margin-bottom: 4px; }
+.push p { font-size: 15.5px; line-height: 1.35; }
+.push .two { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 8px; margin-top: 14px; }
+.acts { margin-top: 16px; }
+.acts .btn { margin-top: 10px; min-height: 50px; }
+/* schedule */
+.sch { display: grid; grid-template-columns: minmax(0, 1fr) 268px; flex: 1 1 0; min-height: 0; }
+.dtabs { display: flex; align-items: center; padding: 14px 24px 10px; }
+.dtabs button { min-height: 40px; padding: 0 14px; margin-right: 6px; border-radius: 12px; font-size: 14.5px; color: var(--mut); white-space: nowrap; }
+.dtabs button[aria-pressed=true] { background: var(--ink); color: #fff; font-weight: 600; }
+.dtabs p { flex: 1; text-align: right; color: var(--mut); font-size: 14.5px; }
+.dtabs p b { color: var(--ink); font-weight: 600; }
+.grid { display: grid; grid-template-columns: 44px repeat(3, minmax(0, 1fr)); padding: 0 12px 24px 16px; position: relative; }
+.grid .hd { position: sticky; top: 0; z-index: 3; background: #fff; padding: 6px 8px 10px; font-size: 14.5px; font-weight: 600; line-height: 1.25; border-bottom: 1px solid var(--line); }
+.grid .hd small { display: block; font-weight: 400; color: var(--mut); font-size: 13px; }
+.col { position: relative; height: 684px; border-left: 1px solid var(--line); background: repeating-linear-gradient(#fff 0, #fff 75px, #e6e9ec 75px, #e6e9ec 76px); }
+.hrs { position: relative; height: 684px; font-size: 13px; color: var(--mut); }
+.hrs span { position: absolute; right: 8px; transform: translateY(-50%); }
+.hrs span:first-child { transform: none; }
+.bk { position: absolute; left: 4px; right: 4px; padding: 6px 10px; border-radius: 11px; background: var(--bt); overflow: hidden; line-height: 1.25; font-size: 14px; display: block; }
+.bk b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bk small { display: block; font-size: 13px; color: #444b53; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bk.me { background: var(--b); color: #fff; }
+.bk.me small { color: #fff; }
+.bk.came { background: #eceef0; color: #59616a; }
+.bk.wait { background: #fff; box-shadow: inset 0 0 0 1.5px var(--b); }
+.bk.free { background: repeating-linear-gradient(135deg, #f0f2f4 0, #f0f2f4 6px, #fff 6px, #fff 12px); box-shadow: inset 0 0 0 1px #c3c9cf; color: var(--mut); }
+.bk[aria-expanded=true] { outline: 2.5px solid var(--ink); }
+.logp { border-left: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+.logp h4, .waitl h4 { font-size: 15px; font-weight: 600; padding: 16px 20px 4px; }
+.logp ul { padding: 0 20px 16px; }
+.logp li { padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; line-height: 1.35; }
+.logp li:last-child { border: 0; }
+.logp li small { display: block; color: var(--mut); font-size: 13px; }
+.logp li.hot { font-weight: 600; }
+.waitl { border-top: 1px solid var(--line); padding-bottom: 14px; }
+.waitl p { padding: 5px 20px; font-size: 14.5px; line-height: 1.35; }
+.waitl p small { display: block; color: var(--mut); font-size: 13px; }
+.card { position: absolute; left: 24px; right: 292px; bottom: 20px; z-index: 6; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-gap: 18px; align-items: center; padding: 18px 20px; background: var(--ink); color: #fff; border-radius: 20px; }
+.card p { color: #c9ced4; font-size: 14.5px; }
+.card h4 { font-size: 17px; font-weight: 600; }
+.card .bt { display: flex; }
+.card .btn { background: #3a4047; margin-left: 8px; }
+.card .btn.go { background: #fff; color: var(--ink); }
+.card .x { position: absolute; right: -8px; top: -14px; width: 36px; height: 36px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; box-shadow: 0 2px 10px rgba(21,24,28,.25); }
+/* money */
+.mo { padding: 14px 24px 28px; }
+.mo .cap2 { color: var(--mut); }
+.mo .huge { font-size: 54px; line-height: 1.05; font-weight: 600; letter-spacing: -.045em; margin: 4px 0 8px; white-space: nowrap; }
+.mo-b { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-gap: 40px; margin-top: 30px; }
+.mo-b h4 { font-size: 16px; font-weight: 600; padding-bottom: 8px; }
+.mo-b li { display: flex; justify-content: space-between; padding: 11px 0; border-top: 1px solid var(--line); }
+.mo-b li span:last-child { font-weight: 600; padding-left: 12px; white-space: nowrap; }
+.ld { padding: 9px 0; }
+.ld div { display: flex; justify-content: space-between; margin-bottom: 7px; }
+.ld div b { font-weight: 600; }
+.ld i { display: block; height: 10px; border-radius: 5px; background: var(--b); transition: width .5s cubic-bezier(.16,1,.3,1); }
+@media (max-width: 999px) {
+  .c-pad { padding-top: 22px; }
+  .sch { display: block; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .sch > .scroll { overflow: visible; }
+  .logp { border-left: 0; border-top: 1px solid var(--line); padding-bottom: 130px; }
+  .logp .scroll { overflow: visible; }
+  .dtabs { padding: 12px 16px 8px; }
+  .dtabs button { padding: 0 12px; margin-right: 4px; }
+  .dtabs p span { display: none; }
+  .grid { padding: 0 8px 16px 6px; grid-template-columns: 40px repeat(3, minmax(0, 1fr)); }
+  .grid .hd { position: static; font-size: 13.5px; padding: 4px 6px 8px; }
+  .bk { left: 2px; right: 2px; padding: 5px 7px; font-size: 13px; }
+  .card { left: 10px; right: 10px; bottom: 10px; grid-template-columns: minmax(0, 1fr); grid-gap: 12px; }
+  .card .bt { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; grid-gap: 8px; }
+  .card .btn { margin: 0; padding: 0 6px; }
+  .card .x { right: 10px; top: 10px; background: transparent; color: #fff; box-shadow: none; }
+  .mo { padding: 10px 16px 24px; }
+  .mo-b { grid-template-columns: minmax(0, 1fr); grid-gap: 24px; }
+  .mo .huge { font-size: 42px; }
 }
-.tag { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 6px; font-size: 11.5px; font-weight: 600; background: var(--raised); color: var(--muted); white-space: nowrap; }
-.tag.acc { background: var(--accent-bg); color: var(--accent); } .tag.pos { background: var(--pos-bg); color: var(--pos); } .tag.neg { background: var(--neg-bg); color: var(--neg); } .tag.warn { background: var(--warn-bg); color: var(--warn); }
-.insights { display: grid; gap: 10px; margin-bottom: var(--gap); }
-.ins { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--radius); background: var(--accent-bg); }
-.ins .ic { color: var(--accent); } .ins span { flex: 1; min-width: 0; } .ins.warn { background: var(--warn-bg); } .ins.warn .ic { color: var(--warn); }
-.tl-wrap { overflow-x: auto; }
-.tl { min-width: 760px; position: relative; }
-.tl-h { display: grid; grid-template-columns: 120px 1fr; font-size: 12px; color: var(--faint); height: 24px; }
-.tl-hours { display: grid; grid-template-columns: repeat(9, 1fr); }
-.tl-row { display: grid; grid-template-columns: 120px 1fr; min-height: 56px; border-top: 1px solid var(--rule); }
-.tl-name { padding: 8px 8px 8px 0; font-weight: 600; } .tl-name small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
-.tl-lane { position: relative; background: repeating-linear-gradient(90deg, transparent 0, transparent calc(100%/9 - 1px), var(--rule) calc(100%/9 - 1px), var(--rule) calc(100%/9)); }
-.blk { position: absolute; top: 5px; bottom: 5px; border-radius: 8px; padding: 5px 8px; border: 0; text-align: left; cursor: pointer; overflow: hidden; background: var(--accent-bg); color: var(--text); font-size: 12px; line-height: 1.25; border-left: 4px solid var(--accent); }
-.blk b { display: block; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .blk span { color: var(--muted); white-space: nowrap; }
-.blk.s-work { background: #fff1d6; border-color: #d98a00; } .blk.s-ready { background: var(--pos-bg); border-color: var(--pos); } .blk.s-approval { background: var(--neg-bg); border-color: var(--neg); } .blk.s-diag { background: #ece6fb; border-color: #6a43d6; }
-.blk.new { outline: 2px solid var(--accent); }
-.now { position: absolute; top: 24px; bottom: 0; width: 2px; background: var(--neg); z-index: 3; pointer-events: none; }
-.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
-.slot { text-align: left; padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); cursor: pointer; }
-.slot:hover { border-color: var(--accent); } .slot.rec { border-color: var(--accent); background: var(--accent-bg); }
-.slot b { display: block; font-size: 15px; } .slot span { display: block; color: var(--muted); font-size: 12.5px; }
-.svc { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); cursor: pointer; width: 100%; text-align: left; }
-.svc.on { border-color: var(--accent); background: var(--accent-bg); } .svc .ic { color: var(--accent); } .svc div { flex: 1; min-width: 0; } .svc b { display: block; } .svc span { color: var(--muted); font-size: 12.5px; }
-.svc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; margin-bottom: 14px; }
-.kan { display: grid; grid-template-columns: repeat(6, minmax(190px, 1fr)); gap: 12px; overflow-x: auto; padding-bottom: 8px; }
-.col { background: var(--raised); border-radius: 12px; padding: 10px; min-height: 200px; } .col h3 { font-size: 13px; margin: 2px 4px 10px; display: flex; justify-content: space-between; }
-.jc { display: block; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 8px; cursor: pointer; } .jc:hover { border-color: var(--accent); }
-.jc b { display: block; } .jc span { color: var(--muted); font-size: 12.5px; display: block; }
-.phone { width: 300px; max-width: 100%; margin: 0 auto; border: 8px solid #10161f; border-radius: 30px; background: #fff; padding: 16px; }
-.phone h3 { font-size: 15px; margin-bottom: 4px; }
-.trk { display: grid; gap: 6px; margin: 12px 0; } .trk div { display: flex; gap: 8px; align-items: center; color: var(--faint); font-size: 13px; } .trk i { width: 10px; height: 10px; border-radius: 50%; background: var(--border); } .trk .d { color: var(--text); } .trk .d i { background: var(--pos); } .trk .c { color: var(--text); font-weight: 700; } .trk .c i { background: var(--accent); }
-.logrow { display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid var(--rule); font-size: 13px; } .logrow time { color: var(--faint); width: 52px; flex: none; }
-.who-sw { display: flex; gap: 4px; padding: 3px; background: var(--raised); border-radius: 9px; } .who-sw button { border: 0; background: none; height: 28px; padding: 0 10px; border-radius: 7px; cursor: pointer; color: var(--muted); } .who-sw button.on { background: var(--surface); color: var(--text); font-weight: 600; }
-.top2 { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
-[aria-disabled="true"] { opacity: .5; }
-@media (max-width: 899px) { .kan { grid-template-columns: repeat(6, 78vw); } }
-.rolesm { display: none; } @media (max-width: 899px) { .rolesm { display: flex; margin-bottom: 14px; width: max-content; max-width: 100%; } }
 </style>
 </head>
 <body>
-<div class="notice"><b>Demo</b> Servisio · sample data</div>
-<div class="app">
-  <aside class="side">
-    <div class="brand"><div class="brand-mark"><svg class="ic" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 005 5L21 13l-8 8-5-5 8-8zM3 21l5-5"/></svg></div><div><div class="brand-name">Servisio</div><div class="brand-sub">Nordring Auto</div></div></div>
-    <nav class="nav" id="nav" aria-label="Main"></nav>
-    <div class="side-foot"><div class="who-sw" id="who"></div></div>
-  </aside>
-  <main class="main" id="main"><div class="who-sw rolesm" id="rolesm" aria-label="Role"></div><div id="view"></div></main>
-</div>
-<nav class="tabbar" id="tabbar" aria-label="Sections"></nav>
+<div id="app"></div>
 <script>
-/*@kit.js*/
-'use strict';
-/* ---------- time: today is Thu 12 Nov 2026, clock starts at 10:20 ---------- */
-const DAYS = ['2026-11-12', '2026-11-13', '2026-11-16', '2026-11-17', '2026-11-18'];
-const DL = ['Thu 12 Nov', 'Fri 13 Nov', 'Mon 16 Nov', 'Tue 17 Nov', 'Wed 18 Nov'];
-const T0 = performance.now(), M0 = 10 * 60 + 20;
-const nowMin = () => M0 + Math.floor((performance.now() - T0) / 60000);
-const hm = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
-const OPEN = 8 * 60, CLOSE = 17 * 60;
-const eur = (n) => '€' + fmt(n);
-const NOWTXT = () => hm(nowMin());
+/*@studio.js*/
 
-/* ---------- master data ---------- */
-const BAYS = [
-  { id: 'L1', n: 'Lift 1', t: 'lift' }, { id: 'L2', n: 'Lift 2', t: 'lift' },
-  { id: 'T1', n: 'Tyre bay', t: 'tyre' }, { id: 'D1', n: 'Diagnostics', t: 'diag' },
-];
-const MECH = [
-  { id: 'm1', n: 'Marek Hudec', sk: ['lift', 'diag'] }, { id: 'm2', n: 'Tomáš Varga', sk: ['lift', 'tyre'] },
-  { id: 'm3', n: 'Peter Balog', sk: ['tyre', 'diag'] }, { id: 'm4', n: 'Jana Kováčová', sk: ['diag'] },
-];
-const SERVICES = [
-  { id: 'oil', n: 'Oil and filter service', min: 60, px: 89, t: 'lift', parts: { oil: 1, ofilter: 1 }, ic: 'drop' },
-  { id: 'brake', n: 'Front brake pads', min: 90, px: 149, t: 'lift', parts: { pads: 1 }, ic: 'shield' },
-  { id: 'tyres', n: 'Tyre change, 4 wheels', min: 40, px: 39, t: 'tyre', parts: {}, ic: 'sliders' },
-  { id: 'align', n: 'Wheel alignment', min: 45, px: 59, t: 'tyre', parts: {}, ic: 'sliders' },
-  { id: 'diag', n: 'Computer diagnostics', min: 45, px: 49, t: 'diag', parts: {}, ic: 'search' },
-  { id: 'belt', n: 'Timing belt kit', min: 240, px: 390, t: 'lift', parts: { belt: 1 }, ic: 'wrench' },
-  { id: 'stk', n: 'Pre-inspection check', min: 60, px: 35, t: 'lift', parts: {}, ic: 'check' },
-  { id: 'cabin', n: 'Cabin filter', min: 30, px: 29, t: 'diag', parts: { cfilter: 1 }, ic: 'zap' },
-];
-const SV = Object.fromEntries(SERVICES.map((s) => [s.id, s]));
-const PARTS = {
-  oil: { n: 'Engine oil 5 L', stock: 14, min: 6, px: 38 }, ofilter: { n: 'Oil filter', stock: 20, min: 8, px: 7 },
-  pads: { n: 'Front brake pads', stock: 3, min: 4, px: 46, arrive: [['2026-11-16', 10]] }, belt: { n: 'Timing belt kit', stock: 1, min: 2, px: 180 },
-  cfilter: { n: 'Cabin filter', stock: 12, min: 5, px: 9 },
-};
-const CARS = {
-  'BA 482 KL': { owner: 'Lucia Horváthová', phone: '+421 905 112 340', car: 'Škoda Octavia 2.0 TDI, 2019', km: 148200, last: { oil: 129000, brake: 101000 }, stk: '2026-12-02' },
-  'BL 901 RT': { owner: 'Ján Mikuš', phone: '+421 918 771 220', car: 'VW Golf 1.6 TDI, 2016', km: 212500, last: { oil: 195000 }, stk: '2027-03-14' },
-  'KE 330 AB': { owner: 'Dominika Šebová', phone: '+421 902 540 118', car: 'Hyundai i30 1.4, 2021', km: 61400, last: { oil: 50000, brake: 30000 }, stk: '2026-11-30' },
-  'TT 718 CD': { owner: 'Martin Pavlík', phone: '+421 944 262 809', car: 'Ford Transit 2.2, 2018', km: 187900, last: { oil: 170200, belt: 90000 }, stk: '2027-01-20' },
-  'NR 255 MN': { owner: 'Eva Gregorová', phone: '+421 911 903 004', car: 'Toyota Yaris Hybrid, 2022', km: 38900, last: { oil: 30000 }, stk: '2027-09-01' },
-};
-const INTERVAL = { oil: 15000, brake: 40000, belt: 120000 };
+var L = {
+ru: {
+  title: "Servisio, демо онлайн-записи", capClient: "Телефон клиента", capDesk: "Ваше расписание", tabClient: "Клиент", tabDesk: "Расписание", it: "Представьте, что это ваше расписание",
+  t1: "Запишитесь как клиент", t2: "Ответьте на напоминание", t3: "Отмените чужую запись", t4: "Посмотрите деньги дня",
+  what: "Что нужно сделать?", h24: "Запись открыта круглосуточно", when: "Когда удобно?", any: "Любой", busy: "На этот день всё занято. Выберите другой.", back: "Назад", book: "Записаться", choose: "Выберите время",
+  days: ["Завтра", "Послезавтра", "Через 3 дня"], min: "мин", youin: "Вы записаны", spec: "Мастер", srv: "Услуга", price: "Стоимость", move: "Перенести", cancel: "Отменить запись", more: "Записаться ещё", cancelled: "Запись отменена", cancelledP: "Время уже предложили следующему клиенту. Вы можете записаться снова.", again: "Выбрать время",
+  sms: "Сообщение", now: "сейчас", rem: function (d, tm) { return d + " в " + tm + " ждём вас. Придёте?"; }, yes: "Приду", no: "Не смогу", conf: "Визит подтверждён",
+  sch: "Расписание", money: "Деньги", load: "Загрузка", exp: "Ожидаем", auto: "Система сделала сама", wl: "Лист ожидания", wlnone: "Пусто. Все получили время.", wants: "ждёт окно", you: "Вы", free: "Окно свободно", offer: "Предлагаем окно…",
+  came: "Пришёл", miss: "Не пришёл", cn: "Отменить", stC: "Подтвердил визит", stB: "Ждём подтверждения", stA: "Пришёл", stN: "Не пришёл",
+  l0: "Напоминания на завтра отправлены", l1: "Марат перенёс запись сам", lNew: function (s) { return "Новая запись: " + s; }, lRem: "Отправлено напоминание клиенту", lYes: "Клиент подтвердил визит", lNo: function (tm) { return "Освободилось окно " + tm; }, lOff: function (n) { return "Окно предложено: " + n; }, lFill: function (n, m) { return n + " занимает окно, " + m + " сохранено"; }, lEmpty: "Подходящих в листе ожидания нет. Окно открыто для записи", lMiss: "Клиенту отправлено приглашение на новое время",
+  dayM: "Ждём за день", dayI: function (n, p) { return n + " " + plural(n, "запись", "записи", "записей") + ", загрузка " + p + "%"; }, saved: "Сохранено из отменённых", confd: "Подтвердили визит", calls: "Звонков администратора", loadBy: "Загрузка по мастерам", won: "Что дала автоматика",
+  tIn: "Запись появилась в расписании", tRem: "Клиент ответил, статус обновлён", tFree: "Окно заполнено из листа ожидания", tPush: "Клиенту пришло напоминание",
+  c1: "Записей в день", c2: "Средний чек", c3: "Не приходят", c4: "Сколько из них вернут напоминания", c5: "Минут на звонки по одной записи"
+},
+kk: {
+  title: "Servisio, онлайн-жазылу демосы", capClient: "Клиенттің телефоны", capDesk: "Сіздің кестеңіз", tabClient: "Клиент", tabDesk: "Кесте", it: "Бұл сіздің кестеңіз деп елестетіңіз",
+  t1: "Клиент ретінде жазылыңыз", t2: "Еске салуға жауап беріңіз", t3: "Басқа біреудің жазылуын болдырмаңыз", t4: "Күннің ақшасын қараңыз",
+  what: "Не істеу керек?", h24: "Жазылу тәулік бойы ашық", when: "Қашан ыңғайлы?", any: "Кез келген", busy: "Бұл күні бос уақыт жоқ. Басқа күнді таңдаңыз.", back: "Артқа", book: "Жазылу", choose: "Уақытты таңдаңыз",
+  days: ["Ертең", "Бүрсігүні", "3 күннен кейін"], min: "мин", youin: "Сіз жазылдыңыз", spec: "Маман", srv: "Қызмет", price: "Құны", move: "Ауыстыру", cancel: "Жазылудан бас тарту", more: "Тағы жазылу", cancelled: "Жазылу тоқтатылды", cancelledP: "Бұл уақыт келесі клиентке ұсынылды. Қайта жазыла аласыз.", again: "Уақыт таңдау",
+  sms: "Хабарлама", now: "қазір", rem: function (d, tm) { return d + " сағат " + tm + " сізді күтеміз. Келесіз бе?"; }, yes: "Келемін", no: "Келе алмаймын", conf: "Келу расталды",
+  sch: "Кесте", money: "Ақша", load: "Жүктеме", exp: "Күтілуде", auto: "Жүйе өзі істеді", wl: "Күту тізімі", wlnone: "Бос. Барлығы уақыт алды.", wants: "бос уақыт күтуде", you: "Сіз", free: "Уақыт бос", offer: "Уақытты ұсынып жатырмыз…",
+  came: "Келді", miss: "Келмеді", cn: "Болдырмау", stC: "Келетінін растады", stB: "Растауын күтудеміз", stA: "Келді", stN: "Келмеді",
+  l0: "Ертеңгі еске салулар жіберілді", l1: "Марат уақытын өзі ауыстырды", lNew: function (s) { return "Жаңа жазылу: " + s; }, lRem: "Клиентке еске салу жіберілді", lYes: "Клиент келетінін растады", lNo: function (tm) { return tm + " уақыты босады"; }, lOff: function (n) { return "Уақыт ұсынылды: " + n; }, lFill: function (n, m) { return n + " осы уақытты алды, " + m + " сақталды"; }, lEmpty: "Күту тізімінде лайықты клиент жоқ. Уақыт жазылуға ашық", lMiss: "Клиентке жаңа уақытқа шақыру жіберілді",
+  dayM: "Күнге күтілетін түсім", dayI: function (n, p) { return n + " жазылу, жүктеме " + p + "%"; }, saved: "Бас тартудан сақталғаны", confd: "Келетінін растады", calls: "Әкімшінің қоңыраулары", loadBy: "Мамандар жүктемесі", won: "Автоматика не берді",
+  tIn: "Жазылу кестеде пайда болды", tRem: "Клиент жауап берді, күй жаңарды", tFree: "Бос уақыт күту тізімінен толды", tPush: "Клиентке еске салу келді",
+  c1: "Күніне жазылу", c2: "Орташа чек", c3: "Келмейтіндер", c4: "Еске салу олардың қаншасын қайтарады", c5: "Бір жазылуға кететін қоңырау минуты"
+},
+en: {
+  title: "Servisio, online booking demo", capClient: "Client's phone", capDesk: "Your schedule", tabClient: "Client", tabDesk: "Schedule", it: "Imagine this is your schedule",
+  t1: "Book as a client", t2: "Answer the reminder", t3: "Cancel someone's booking", t4: "See the day's money",
+  what: "What do you need?", h24: "Booking is open around the clock", when: "When suits you?", any: "Anyone", busy: "This day is full. Try another one.", back: "Back", book: "Book", choose: "Choose a time",
+  days: ["Tomorrow", "In 2 days", "In 3 days"], min: "min", youin: "You're booked", spec: "With", srv: "Service", price: "Price", move: "Reschedule", cancel: "Cancel booking", more: "Book again", cancelled: "Booking cancelled", cancelledP: "The slot has already been offered to the next client. You can book again.", again: "Choose a time",
+  sms: "Message", now: "now", rem: function (d, tm) { return d + " at " + tm + ", we're expecting you. Are you coming?"; }, yes: "I'll be there", no: "I can't", conf: "Visit confirmed",
+  sch: "Schedule", money: "Money", load: "Load", exp: "Expected", auto: "Done by the system", wl: "Waiting list", wlnone: "Empty. Everyone got a slot.", wants: "waiting for a slot", you: "You", free: "Slot is free", offer: "Offering the slot…",
+  came: "Arrived", miss: "No-show", cn: "Cancel", stC: "Confirmed the visit", stB: "Waiting for confirmation", stA: "Arrived", stN: "Did not come",
+  l0: "Reminders for tomorrow sent", l1: "Marat moved his own booking", lNew: function (s) { return "New booking: " + s; }, lRem: "Reminder sent to the client", lYes: "The client confirmed the visit", lNo: function (tm) { return "The " + tm + " slot became free"; }, lOff: function (n) { return "Slot offered to " + n; }, lFill: function (n, m) { return n + " takes the slot, " + m + " saved"; }, lEmpty: "No match on the waiting list. The slot is open for booking", lMiss: "The client was invited to pick a new time",
+  dayM: "Expected for the day", dayI: function (n, p) { return n + " bookings, " + p + "% load"; }, saved: "Saved from cancellations", confd: "Confirmed the visit", calls: "Phone calls by staff", loadBy: "Load by specialist", won: "What automation brought",
+  tIn: "The booking is in the schedule", tRem: "The client answered, status updated", tFree: "The slot was filled from the waiting list", tPush: "The client received a reminder",
+  c1: "Bookings per day", c2: "Average bill", c3: "Do not show up", c4: "Share brought back by reminders", c5: "Phone minutes per booking"
+}};
 
-/* ---------- state ---------- */
-let jid = 100;
-const J = [];
-const mkJob = (day, bay, start, svcs, plate, st, mech, extra = {}) => {
-  const dur = svcs.reduce((a, s) => a + SV[s].min, 0);
-  const j = { id: ++jid, day, bay, start, dur, svcs, plate, st, mech, extra: null, log: [], act: 0, ...extra };
-  j.px = svcs.reduce((a, s) => a + SV[s].px, 0);
-  J.push(j); return j;
+// Three businesses on one engine. Service: [slots of 30 min, price in tenge, names]
+var KINDS = {
+  auto: { n: { ru: "Автосервис", kk: "Автосервис", en: "Car service" }, d: { ru: "Ваш автосервис", kk: "Сіздің автосервис", en: "Your car service" },
+    who: { ru: [["Ермек", "Пост 1"], ["Данияр", "Пост 2"], ["Руслан", "Пост 3"]], kk: [["Ермек", "1-пост"], ["Данияр", "2-пост"], ["Руслан", "3-пост"]], en: [["Yermek", "Bay 1"], ["Daniyar", "Bay 2"], ["Ruslan", "Bay 3"]] },
+    sv: [[1, 8000, ["Замена масла", "Май ауыстыру", "Oil change"]], [2, 10000, ["Диагностика", "Диагностика", "Diagnostics"]], [3, 18000, ["Замена колодок", "Қалып ауыстыру", "Brake pads"]], [2, 12000, ["Шиномонтаж", "Шина ауыстыру", "Tyre change"]]] },
+  clinic: { n: { ru: "Клиника", kk: "Клиника", en: "Clinic" }, d: { ru: "Ваша клиника", kk: "Сіздің клиника", en: "Your clinic" },
+    who: { ru: [["Сапарова А.", "Терапевт"], ["Ким В.", "Гигиенист"], ["Оразов Т.", "Терапевт"]], kk: [["Сапарова А.", "Терапевт"], ["Ким В.", "Гигиенист"], ["Оразов Т.", "Терапевт"]], en: [["Dr Saparova", "Dentist"], ["Dr Kim", "Hygienist"], ["Dr Orazov", "Dentist"]] },
+    sv: [[1, 7000, ["Осмотр", "Тексеру", "Check-up"]], [2, 25000, ["Чистка зубов", "Тіс тазалау", "Cleaning"]], [3, 35000, ["Лечение кариеса", "Кариес емдеу", "Filling"]], [2, 60000, ["Отбеливание", "Ағарту", "Whitening"]]] },
+  salon: { n: { ru: "Салон", kk: "Салон", en: "Salon" }, d: { ru: "Ваш салон", kk: "Сіздің салон", en: "Your salon" },
+    who: { ru: [["Алия", "Стилист"], ["Жанна", "Мастер маникюра"], ["Тимур", "Барбер"]], kk: [["Әлия", "Стилист"], ["Жанна", "Маникюр шебері"], ["Тимур", "Барбер"]], en: [["Aliya", "Stylist"], ["Zhanna", "Nail artist"], ["Timur", "Barber"]] },
+    sv: [[1, 6000, ["Укладка", "Шаш сәндеу", "Blow-dry"]], [2, 9000, ["Стрижка", "Шаш қию", "Haircut"]], [3, 12000, ["Маникюр", "Маникюр", "Manicure"]], [4, 35000, ["Окрашивание", "Шаш бояу", "Colouring"]]] }
 };
-mkJob(0, 'L1', 8 * 60, ['oil'], 'BL 901 RT', 'ready', 'm1');
-mkJob(0, 'L1', 9 * 60 + 30, ['brake'], 'KE 330 AB', 'work', 'm1', { act: 100 });
-mkJob(0, 'L2', 8 * 60 + 30, ['belt'], 'TT 718 CD', 'work', 'm2', { act: 0 });
-mkJob(0, 'L2', 13 * 60, ['stk'], 'NR 255 MN', 'booked', 'm2');
-mkJob(0, 'T1', 8 * 60, ['tyres', 'align'], 'BA 482 KL', 'ready', 'm3');
-mkJob(0, 'T1', 11 * 60, ['tyres'], 'NR 255 MN', 'booked', 'm3');
-mkJob(0, 'D1', 9 * 60, ['diag'], 'BL 901 RT', 'approval', 'm4', { extra: { n: 'Replace rear wheel bearing', px: 210 } });
-mkJob(0, 'D1', 14 * 60, ['cabin'], 'KE 330 AB', 'booked', 'm4');
-mkJob(1, 'L1', 9 * 60, ['brake'], 'BA 482 KL', 'booked', 'm1');
-mkJob(1, 'L2', 8 * 60, ['oil', 'cabin'], 'NR 255 MN', 'booked', 'm2');
-mkJob(1, 'L1', 13 * 60, ['brake'], 'KE 330 AB', 'booked', 'm1');
-mkJob(2, 'L1', 8 * 60, ['brake'], 'TT 718 CD', 'booked', 'm1');
-mkJob(2, 'T1', 9 * 60, ['tyres'], 'BL 901 RT', 'booked', 'm3');
-const AUDIT = [['09:58', 'Marek Hudec', 'Started front brake pads for KE 330 AB'], ['09:41', 'System', 'Customer BL 901 RT notified: extra work needs approval'], ['08:55', 'Reception', 'Checked in TT 718 CD']];
-const ORDERS = [];
-let role = 'reception', cur = 'today', day = 0, sel = new Set(), plate = '';
-const PERM = { book: 'reception owner', move: 'reception mechanic owner', money: 'reception owner', control: 'owner', order: 'owner reception' };
-const can = (p) => PERM[p].includes(role);
-const WHO = { reception: 'Reception', mechanic: 'Mechanic', owner: 'Owner' };
-const guard = (p, msg) => { if (can(p)) return true; toast(msg || 'Not available for the ' + WHO[role] + ' role'); return false; };
-const log = (t) => AUDIT.unshift([NOWTXT(), WHO[role], t]);
-const jobName = (j) => j.svcs.map((s) => SV[s].n).join(' + ');
-const car = (p) => CARS[p] || { owner: 'Walk-in customer', phone: '', car: 'Unknown vehicle', km: 0, last: {}, stk: '' };
-const STAGES = [['booked', 'Booked'], ['in', 'Checked in'], ['diag', 'Diagnostics'], ['approval', 'Awaiting approval'], ['work', 'In work'], ['ready', 'Ready']];
-const stName = (s) => (STAGES.find((x) => x[0] === s) || [0, s === 'done' ? 'Collected' : s])[1];
-const stClass = (s) => (s === 'work' ? 's-work' : s === 'ready' ? 's-ready' : s === 'approval' ? 's-approval' : s === 'diag' ? 's-diag' : '');
+var NAMES = { ru: ["Асель", "Марат", "Игорь", "Динара", "Олжас", "Светлана", "Нурлан", "Камила", "Артём", "Гульнар", "Санжар", "Елена", "Бауыржан", "Мадина", "Павел", "Айгуль"], en: ["Assel", "Marat", "Igor", "Dinara", "Olzhas", "Svetlana", "Nurlan", "Kamila", "Artyom", "Gulnar", "Sanzhar", "Yelena", "Bauyrzhan", "Madina", "Pavel", "Aigul"], kk: ["Әсел", "Марат", "Игорь", "Динара", "Олжас", "Светлана", "Нұрлан", "Камила", "Артём", "Гүлнәр", "Санжар", "Елена", "Бауыржан", "Мадина", "Павел", "Айгүл"] };
+var SLOTS = 18, PX = 38;
+var hm = function (s) { var m = 600 + s * 30; return Math.floor(m / 60) + ":" + ("0" + (m % 60)).slice(-2); };
+var K = function () { return KINDS[S.kind]; };
+var sName = function (i) { return K().sv[i][2][LANGS.indexOf(lang)]; };
+var who = function (i) { return K().who[lang][i]; };
+var pName = function (b) { return b.me ? t("you") : NAMES[lang][b.p]; };
 
-/* ---------- smart scheduling ---------- */
-const need = (svcs) => svcs.reduce((a, s) => { for (const [p, q] of Object.entries(SV[s].parts)) a[p] = (a[p] || 0) + q; return a; }, {});
-const bayType = (svcs) => (svcs.some((s) => SV[s].t === 'lift') ? 'lift' : svcs.some((s) => SV[s].t === 'tyre') ? 'tyre' : 'diag');
-function partsAvail(partId, d) {
-  const p = PARTS[partId]; let s = p.stock;
-  (p.arrive || []).forEach(([date, q]) => { if (DAYS.indexOf(date) <= d) s += q; });
-  J.forEach((j) => { if (j.day <= d && !['ready', 'done'].includes(j.st) && j.st !== 'work') s -= need(j.svcs)[partId] || 0; });
-  return s;
-}
-const partsOk = (svcs, d) => Object.entries(need(svcs)).every(([p, q]) => partsAvail(p, d) >= q);
-function findSlots(svcs) {
-  const dur = svcs.reduce((a, s) => a + SV[s].min, 0), type = bayType(svcs), out = [], blocked = [];
-  DAYS.forEach((_, d) => {
-    if (!partsOk(svcs, d)) { blocked.push(d); return; }
-    for (let t = OPEN; t + dur <= CLOSE; t += 30) {
-      if (d === 0 && t < nowMin() + 30) continue;
-      let best = null;
-      BAYS.filter((b) => b.t === type).forEach((b) => {
-        const jobs = J.filter((j) => j.day === d && j.bay === b.id);
-        if (jobs.some((j) => t < j.start + j.dur && t + dur > j.start)) return;
-        MECH.filter((m) => m.sk.includes(type)).forEach((m) => {
-          if (J.some((j) => j.day === d && j.mech === m.id && t < j.start + j.dur && t + dur > j.start)) return;
-          const before = Math.max(0, ...jobs.filter((j) => j.start + j.dur <= t).map((j) => j.start + j.dur)); const gb = t - Math.max(before, OPEN);
-          const after = Math.min(CLOSE, ...jobs.filter((j) => j.start >= t + dur).map((j) => j.start)); const ga = after - (t + dur);
-          const frag = (gb > 0 && gb < 60 ? gb : 0) + (ga > 0 && ga < 60 ? ga : 0);
-          const load = J.filter((j) => j.mech === m.id && j.day === d).reduce((a, j) => a + j.dur, 0);
-          const score = frag * 2 + load / 30 + d * 25 + (t - OPEN) / 20;
-          if (!best || score < best.score) best = { d, t, bay: b, mech: m, score, dur };
-        });
+// [specialist, start slot, service] per day; starts are packed so the day looks real and never overlaps for any of the three businesses
+function seed() {
+  var out = [], id = 1, p = 0;
+  // sequences of service indexes and gaps ("-" = a free half hour) per day and specialist
+  var plan = [
+    ["12-0320-1-", "0-23-1-0--", "3-1-2-02-"],
+    ["2-1--0-3--", "1-0-2---1-", "0--3-1-2--"],
+    ["-1-2---0--", "3--0--1---", "--2--1-0--"]
+  ];
+  plan.forEach(function (d, day) {
+    d.forEach(function (seq, w) {
+      var at = 0;
+      seq.split("").forEach(function (c) {
+        if (c === "-") { at++; return; }
+        var len = KINDS[S.kind].sv[+c][0];
+        if (at + len > SLOTS) return;
+        out.push({ id: id++, day: day, w: w, s: at, n: len, sv: +c, p: p++ % 16, st: (id * 7 + day) % 5 === 0 || day > 1 ? "b" : "c" });
+        at += len;
       });
-      if (best) out.push(best);
-    }
+    });
   });
-  out.sort((a, b) => a.score - b.score);
-  const pick = []; const seen = new Set();
-  for (const s of out) { const k = s.d + '-' + Math.floor(s.t / 120); if (seen.has(k) && pick.length < 3) continue; seen.add(k); pick.push(s); if (pick.length >= 6) break; }
-  pick.sort((a, b) => a.d - b.d || a.t - b.t);
-  const rec = out[0];
-  return { slots: pick, rec, blocked, dur, type };
+  S.b = out; S.wait = [{ p: 5, sv: 1 }, { p: 13, sv: 0 }, { p: 8, sv: 3 }]; S.nid = 1000;
+  S.log = [{ k: "l1" }, { k: "l0" }]; S.saved = 0; S.auto = 2; S.me = null; S.pick = { step: 0, sv: null, w: -1, day: 0, s: null }; S.sel = null; S.push = null; S.day = 0;
 }
+var S = { kind: "auto", tab: "sch" };
+if (KINDS[Q.get("kind")]) S.kind = Q.get("kind");
+seed();
 
-/* ---------- derived insights ---------- */
-function insights() {
-  const r = [];
-  const lowParts = Object.entries(PARTS).filter(([id, p]) => partsAvail(id, 4) < p.min && !ORDERS.includes(id));
-  if (lowParts.length) { const [id, p] = lowParts[0]; r.push({ w: 1, ic: 'alert', t: `${p.n}: ${Math.max(0, partsAvail(id, 4))} left after booked jobs, minimum is ${p.min}. Order ${p.min * 2 - Math.max(0, partsAvail(id, 4))}.`, a: 'Create order', f: `order:${id}` }); }
-  const ap = J.filter((j) => j.st === 'approval');
-  if (ap.length) r.push({ w: 1, ic: 'clock', t: `${car(ap[0].plate).owner} has not answered for ${nowMin() - 9 * 60 - 41} min: extra work ${ap[0].extra.n}, ${eur(ap[0].extra.px)}.`, a: 'Send reminder', f: `remind:${ap[0].id}` });
-  const over = J.filter((j) => j.day === 0 && j.st === 'work' && nowMin() > j.start + j.dur);
-  if (over.length) r.push({ w: 1, ic: 'alert', t: `${over[0].plate} runs over its planned time. The next customer on this lift would wait about ${nowMin() - over[0].start - over[0].dur + 20} min.`, a: 'Notify next customer', f: `late:${over[0].id}` });
-  const due = Object.entries(CARS).filter(([p, c]) => c.last.oil !== undefined && c.km - c.last.oil >= INTERVAL.oil - 1500);
-  const gap = freeGap();
-  if (gap && due.length) r.push({ w: 0, ic: 'zap', t: `Free ${gap.len} min on ${gap.bay} ${DL[gap.d]} ${hm(gap.t)}. ${due.length} customers are due for an oil service: offer them the slot.`, a: 'Send offers', f: `offer:${gap.bay}` });
-  return r;
-}
-function freeGap() {
-  for (let d = 1; d < 3; d++) for (const b of BAYS.filter((b) => b.t === 'lift')) {
-    const js = J.filter((j) => j.day === d && j.bay === b.id).sort((a, b2) => a.start - b2.start);
-    let t = OPEN; for (const j of [...js, { start: CLOSE, dur: 0 }]) { if (j.start - t >= 60) return { d, bay: b.n, t, len: j.start - t }; t = j.start + j.dur; }
+CONF = {
+  id: "garage", brand: 1, name: function () { return K().d[lang]; }, title: function () { return t("title"); }, introTitle: function () { return t("it"); },
+  kinds: function () { return ["auto", "clinic", "salon"].map(function (x) { return [x, KINDS[x].n[lang]]; }); },
+  setKind: function (v) { S.kind = v; seed(); doneTasks = {}; },
+  tasks: function () { return [t("t1"), t("t2"), t("t3"), t("t4")]; },
+  calc: function () {
+    var pc = function (v) { return v + "%"; };
+    return { rows: [
+      { t: t("c1"), min: 5, max: 100, step: 1, v: 20, f: group }, { t: t("c2"), min: 3000, max: 100000, step: 1000, v: 15000, f: money },
+      { t: t("c3"), min: 0, max: 40, step: 1, v: 12, f: pc }, { t: t("c4"), min: 0, max: 80, step: 5, v: 30, f: pc }, { t: t("c5"), min: 0, max: 15, step: 1, v: 5, f: function (v) { return v + " " + t("min"); } }],
+      sum: function (v) { return [v[0] * v[1] * 26 * v[2] / 100 * v[3] / 100, v[0] * 26 * v[4] / 60]; } };
   }
-  return null;
+};
+
+var live = function (b) { return b.st !== "x"; };
+function isFree(day, w, s, n) { return s + n <= SLOTS && !S.b.some(function (b) { return live(b) && b.day === day && b.w === w && s < b.s + b.n && b.s < s + n; }); }
+function freeAt(day, s, n, w) { var l = w >= 0 ? [w] : [0, 1, 2]; for (var i = 0; i < l.length; i++) if (isFree(day, l[i], s, n)) return l[i]; return -1; }
+function log(x, hot) { S.log.unshift({ x: x, hot: hot, at: Date.now() }); S.auto++; if (S.log.length > 30) S.log.pop(); }
+
+VIEWS.client = function () {
+  var p = S.pick, h = "";
+  if (S.push) h += '<div class="push" role="alert"><div class="h"><span>' + esc(biz()) + "</span><span>" + t("now") + "</span></div><p>" + t("rem")(t("days")[S.me.day], hm(S.me.s)) + '</p><div class="two"><button class="btn sm" data-a="yes">' + t("yes") + '</button><button class="btn sm sec" data-a="no">' + t("no") + "</button></div></div>";
+  if (p.step === 0) return h + '<div class="scroll" data-keep="c0"><div class="c-pad"><h3>' + esc(biz()) + '</h3><p class="sub">' + t("h24") + '</p><p class="lab" style="font-size:16px;margin-bottom:12px">' + t("what") + "</p>" + K().sv.map(function (s, i) { return '<button class="opt" data-a="srv" data-v="' + i + '"><span>' + sName(i) + "<small>" + s[0] * 30 + " " + t("min") + '</small></span><b class="num">' + money(s[1]) + "</b></button>"; }).join("") + "</div></div>";
+  if (p.step === 1) {
+    var n = K().sv[p.sv][0], ts = [];
+    for (var s = 0; s <= SLOTS - n; s++) if (freeAt(p.day, s, n, p.w) >= 0) ts.push(s);
+    return h + '<div class="scroll" data-keep="c1"><div class="c-pad"><button class="back" data-a="back">' + ic("arrow-left") + sName(p.sv) + "</button><h3>" + t("when") + '</h3><div style="height:16px"></div><div class="days">' + [0, 1, 2].map(function (d) { return '<button data-a="pday" data-v="' + d + '" aria-pressed="' + (d === p.day) + '">' + (lang === "en" && d ? "In<b>" + (d + 1) + " days</b>" : dayLbl(d)) + "</button>"; }).join("") + '</div><div class="who">' + [-1, 0, 1, 2].map(function (w) { return '<button data-a="pwho" data-v="' + w + '" aria-pressed="' + (w === p.w) + '">' + (w < 0 ? t("any") : who(w)[0]) + "</button>"; }).join("") + '</div>' + (ts.length ? '<div class="times">' + ts.map(function (s) { return '<button class="num" data-a="ptime" data-v="' + s + '" aria-pressed="' + (s === p.s) + '">' + hm(s) + "</button>"; }).join("") + "</div>" : '<p class="sub">' + t("busy") + "</p>") + '</div></div><div class="dock"><button class="btn w" data-a="book"' + (p.s === null ? " disabled" : "") + ">" + (p.s === null ? t("choose") : t("book") + ", " + hm(p.s)) + "</button></div>";
+  }
+  if (p.step === 3) return h + '<div class="scroll"><div class="c-pad up"><h3>' + t("cancelled") + '</h3><p class="sub">' + t("cancelledP") + '</p><button class="btn w" data-a="fresh">' + t("again") + "</button></div></div>";
+  var b = S.me;
+  return h + '<div class="scroll" data-keep="c2"><div class="c-pad" style="padding-bottom:28px"><h3>' + (b.st === "c" ? t("conf") : t("youin")) + '</h3><p class="sub">' + esc(biz()) + '</p><div class="tick"><p>' + t("days")[b.day] + '</p><div class="tm num">' + hm(b.s) + "</div><ul><li><span>" + t("srv") + "</span><span>" + sName(b.sv) + "</span></li><li><span>" + t("spec") + "</span><span>" + who(b.w)[0] + '</span></li><li><span>' + t("price") + '</span><span class="num">' + money(K().sv[b.sv][1]) + '</span></li></ul></div><div class="acts"><button class="btn sec w" data-a="move">' + t("move") + '</button><button class="btn line w" data-a="no">' + t("cancel") + "</button></div></div></div>";
+};
+function dayLbl(d) { return "<b>" + t("days")[d] + "</b>"; }
+
+function stats(day) {
+  var l = S.b.filter(function (b) { return live(b) && b.st !== "n" && b.day === day; });
+  return { n: l.length, sum: l.reduce(function (a, b) { return a + K().sv[b.sv][1]; }, 0), load: Math.round(l.reduce(function (a, b) { return a + b.n; }, 0) / (SLOTS * 3) * 100), conf: l.filter(function (b) { return b.st === "c" || b.st === "a"; }).length, l: l };
 }
-function doInsight(f) {
-  const [k, v] = f.split(':');
-  if (k === 'order') { if (!guard('order')) return; ORDERS.push(v); PARTS[v].arrive = (PARTS[v].arrive || []).concat([[DAYS[3], PARTS[v].min * 2]]); log(`Ordered ${PARTS[v].n} from the supplier`); toast('Order sent: arrives Tue 17 Nov'); }
-  if (k === 'remind') { log('Sent reminder to customer about extra work'); toast('SMS sent: please confirm the extra work'); }
-  if (k === 'late') { log('Told next customer about a delay'); toast('SMS sent to next customer: about 20 min later'); }
-  if (k === 'offer') { log('Offered a free slot to 2 customers'); toast('Offer sent to 2 customers, first to reply gets the slot'); }
-  render();
+VIEWS.desk = function () {
+  return '<div class="desk-top"><h3>' + esc(biz()) + '</h3><div class="tabs" role="tablist">' + [["sch", t("sch")], ["money", t("money")]].map(function (x) { return '<button role="tab" data-a="tab" data-v="' + x[0] + '" aria-selected="' + (S.tab === x[0]) + '">' + x[1] + "</button>"; }).join("") + "</div></div>" + dayTabs() + (S.tab === "sch" ? schedule() : moneyView());
+};
+function dayTabs() {
+  var x = stats(S.day);
+  return '<div class="dtabs">' + [0, 1, 2].map(function (d) { return '<button data-a="day" data-v="' + d + '" aria-pressed="' + (d === S.day) + '">' + t("days")[d] + "</button>"; }).join("") + '<p class="num"><span>' + t("load") + " </span><b>" + x.load + "%</b></p></div>";
+}
+function schedule() {
+  var h = '<div class="sch" data-keep="sch"><div class="scroll" data-keep="grid"><div class="grid"><div class="hd"></div>' + [0, 1, 2].map(function (w) { return '<div class="hd">' + who(w)[0] + "<small>" + who(w)[1] + "</small></div>"; }).join("") + '<div class="hrs num">';
+  for (var i = 0; i < 9; i++) h += '<span style="top:' + i * 76 + 'px">' + (10 + i) + ":00</span>";
+  h += "</div>" + [0, 1, 2].map(function (w) {
+    return '<div class="col">' + S.b.filter(function (b) { return b.day === S.day && b.w === w && (live(b) || b.hold); }).map(function (b) {
+      var pos = "top:" + (b.s * PX + 2) + "px;height:" + (b.n * PX - 5) + "px";
+      if (!live(b)) return '<div class="bk free" style="' + pos + '"><b>' + t("offer") + "</b></div>";
+      var one = b.n === 1;
+      return '<button class="bk ' + (b.me ? "me" : b.st === "a" ? "came" : b.st === "b" || b.st === "n" ? "wait" : "") + (b.fill ? " up" : "") + '" data-a="sel" data-v="' + b.id + '" aria-expanded="' + (S.sel === b.id) + '" style="' + pos + '"><b>' + (one ? pName(b) + ", " + sName(b.sv) : pName(b)) + "</b>" + (one ? "" : "<small>" + sName(b.sv) + "</small>") + "</button>";
+    }).join("") + "</div>";
+  }).join("") + '</div></div><aside class="logp"><h4>' + t("auto") + ": " + S.auto + '</h4><div class="scroll" data-keep="log"><ul>' + S.log.map(function (l) { return '<li class="' + (l.hot ? "hot" : "") + '">' + (l.k ? t(l.k) : l.x()) + "</li>"; }).join("") + '</ul></div><div class="waitl"><h4>' + t("wl") + "</h4>" + (S.wait.length ? S.wait.map(function (x) { return "<p>" + NAMES[lang][x.p] + "<small>" + sName(x.sv) + "</small></p>"; }).join("") : "<p><small>" + t("wlnone") + "</small></p>") + "</div></aside></div>";
+  var b = S.sel && S.b.filter(function (x) { return x.id === S.sel && live(x); })[0];
+  if (b) h += '<div class="card up"><button class="x" data-a="sel" data-v="0" aria-label="' + t("back") + '">' + ic("x") + "</button><div><h4>" + pName(b) + ", " + hm(b.s) + "</h4><p>" + sName(b.sv) + ", " + money(K().sv[b.sv][1]) + ". " + t({ c: "stC", b: "stB", a: "stA", n: "stN" }[b.st]) + '</p></div><div class="bt"><button class="btn sm go" data-a="came">' + t("came") + '</button><button class="btn sm" data-a="miss">' + t("miss") + '</button><button class="btn sm" data-a="cancel">' + t("cn") + "</button></div></div>";
+  return h;
+}
+function moneyView() {
+  var x = stats(S.day);
+  return '<div class="scroll" data-keep="mo"><div class="mo"><p class="cap2">' + t("dayM") + '</p><p class="huge num">' + money(x.sum) + '</p><p class="cap2 num">' + t("dayI")(x.n, x.load) + '</p><div class="mo-b"><section><h4>' + t("won") + '</h4><ul><li><span>' + t("saved") + '</span><span class="num">' + money(S.saved) + "</span></li><li><span>" + t("confd") + '</span><span class="num">' + x.conf + " / " + x.n + "</span></li><li><span>" + t("calls") + '</span><span class="num">0</span></li></ul></section><section><h4>' + t("loadBy") + "</h4>" + [0, 1, 2].map(function (w) {
+    var p = Math.round(x.l.filter(function (b) { return b.w === w; }).reduce(function (a, b) { return a + b.n; }, 0) / SLOTS * 100);
+    return '<div class="ld"><div><span>' + who(w)[0] + '</span><b class="num">' + p + '%</b></div><i style="width:' + Math.max(2, p) + '%"></i></div>';
+  }).join("") + "</section></div></div></div>";
 }
 
-/* ---------- views ---------- */
-const sym = (n) => ic(n);
-function head(t, p, actions = '') { return `<div class="head"><div><h1>${t}</h1><p>${p}</p></div><div class="head-actions">${actions}</div></div>`; }
-function dayTabs() { return `<div class="tabs" role="tablist">${DL.map((d, i) => `<button type="button" role="tab" data-day="${i}" class="${i === day ? 'on' : ''}">${d}</button>`).join('')}</div>`; }
-function timeline(d) {
-  const span = CLOSE - OPEN;
-  const rows = BAYS.map((b) => {
-    const blocks = J.filter((j) => j.day === d && j.bay === b.id).map((j) => `<button type="button" class="blk ${stClass(j.st)} ${j.id === lastId ? 'new' : ''}" data-job="${j.id}" style="left:${(j.start - OPEN) / span * 100}%;width:${j.dur / span * 100}%" aria-label="${esc(jobName(j))}, ${esc(j.plate)}"><b>${esc(j.plate)}</b><span>${esc(jobName(j))}</span></button>`).join('');
-    return `<div class="tl-row"><div class="tl-name">${b.n}<small>${b.t === 'lift' ? 'Lift' : b.t === 'tyre' ? 'Tyres and alignment' : 'Diagnostics'}</small></div><div class="tl-lane">${blocks}</div></div>`;
-  }).join('');
-  const nowx = d === 0 ? `<div class="now" style="left:calc(120px + (100% - 120px) * ${(nowMin() - OPEN) / span})" title="Now ${NOWTXT()}"></div>` : '';
-  return `<div class="tl-wrap"><div class="tl"><div class="tl-h"><div></div><div class="tl-hours">${[8, 9, 10, 11, 12, 13, 14, 15, 16].map((h) => `<span>${h}:00</span>`).join('')}</div></div>${rows}${nowx}</div></div>`;
+ACT.srv = function (v) { S.pick = { step: 1, sv: +v, w: -1, day: S.pick.moving ? S.me.day : 0, s: null, moving: S.pick.moving }; };
+ACT.back = function () { if (S.pick.moving) S.pick = { step: 2 }; else S.pick.step = 0; };
+ACT.pday = function (v) { S.pick.day = +v; S.pick.s = null; };
+ACT.pwho = function (v) { S.pick.w = +v; S.pick.s = null; };
+ACT.ptime = function (v) { S.pick.s = +v; };
+ACT.fresh = function () { S.pick = { step: 0 }; };
+ACT.move = function () { S.pick = { step: 1, sv: S.me.sv, w: -1, day: S.me.day, s: null, moving: true }; };
+ACT.book = function () {
+  var p = S.pick, n = K().sv[p.sv][0], w = freeAt(p.day, p.s, n, p.w);
+  if (w < 0) { p.s = null; return; }
+  if (p.moving && S.me) S.b = S.b.filter(function (b) { return b !== S.me; });
+  var b = { id: ++S.nid, day: p.day, w: w, s: p.s, n: n, sv: p.sv, me: true, st: "b", fill: true };
+  S.b.push(b); S.me = b; S.pick = { step: 2 }; S.day = b.day; S.tab = "sch"; S.sel = null; SHOW = ".bk.me";
+  log(function () { return t("lNew")(sName(b.sv) + ", " + hm(b.s)); }, true);
+  done(0); tell(t("tIn"), "desk");
+  setTimeout(function () {
+    if (S.me !== b || !live(b) || b.st !== "b") return;
+    S.push = true; log(function () { return t("lRem"); }); if (side === "desk") tell(t("tPush"), "client"); paint();
+  }, 5000);
+};
+ACT.yes = function () { S.push = null; S.me.st = "c"; log(function () { return t("lYes"); }, true); done(1); tell(t("tRem"), "desk"); };
+ACT.no = function () { S.push = null; var b = S.me; drop(b); S.me = null; S.pick = { step: 3 }; done(1); };
+ACT.tab = function (v) { S.tab = v; S.sel = null; if (v === "money") done(3); };
+ACT.day = function (v) { S.day = +v; S.sel = null; };
+ACT.sel = function (v) { $("#toast").classList.remove("on"); S.sel = S.sel === +v || v === "0" ? null : +v; };
+var cur = function () { return S.b.filter(function (x) { return x.id === S.sel; })[0]; };
+ACT.came = function () { cur().st = "a"; S.sel = null; };
+ACT.miss = function () { cur().st = "n"; S.sel = null; log(function () { return t("lMiss"); }); };
+ACT.cancel = function () {
+  var b = cur(); S.sel = null;
+  if (b.me) { S.me = null; S.push = null; S.pick = { step: 3 }; }
+  drop(b); done(2);
+};
+// A freed slot is offered to the waiting list: the first person whose service fits takes it a few seconds later.
+function drop(b) {
+  b.st = "x"; b.hold = true; S.day = b.day;
+  log(function () { return t("lNo")(hm(b.s)); });
+  var i = -1;
+  S.wait.forEach(function (x, j) { if (i < 0 && K().sv[x.sv][0] <= b.n) i = j; });
+  var kind = S.kind;
+  if (i < 0) { setTimeout(function () { if (S.kind !== kind) return; b.hold = false; log(function () { return t("lEmpty"); }); paint(); }, 1600); return; }
+  var x = S.wait[i]; S.wait.splice(i, 1);
+  setTimeout(function () { if (S.kind !== kind) return; log(function () { return t("lOff")(NAMES[lang][x.p]); }); paint(); }, 1100);
+  setTimeout(function () {
+    if (S.kind !== kind) return;
+    b.hold = false;
+    if (!isFree(b.day, b.w, b.s, K().sv[x.sv][0])) { S.wait.push(x); paint(); return; }
+    var pr = K().sv[x.sv][1]; S.saved += pr;
+    S.b.push({ id: ++S.nid, day: b.day, w: b.w, s: b.s, n: K().sv[x.sv][0], sv: x.sv, p: x.p, st: "c", fill: true });
+    log(function () { return t("lFill")(NAMES[lang][x.p], money(pr)); }, true);
+    tell(t("tFree"), "desk"); paint();
+  }, 3800);
 }
-let lastId = 0;
-function vToday() {
-  const tj = J.filter((j) => j.day === day);
-  const cap = BAYS.length * (CLOSE - OPEN), used = tj.reduce((a, j) => a + j.dur, 0);
-  const rev = tj.reduce((a, j) => a + j.px + (j.extra && j.extra.ok ? j.extra.px : 0), 0);
-  const ins = day === 0 ? insights() : [];
-  return head('Workshop', `${DL[day]} · ${NOWTXT()} now`, `<button class="btn primary" data-go="book">${sym('plus')} New booking</button>`) +
-    dayTabs() +
-    `<div class="kpis"><div class="kpi"><b>${tj.length}</b><span>jobs</span></div><div class="kpi"><b>${Math.round(used / cap * 100)}<small>%</small></b><span>bays booked</span></div>${can('money') ? `<div class="kpi"><b>${eur(rev)}</b><span>expected revenue</span></div>` : ''}<div class="kpi"><b>${tj.filter((j) => j.st === 'approval').length}</b><span>waiting for approval</span></div></div>` +
-    (ins.length ? `<div class="insights" aria-label="Suggestions">${ins.map((i) => `<div class="ins ${i.w ? 'warn' : ''}">${sym(i.ic)}<span>${esc(i.t)}</span><button class="btn sm" data-ins="${i.f}">${i.a}</button></div>`).join('')}</div>` : '') +
-    `<div class="card"><div class="card-h"><h2>Bays and mechanics</h2><span>Click a job to open it</span></div>${timeline(day)}</div>`;
-}
-function vBook() {
-  const f = sel.size ? findSlots([...sel]) : null;
-  const c = plate ? car(plate) : null;
-  const sug = c ? Object.entries(INTERVAL).filter(([k, v]) => c.km - (c.last[k] || 0) >= v - 1500 && !sel.has(k)).map(([k]) => k) : [];
-  return head('Smart booking', 'Pick the work. The system finds a free bay, a mechanic with the right skill and checks that the parts are in stock.') +
-    `<div class="card" style="margin-bottom:var(--gap)"><div class="card-h"><h2>1. Vehicle</h2><span>Try BA 482 KL, KE 330 AB or TT 718 CD</span></div>
-      <div class="field" style="max-width:320px"><label for="pl">Registration plate</label><input id="pl" value="${esc(plate)}" placeholder="BA 482 KL" autocomplete="off"></div>
-      ${c ? `<p><b>${esc(c.car)}</b> · ${esc(c.owner)} · ${fmt(c.km)} km${c.stk ? ` · inspection valid until ${c.stk}` : ''}</p>${sug.length ? `<div class="ins" style="margin-top:10px">${sym('zap')}<span>Due by mileage: ${sug.map((s) => SV[s].n.toLowerCase()).join(', ')}. Add them to the same visit?</span><button class="btn sm" data-addsug="${sug.join(',')}">Add</button></div>` : ''}` : `<p class="muted">Enter a plate to load the vehicle and its history.</p>`}</div>` +
-    `<div class="card" style="margin-bottom:var(--gap)"><div class="card-h"><h2>2. Work</h2><span>${sel.size ? sel.size + ' selected' : 'Choose one or more'}</span></div><div class="svc-grid">${SERVICES.map((s) => `<button type="button" class="svc ${sel.has(s.id) ? 'on' : ''}" data-svc="${s.id}" aria-pressed="${sel.has(s.id)}">${sym(s.ic)}<div><b>${s.n}</b><span>${s.min} min · from ${eur(s.px)}</span></div></button>`).join('')}</div></div>` +
-    `<div class="card"><div class="card-h"><h2>3. Time</h2><span>${f ? f.dur + ' min · ' + (f.type === 'lift' ? 'needs a lift' : f.type === 'tyre' ? 'needs the tyre bay' : 'diagnostics bay') : ''}</span></div>` +
-    (!f ? `<p class="muted">Select work to see available times.</p>` :
-      `${f.blocked.length ? `<div class="ins warn" style="margin-bottom:12px">${sym('alert')}<span>Parts are not available on ${f.blocked.map((d) => DL[d]).join(', ')}. ${Object.keys(need([...sel])).filter((p) => partsAvail(p, f.blocked[0]) < need([...sel])[p]).map((p) => PARTS[p].n).join(', ')} arrives later.</span></div>` : ''}
-      ${f.slots.length ? `<div class="slots">${f.slots.map((s, i) => `<button type="button" class="slot ${s === f.rec ? 'rec' : ''}" data-slot="${i}"><b>${DL[s.d]} ${hm(s.t)}</b><span>${s.bay.n} · ${s.mech.n}</span>${s === f.rec ? '<span><b style="font-size:12px;color:var(--accent)">Best fit: keeps the day compact</b></span>' : ''}</button>`).join('')}</div>` : `<p class="muted">No free slot this week for this combination.</p>`}`) + `</div>`;
-}
-function vJobs() {
-  return head('Job board', 'Every vehicle in the workshop. Moving a card tells the customer automatically.') +
-    `<div class="kan">${STAGES.map(([k, n]) => { const js = J.filter((j) => j.st === k && j.day === 0); return `<div class="col"><h3>${n}<span class="muted">${js.length}</span></h3>${js.map((j) => `<button type="button" class="jc" data-job="${j.id}"><b>${esc(j.plate)}</b><span>${esc(jobName(j))}</span><span>${hm(j.start)} · ${esc((MECH.find((m) => m.id === j.mech) || {}).n || '')}</span></button>`).join('') || '<p class="muted" style="padding:8px 4px">Nothing here</p>'}</div>`; }).join('')}</div>`;
-}
-function vParts() {
-  return head('Parts and stock', 'Stock is reduced by booked jobs. The system suggests what to order before you run out.') +
-    `<div class="card"><div class="tbl" style="--cols:2fr 1fr 1fr 1.2fr 1fr;--colsm:2fr 1fr 1fr 1fr"><div class="tr th"><div>Part</div><div class="r">In stock</div><div class="r">Needed this week</div><div class="hm">Incoming</div><div class="r">Status</div></div>` +
-    Object.entries(PARTS).map(([id, p]) => { const needW = J.filter((j) => !['ready', 'done', 'work'].includes(j.st)).reduce((a, j) => a + (need(j.svcs)[id] || 0), 0), left = partsAvail(id, 4); const st = left < 0 ? ['neg', 'Short'] : left < p.min ? ['warn', 'Order'] : ['pos', 'OK']; return `<div class="tr"><div class="cell-main"><b>${p.n}</b><span>${eur(p.px)} each</span></div><div class="r">${p.stock}</div><div class="r">${needW}</div><div class="hm">${(p.arrive || []).map(([d, q]) => '+' + q + ' ' + DL[DAYS.indexOf(d)]).join(', ') || '—'}</div><div class="r"><span class="pill ${st[0]}">${st[1]}</span></div></div>`; }).join('') + `</div></div>`;
-}
-function vCustomers() {
-  return head('Customers and vehicles', 'History, mileage and what is due next. Reminders go out without anyone remembering.') +
-    `<div class="card"><div class="tbl" style="--cols:1.6fr 1.4fr 1fr 1.4fr;--colsm:1.4fr 1fr 1fr"><div class="tr th"><div>Customer</div><div>Vehicle</div><div class="r">Mileage</div><div class="hm">Due</div></div>` +
-    Object.entries(CARS).map(([p, c]) => { const due = Object.entries(INTERVAL).filter(([k, v]) => c.last[k] !== undefined && c.km - c.last[k] >= v - 1500).map(([k]) => SV[k].n.split(' ')[0]); return `<div class="tr" data-open data-plate="${p}" tabindex="0" role="button"><div class="cell-main"><b>${c.owner}</b><span>${p}</span></div><div>${c.car}</div><div class="r">${fmt(c.km)} km</div><div class="hm">${due.length ? due.map((d) => `<span class="tag warn">${d}</span>`).join(' ') : '<span class="muted">Nothing due</span>'}</div></div>`; }).join('') + `</div></div>`;
-}
-function vControl() {
-  if (!can('control')) return head('Control', 'Owner view') + `<div class="card empty">Switch to the Owner role (top of the page on a phone, bottom left on desktop) to see utilisation, revenue and the audit log.</div>`;
-  const util = MECH.map((m) => { const mins = J.filter((j) => j.mech === m.id && j.day === day).reduce((a, j) => a + j.dur, 0); return barRow(m.n, mins / (CLOSE - OPEN) * 100, Math.round(mins / (CLOSE - OPEN) * 100) + '%', Math.round(mins / 60 * 10) / 10 + ' h'); }).join('');
-  const rev = DAYS.map((_, d) => J.filter((j) => j.day === d).reduce((a, j) => a + j.px, 0));
-  return head('Control', 'Who works on what, how the workshop is loaded and what happened today.') + dayTabs() +
-    `<div class="grid"><div class="card c6"><div class="card-h"><h2>Mechanic load, ${DL[day]}</h2></div>${util}</div><div class="card c6"><div class="card-h"><h2>Expected revenue by day</h2><span>€</span></div><div id="rv"></div></div>
-    <div class="card c12"><div class="card-h"><h2>Audit log</h2><span>Every change is recorded with who and when</span></div>${AUDIT.map((a) => `<div class="logrow"><time>${a[0]}</time><div><b>${esc(a[1])}</b> · ${esc(a[2])}</div></div>`).join('')}</div></div>`;
-}
-const PAGES = { today: ['Workshop', 'calendar', vToday], book: ['Book', 'plus', vBook], jobs: ['Jobs', 'wrench', vJobs], parts: ['Parts', 'box', vParts], customers: ['Customers', 'users', vCustomers], control: ['Control', 'chart', vControl] };
-function render() {
-  $('#nav').innerHTML = Object.entries(PAGES).map(([k, [n, i]]) => `<a data-page="${k}" tabindex="0" role="link">${sym(i)}<span>${n}</span></a>`).join('');
-  $('#tabbar').innerHTML = Object.entries(PAGES).filter(([k]) => k !== 'customers').map(([k, [n, i]]) => `<a data-page="${k}" tabindex="0" role="link">${sym(i)}<span>${n}</span></a>`).join('');
-  const roleHtml = Object.entries(WHO).map(([k, n]) => `<button type="button" data-role="${k}" class="${k === role ? 'on' : ''}">${n}</button>`).join('');
-  $('#who').innerHTML = roleHtml; $('#rolesm').innerHTML = roleHtml;
-  $('#view').innerHTML = PAGES[cur][2]();
-  setNav(cur);
-  if (cur === 'control' && can('control')) chart($('#rv'), (w) => barsSVG(w, { labels: DL.map((d) => d.slice(0, 3)), values: DAYS.map((_, d) => J.filter((j) => j.day === d).reduce((a, j) => a + j.px, 0)), mark: day, fmtV: fmt }));
-}
-/* ---------- job card, booking, customer view ---------- */
-function openJob(id) {
-  const j = J.find((x) => x.id === id), c = car(j.plate), m = MECH.find((x) => x.id === j.mech), b = BAYS.find((x) => x.id === j.bay);
-  const idx = STAGES.findIndex((s) => s[0] === j.st);
-  const next = STAGES[idx + 1];
-  modal(`<h2>${esc(j.plate)} · ${esc(jobName(j))}</h2><p>${esc(c.car)} · ${esc(c.owner)}</p>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"><span class="tag acc">${stName(j.st)}</span><span class="tag">${DL[j.day]} ${hm(j.start)}–${hm(j.start + j.dur)}</span><span class="tag">${b.n}</span><span class="tag">${m ? m.n : ''}</span>${can('money') ? `<span class="tag">${eur(j.px)}</span>` : ''}</div>
-    ${j.extra ? `<div class="ins ${j.extra.ok ? '' : 'warn'}" style="margin-bottom:12px">${sym('alert')}<span>Extra work found: ${esc(j.extra.n)}${can('money') ? ', ' + eur(j.extra.px) : ''}. ${j.extra.ok ? 'Approved by the customer.' : 'Waiting for the customer.'}</span></div>` : ''}
-    <div class="modal-actions" style="justify-content:flex-start;flex-wrap:wrap">
-      ${next && j.st !== 'approval' ? `<button class="btn primary" data-adv="${j.id}">Move to: ${next[1]}</button>` : ''}
-      ${j.st === 'diag' && !j.extra ? `<button class="btn" data-find="${j.id}">Add extra work found</button>` : ''}
-      ${j.st === 'ready' ? `<button class="btn primary" data-collect="${j.id}">Hand over and close</button>` : ''}
-      <button class="btn" data-portal="${j.id}">Customer view</button><button class="btn ghost" onclick="closeModal()">Close</button></div>`);
-}
-function advance(id) {
-  const j = J.find((x) => x.id === id); if (!guard('move')) return;
-  const idx = STAGES.findIndex((s) => s[0] === j.st), n = STAGES[idx + 1]; if (!n) return;
-  j.st = n[0]; log(`${j.plate}: ${n[1]}`);
-  closeModal(); toast(({ in: 'Customer notified: your car is with us', diag: 'Customer notified: diagnostics started', work: 'Customer notified: work has started', ready: `SMS to ${car(j.plate).owner.split(' ')[0]}: your car is ready` })[n[0]] || 'Status updated'); render();
-}
-function portal(id) {
-  const j = J.find((x) => x.id === id), c = car(j.plate), idx = STAGES.findIndex((s) => s[0] === j.st);
-  const trk = STAGES.map(([k, n], i) => `<div class="${i < idx || j.st === 'done' ? 'd' : i === idx ? 'c' : ''}"><i></i>${n}</div>`).join('');
-  modal(`<h2>What the customer sees</h2><p>A link in the SMS. No app, no login.</p><div class="phone"><h3>Hello, ${esc(c.owner.split(' ')[0])}</h3><p class="muted" style="font-size:13px">${esc(c.car)} · ${esc(j.plate)}</p><div class="trk">${trk}</div>
-    ${j.st === 'approval' ? `<p><b>We found:</b> ${esc(j.extra.n)}</p><p class="muted" style="font-size:13px">Price ${eur(j.extra.px)}. Photo and mechanic's note attached.</p><div style="display:flex;gap:8px;margin-top:10px"><button class="btn primary" data-appr="${j.id}:1">Approve</button><button class="btn" data-appr="${j.id}:0">Decline</button></div>` : `<p class="muted" style="font-size:13px">${j.st === 'ready' ? 'Your car is ready. Open until 17:00.' : 'We will message you at the next step.'}</p>`}</div>
-    <div class="modal-actions"><button class="btn" onclick="closeModal()">Close</button></div>`);
-}
-function bookSlot(i) {
-  if (!guard('book')) return;
-  const f = findSlots([...sel]), s = f.slots[i]; if (!s) return;
-  const p = plate || 'WALK-IN';
-  const j = mkJob(s.d, s.bay.id, s.t, [...sel], p, 'booked', s.mech.id); lastId = j.id; log(`Booked ${p}: ${jobName(j)} on ${DL[s.d]} ${hm(s.t)}`);
-  const c = car(p); sel = new Set();
-  modal(`<h2>Booked</h2><p>${esc(jobName(j))} · ${DL[s.d]} ${hm(s.t)} · ${s.bay.n} · ${s.mech.n}</p><p>Confirmation is sent to ${esc(c.phone || 'the customer')} and a reminder goes out 24 hours before. Parts are reserved for this job.</p><div class="modal-actions"><button class="btn" onclick="closeModal()">Close</button><button class="btn primary" data-go="today" data-d="${s.d}">Show on timeline</button></div>`);
-  toast('Booked. SMS confirmation sent'); render();
-}
-/* ---------- events ---------- */
-document.addEventListener('click', (e) => {
-  const t = e.target.closest('button,[data-page],[data-open]'); if (!t) return;
-  const d = t.dataset;
-  if (d.page) { cur = d.page; render(); scrollTo(0, 0); }
-  else if (d.go) { closeModal(); if (d.d) day = +d.d; cur = d.go; render(); }
-  else if (d.day) { day = +d.day; render(); }
-  else if (d.role) { role = d.role; if (cur === 'control' && !can('control')) { /* show locked state */ } render(); toast('Role: ' + WHO[role]); }
-  else if (d.job) openJob(+d.job);
-  else if (d.adv) advance(+d.adv);
-  else if (d.collect) { const j = J.find((x) => x.id === +d.collect); j.st = 'done'; log(`${j.plate}: handed over`); closeModal(); toast('Handed over. Receipt sent by email'); render(); }
-  else if (d.find) { const j = J.find((x) => x.id === +d.find); j.extra = { n: 'Replace front wheel bearing', px: 180 }; j.st = 'approval'; log(`${j.plate}: extra work found, customer asked to approve`); closeModal(); toast('Customer asked to approve: €180'); render(); }
-  else if (d.portal) portal(+d.portal);
-  else if (d.appr) { const [id, v] = d.appr.split(':'), j = J.find((x) => x.id === +id); if (v === '1') { j.extra.ok = true; j.st = 'work'; log(`${j.plate}: customer approved extra work`); toast('Approved. Work continues'); } else { j.st = 'work'; j.extra = null; log(`${j.plate}: customer declined extra work`); toast('Declined. Original work continues'); } closeModal(); render(); }
-  else if (d.ins) doInsight(d.ins);
-  else if (d.svc) { sel.has(d.svc) ? sel.delete(d.svc) : sel.add(d.svc); render(); }
-  else if (d.addsug) { d.addsug.split(',').forEach((s) => sel.add(s)); render(); }
-  else if (d.slot !== undefined) bookSlot(+d.slot);
-  else if (d.plate) { plate = d.plate; cur = 'book'; render(); }
-});
-document.addEventListener('input', (e) => { if (e.target.id === 'pl') { const v = e.target.value.toUpperCase().trim(); const p = Object.keys(CARS).find((k) => k.replace(/ /g, '') === v.replace(/ /g, '')); if (p && p !== plate) { plate = p; const pos = e.target.selectionStart; render(); const el = $('#pl'); el.focus(); el.setSelectionRange(pos, pos); } else if (!p) plate = v; } });
-document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-open],[data-page]')) { e.preventDefault(); e.target.click(); } });
-render();
+start();
 </script>
 </body>
 </html>

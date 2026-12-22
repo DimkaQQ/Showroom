@@ -1,6 +1,7 @@
 import { Logo } from "@/components/logo";
 import { LangMenu } from "@/components/lang-menu";
-import { projects, siteConfig } from "@/lib/data";
+import { siteConfig } from "@/lib/data";
+import { demoUrl } from "@/lib/demo-url";
 import { niches, nicheUi, nicheSlugs } from "@/lib/niches";
 import { pathFor, type Lang } from "@/lib/i18n";
 import { nicheJsonLd } from "@/lib/seo";
@@ -8,8 +9,7 @@ import { nicheJsonLd } from "@/lib/seo";
 export function NichePage({ lang, slug }: { lang: Lang; slug: string }) {
   const n = niches[slug][lang];
   const ui = nicheUi[lang];
-  const demoProject = projects.find((p) => p.id === niches[slug].demo)!;
-  const demo = `https://${demoProject.subdomain}.${siteConfig.domain}`;
+  const demo = demoUrl(niches[slug].demo, lang);
   const others = nicheSlugs.filter((s) => s !== slug);
 
   return (
