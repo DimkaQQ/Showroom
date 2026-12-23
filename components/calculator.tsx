@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import pricing from "@/lib/pricing.json";
 import { calcText } from "@/lib/calc-text";
+import { homeText } from "@/lib/home-text";
 import { pathFor, type Lang } from "@/lib/i18n";
 
 // Typical tasks per sector (indexes into calcText.tasks). Presets only pre-tick; everything stays editable.
@@ -39,6 +40,11 @@ export function Calculator({ lang, cur, money }: { lang: Lang; cur: string; mone
   const hasData = Object.keys(hours).length > 0;
   const m1 = freed > 0 ? Math.max(1, Math.round(pa / freed)) : 0;
   const m2 = freed > 0 ? Math.max(1, Math.round(pb / freed)) : 0;
+
+  // Goes into the request, so that the first answer can already use these numbers.
+  useEffect(() => {
+    (window as unknown as { MQ_CTX?: object }).MQ_CTX = hasData ? { extra: `${c.outHours}: ${Math.round(monthHours)}. ${c.outCost}: ${money.format(Math.round(cost))}` } : undefined;
+  }, [hasData, monthHours, cost, c, money]);
 
   return (
     <div className="calc" aria-labelledby="calc-h">
@@ -91,7 +97,7 @@ export function Calculator({ lang, cur, money }: { lang: Lang; cur: string; mone
             {c.compare} {money.format(pa)} - {money.format(pb)}.
             {m1 > 0 && <> {c.payback} {m1 === m2 ? m1 : `${m1}-${m2}`} {c.months}.</>}
           </p>
-          <p className="pr-cta"><a className="btn btn-primary" href={`${pathFor(lang)}#contact`}>{c.cta}</a></p>
+          <p className="pr-cta"><a className="btn btn-primary" href={`${pathFor(lang)}#contact`} data-need="booking" data-from="calc">{homeText[lang].cta}</a></p>
         </>
       ) : (
         <p className="calc-note calc-empty">{c.empty}</p>

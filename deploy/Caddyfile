@@ -26,12 +26,28 @@
 	header ?Cache-Control "no-cache"
 }
 
+# Requests and visit statistics (server/contact). The page and the demos send them to their own address.
+(api) {
+	@api path /api/lead /api/e /api/contact /api/contact/*
+	handle @api {
+		reverse_proxy 127.0.0.1:8787
+	}
+}
+
 (demo) {
 	import static
-	root * /var/www/mirelli/current/demos/{args[0]}
 	header Content-Security-Policy "frame-ancestors 'self' https://mirelli.eu https://dimkaprojects.xyz"
 	header X-Robots-Tag "noindex, follow"
-	file_server
+	import api
+	# the contact form is the same file as on the site
+	handle /lead.js {
+		root * /var/www/mirelli/current/site
+		file_server
+	}
+	handle {
+		root * /var/www/mirelli/current/demos/{args[0]}
+		file_server
+	}
 }
 
 mirelli.eu {
@@ -48,9 +64,7 @@ mirelli.eu {
 			(RFC 2324, section 2.3.2)
 			TEXT 418
 	}
-	handle /api/contact* {
-		reverse_proxy 127.0.0.1:8787
-	}
+	import api
 	handle {
 		file_server
 	}
@@ -68,6 +82,15 @@ mirelli.eu {
 www.mirelli.eu {
 	import security
 	redir https://mirelli.eu{uri} permanent
+}
+
+# CRM: requests and statistics, behind a password (CRM_PASSWORD in server/contact/.env).
+crm.mirelli.eu {
+	import security
+	header X-Robots-Tag "noindex, nofollow"
+	@private path /internal/* /api/*
+	respond @private 404
+	reverse_proxy 127.0.0.1:8787
 }
 
 # Old domain: everything moves to mirelli.eu with a permanent redirect. The contact endpoint stays reachable

@@ -2,7 +2,7 @@
 import type { Lang } from "./i18n";
 
 export type NicheText = { name: string; title: string; description: string; h1: string; lead: string; checks: string[]; features: string[]; example: string; faq: { q: string; a: string }[] };
-export type NicheUi = { feat: string; how: string; steps: string[]; example: string; from_: string; cta: string; demo: string; faq: string; others: string; back: string; areas: string; label: string };
+export type NicheUi = { feat: string; how: string; steps: string[]; example: string; from_: string; demo: string; faq: string; others: string; back: string; areas: string; label: string };
 
 export const nicheUi: Record<Lang, NicheUi> = {
   "en": {
@@ -16,7 +16,6 @@ export const nicheUi: Record<Lang, NicheUi> = {
     ],
     "example": "See how it works",
     "from_": "A written estimate before we start",
-    "cta": "Describe your task",
     "demo": "Open the demo",
     "faq": "Questions",
     "others": "Other business types",
@@ -35,7 +34,6 @@ export const nicheUi: Record<Lang, NicheUi> = {
     ],
     "example": "Посмотреть, как это работает",
     "from_": "Письменная оценка до начала работы",
-    "cta": "Описать задачу",
     "demo": "Открыть демо",
     "faq": "Вопросы",
     "others": "Другие виды бизнеса",
@@ -54,7 +52,6 @@ export const nicheUi: Record<Lang, NicheUi> = {
     ],
     "example": "So funktioniert es",
     "from_": "Mit schriftlichem Angebot vor Projektstart",
-    "cta": "Aufgabe beschreiben",
     "demo": "Demo öffnen",
     "faq": "Fragen",
     "others": "Weitere Branchen",
@@ -73,7 +70,6 @@ export const nicheUi: Record<Lang, NicheUi> = {
     ],
     "example": "Voir comment ça marche",
     "from_": "Avec une estimation écrite avant de commencer",
-    "cta": "Décrire votre besoin",
     "demo": "Ouvrir la démo",
     "faq": "Questions",
     "others": "Autres types d'activité",
@@ -92,7 +88,6 @@ export const nicheUi: Record<Lang, NicheUi> = {
     ],
     "example": "Pozrite si, ako to funguje",
     "from_": "S písomným odhadom pred začiatkom práce",
-    "cta": "Popísať zadanie",
     "demo": "Otvoriť ukážku",
     "faq": "Otázky",
     "others": "Ďalšie druhy podnikania",
@@ -111,7 +106,6 @@ export const nicheUi: Record<Lang, NicheUi> = {
     ],
     "example": "Podívejte se, jak to funguje",
     "from_": "S písemným odhadem před zahájením práce",
-    "cta": "Popsat zadání",
     "demo": "Otevřít ukázku",
     "faq": "Otázky",
     "others": "Další druhy podnikání",
@@ -130,7 +124,6 @@ export const nicheUi: Record<Lang, NicheUi> = {
     ],
     "example": "Қалай жұмыс істейтінін қараңыз",
     "from_": "Жұмыс басталмай тұрып — жазбаша баға",
-    "cta": "Тапсырманы сипаттау",
     "demo": "Демо нұсқаны ашу",
     "faq": "Сұрақтар",
     "others": "Бизнестің басқа түрлері",
@@ -140,7 +133,7 @@ export const nicheUi: Record<Lang, NicheUi> = {
   }
 };
 
-export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> = {
+export const niches: Record<string, { demo: string; kind?: string } & Record<Lang, NicheText>> = {
   "car-service": {
     "demo": "garage",
     "en": {
@@ -362,7 +355,8 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
     }
   },
   "salon": {
-    "demo": "clinic",
+    "demo": "garage",
+    "kind": "salon",
     "en": {
       "name": "Hair and beauty salons",
       "title": "Online Booking for Hair and Beauty Salons | Mirelli Studio",
@@ -382,7 +376,7 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
         "A client list with visit history and notes",
         "An optional deposit or prepayment to protect against no-shows"
       ],
-      "example": "Our Clinio demo shows the same ideas for appointment businesses: a calendar per person, no-show risk, reminders and a waiting list that refills cancelled slots. Your salon version uses your own services and stylists.",
+      "example": "Our Servisio demo shows it for a salon: a client books on the phone, a reminder goes out, and a cancelled slot goes to the next person on the waiting list. Your version uses your own services and stylists.",
       "faq": [
         {
           "q": "Can clients book from Instagram or Facebook?",
@@ -413,7 +407,7 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
         "Список клиентов с историей визитов и заметками",
         "Предоплата или депозит по желанию, чтобы защититься от неявок"
       ],
-      "example": "Наше демо Clinio показывает те же идеи для бизнеса с записью: календарь на каждого, риск неявки, напоминания и лист ожидания, который заполняет отменённые окна. Версия для вашего салона использует ваши услуги и ваших мастеров.",
+      "example": "Демо Servisio показывает это на примере салона: клиент записывается с телефона, получает напоминание, а отменённое время достаётся следующему из листа ожидания. В вашей версии будут ваши услуги и ваши мастера.",
       "faq": [
         {
           "q": "Можно ли записываться из Instagram или Facebook?",
@@ -444,7 +438,7 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
         "Kundenliste mit Besuchsverlauf und Notizen",
         "Optional Anzahlung oder Vorauszahlung als Schutz vor Nichterscheinen"
       ],
-      "example": "Unsere Clinio-Demo zeigt dieselben Ideen für Terminbetriebe: ein Kalender je Person, Nichterscheinen-Risiko, Erinnerungen und eine Warteliste, die abgesagte Termine neu füllt. Die Version für Ihren Salon nutzt Ihre eigenen Leistungen und Ihr Team.",
+      "example": "Unsere Servisio-Demo zeigt es am Beispiel eines Salons: Eine Kundin bucht am Handy, bekommt eine Erinnerung, und ein abgesagter Termin geht an die nächste Person auf der Warteliste. Ihre Version enthält Ihre eigenen Leistungen und Ihr Team.",
       "faq": [
         {
           "q": "Können Kunden über Instagram oder Facebook buchen?",
@@ -475,7 +469,7 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
         "Liste de clients avec historique des visites et notes",
         "Acompte ou prépaiement facultatif pour limiter les absences"
       ],
-      "example": "Notre démo Clinio montre les mêmes idées pour les activités sur rendez-vous : un calendrier par personne, le risque d'absence, des rappels et une liste d'attente qui comble les créneaux annulés. La version de votre salon utilise vos propres prestations et vos coiffeurs.",
+      "example": "Notre démo Servisio le montre pour un salon : une cliente réserve sur son téléphone, reçoit un rappel, et un créneau annulé revient à la personne suivante sur la liste d'attente. Votre version utilise vos propres prestations et votre équipe.",
       "faq": [
         {
           "q": "Les clients peuvent-ils réserver depuis Instagram ou Facebook ?",
@@ -506,7 +500,7 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
         "Zoznam klientov s históriou návštev a poznámkami",
         "Voliteľná záloha alebo platba vopred ako ochrana pred neprítomnosťou"
       ],
-      "example": "Naša ukážka Clinio ukazuje rovnaké nápady pre podnikanie s objednávkami: kalendár pre každého, riziko neprítomnosti, pripomienky a čakaciu listinu, ktorá dopĺňa zrušené termíny. Verzia pre váš salón používa vaše vlastné služby a kaderníčky.",
+      "example": "Naša ukážka Servisio to ukazuje na príklade salónu: klientka sa objedná z telefónu, dostane pripomienku a zrušený termín pripadne ďalšej osobe z čakacej listiny. Vaša verzia bude mať vaše služby a váš tím.",
       "faq": [
         {
           "q": "Môžu klienti rezervovať z Instagramu alebo Facebooku?",
@@ -537,7 +531,7 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
         "Seznam klientů s historií návštěv a poznámkami",
         "Volitelná záloha nebo platba předem jako ochrana před neúčastí"
       ],
-      "example": "Naše ukázka Clinio ukazuje stejné nápady pro podnikání s objednávkami: kalendář pro každého, riziko neúčasti, připomínky a čekací listinu, která doplňuje zrušené termíny. Verze pro váš salon používá vaše vlastní služby a kadeřnice.",
+      "example": "Naše ukázka Servisio to ukazuje na příkladu salonu: klientka se objedná z telefonu, dostane připomínku a zrušený termín připadne další osobě z čekací listiny. Vaše verze bude mít vaše služby a váš tým.",
       "faq": [
         {
           "q": "Mohou klienti rezervovat z Instagramu nebo Facebooku?",
@@ -568,7 +562,7 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
         "Визиттер тарихы мен жазбалары бар клиенттер тізімі",
         "Келмей қалудан қорғану үшін қалауыңыз бойынша алдын ала төлем немесе депозит"
       ],
-      "example": "Біздің Clinio демосы жазылумен жұмыс істейтін бизнеске арналған дәл осы идеяларды көрсетеді: әр маманға күнтізбе, келмей қалу қаупі, еске салғыштар және бас тартылған уақытты толтыратын күту тізімі. Салоныңызға арналған нұсқада өз қызметтеріңіз бен шеберлеріңіз болады.",
+      "example": "Servisio демосы мұны салон мысалында көрсетеді: клиент телефоннан жазылады, еске салу алады, ал бас тартылған уақыт күту тізіміндегі келесі адамға беріледі. Сіздің нұсқаңызда өз қызметтеріңіз бен шеберлеріңіз болады.",
       "faq": [
         {
           "q": "Instagram немесе Facebook-тен жазылуға бола ма?",
@@ -802,7 +796,8 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
     }
   },
   "clinic": {
-    "demo": "clinic",
+    "demo": "garage",
+    "kind": "clinic",
     "en": {
       "name": "Clinics, vets and therapists",
       "title": "Online Appointment Booking for Clinics and Vets",
@@ -822,7 +817,7 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
         "Minimal patient data, stored securely",
         "A waiting list that fills cancelled slots"
       ],
-      "example": "Our Clinio demo shows it working: a calendar per specialist, no-show risk on every visit, automatic reminders and a waiting list that refills a cancelled slot in one click. Your version uses your own services and specialists.",
+      "example": "Our Servisio demo shows it for a clinic: a patient books on the phone, a reminder goes out, and a cancelled slot goes to the next person on the waiting list. Your version uses your own services and doctors.",
       "faq": [
         {
           "q": "How is patient data protected?",
@@ -853,7 +848,7 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
         "Минимум данных о пациенте, надёжное хранение",
         "Лист ожидания, который заполняет освободившиеся окна"
       ],
-      "example": "Наше демо Clinio показывает это в работе: календарь на каждого специалиста, риск неявки по каждому визиту, автоматические напоминания и лист ожидания, который заполняет отменённое окно в один клик. Ваша версия использует ваши услуги и специалистов.",
+      "example": "Демо Servisio показывает это на примере клиники: пациент записывается с телефона, получает напоминание, а отменённое время достаётся следующему из листа ожидания. В вашей версии будут ваши услуги и ваши врачи.",
       "faq": [
         {
           "q": "Как защищены данные пациентов?",
@@ -884,7 +879,7 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
         "Minimale Patientendaten, sicher gespeichert",
         "Eine Warteliste, die frei gewordene Termine füllt"
       ],
-      "example": "Unsere Clinio-Demo zeigt es im Einsatz: ein Kalender je Fachkraft, Nichterscheinen-Risiko bei jedem Termin, automatische Erinnerungen und eine Warteliste, die einen abgesagten Termin mit einem Klick neu füllt. Ihre Version nutzt Ihre eigenen Leistungen und Fachkräfte.",
+      "example": "Unsere Servisio-Demo zeigt es am Beispiel einer Praxis: Ein Patient bucht am Handy, bekommt eine Erinnerung, und ein abgesagter Termin geht an die nächste Person auf der Warteliste. Ihre Version enthält Ihre eigenen Leistungen und Fachkräfte.",
       "faq": [
         {
           "q": "Wie werden Patientendaten geschützt?",
@@ -915,7 +910,7 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
         "Données de patient minimales, stockées en toute sécurité",
         "Une liste d'attente qui comble les créneaux annulés"
       ],
-      "example": "Notre démo Clinio le montre en action : un calendrier par praticien, le risque d'absence pour chaque visite, des rappels automatiques et une liste d'attente qui comble un créneau annulé en un clic. Votre version utilise vos propres prestations et praticiens.",
+      "example": "Notre démo Servisio le montre pour une clinique : un patient réserve sur son téléphone, reçoit un rappel, et un créneau annulé revient à la personne suivante sur la liste d'attente. Votre version utilise vos propres prestations et vos praticiens.",
       "faq": [
         {
           "q": "Comment les données des patients sont-elles protégées ?",
@@ -946,7 +941,7 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
         "Minimum údajov o pacientovi, bezpečne uložených",
         "Čakacia listina, ktorá zaplní uvoľnené termíny"
       ],
-      "example": "Naša ukážka Clinio to ukazuje v praxi: kalendár pre každého odborníka, riziko neprítomnosti pri každej návšteve, automatické pripomienky a čakaciu listinu, ktorá zrušený termín doplní jedným klikom. Vaša verzia používa vaše vlastné služby a odborníkov.",
+      "example": "Naša ukážka Servisio to ukazuje na príklade ambulancie: pacient sa objedná z telefónu, dostane pripomienku a zrušený termín pripadne ďalšej osobe z čakacej listiny. Vaša verzia bude mať vaše služby a vašich lekárov.",
       "faq": [
         {
           "q": "Ako sú chránené údaje pacientov?",
@@ -977,7 +972,7 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
         "Minimum údajů o pacientovi, bezpečně uložených",
         "Čekací listina, která zaplní uvolněné termíny"
       ],
-      "example": "Naše ukázka Clinio to ukazuje v praxi: kalendář pro každého odborníka, riziko neúčasti u každé návštěvy, automatické připomínky a čekací listinu, která zrušený termín doplní jedním klikem. Vaše verze používá vaše vlastní služby a odborníky.",
+      "example": "Naše ukázka Servisio to ukazuje na příkladu ordinace: pacient se objedná z telefonu, dostane připomínku a zrušený termín připadne další osobě z čekací listiny. Vaše verze bude mít vaše služby a vaše lékaře.",
       "faq": [
         {
           "q": "Jak jsou chráněna data pacientů?",
@@ -1008,7 +1003,7 @@ export const niches: Record<string, { demo: string } & Record<Lang, NicheText>> 
         "Пациент туралы тек қажетті деректер, қауіпсіз сақталады",
         "Босаған уақытты толтыратын күту тізімі"
       ],
-      "example": "Біздің Clinio демосы мұны іс жүзінде көрсетеді: әр маманға күнтізбе, әр келу бойынша келмей қалу қаупі, автоматты еске салғыштар және бас тартылған уақытты бір рет басумен толтыратын күту тізімі. Сіздің нұсқаңызда өз қызметтеріңіз бен мамандарыңыз болады.",
+      "example": "Servisio демосы мұны клиника мысалында көрсетеді: пациент телефоннан жазылады, еске салу алады, ал бас тартылған уақыт күту тізіміндегі келесі адамға беріледі. Сіздің нұсқаңызда өз қызметтеріңіз бен дәрігерлеріңіз болады.",
       "faq": [
         {
           "q": "Пациенттер деректері қалай қорғалады?",

@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "widget": "node tools/build-widget.mjs",
+    "dev": "npm run widget && next dev",
+    "build": "npm run widget && next build",
     "start": "next start",
     "lint": "next lint"
   },

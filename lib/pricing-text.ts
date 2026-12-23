@@ -18,7 +18,6 @@ export type PricingText = {
   items: Record<string, { title: string; text: string }>;
   startLabel: string;
   note: string;
-  cta: string;
   studio: { title: string; text: string; point1: string; point2: string; point3: string; contract: string; owner: string };
   cases: { title: string; demoTag: string; sub: string; highlight: string; sector: string; changed: string };
 };
@@ -41,7 +40,7 @@ export const pricingText: Record<Lang, PricingText> = {
       support: { title: "Hosting and support", text: "Fast, reliable servers, kept online around the clock, with quick fixes and updates." },
       start: { title: "Analysis and prototype", text: "Analysis and a clickable prototype in 1-2 weeks. The amount is credited towards the project if we continue." },
     },
-    startLabel: "Quick start", note: "Final price depends on scope. After a short conversation you receive a written estimate.", cta: "Describe your task",
+    startLabel: "Quick start", note: "Final price depends on scope. After a short conversation you receive a written estimate.",
     studio: {
       title: "Who is behind the studio",
       text: "Mirelli Studio is run by its founder, who is also the developer. You talk directly to the person who builds your system.",
@@ -67,7 +66,7 @@ export const pricingText: Record<Lang, PricingText> = {
       support: { title: "Хостинг и поддержка", text: "Быстрые и надёжные серверы, онлайн круглосуточно, быстрые исправления и обновления." },
       start: { title: "Разбор и прототип", text: "Разбор задачи и кликабельный прототип за 1-2 недели. Сумма засчитывается в проект, если продолжаем." },
     },
-    startLabel: "Быстрый старт", note: "Итоговая цена зависит от объёма. После короткого разговора вы получаете письменную смету.", cta: "Описать задачу",
+    startLabel: "Быстрый старт", note: "Итоговая цена зависит от объёма. После короткого разговора вы получаете письменную смету.",
     studio: {
       title: "Кто стоит за студией",
       text: "Mirelli Studio ведёт основатель, который сам же и разработчик. Вы общаетесь напрямую с тем, кто строит вашу систему.",
@@ -93,7 +92,7 @@ export const pricingText: Record<Lang, PricingText> = {
       support: { title: "Hosting und Support", text: "Schnelle, zuverlässige Server, rund um die Uhr online, mit schnellen Korrekturen und Updates." },
       start: { title: "Analyse und Prototyp", text: "Analyse und klickbarer Prototyp in 1-2 Wochen. Der Betrag wird auf das Projekt angerechnet, wenn wir weitermachen." },
     },
-    startLabel: "Schnellstart", note: "Der Endpreis hängt vom Umfang ab. Nach einem kurzen Gespräch erhalten Sie eine schriftliche Schätzung.", cta: "Aufgabe beschreiben",
+    startLabel: "Schnellstart", note: "Der Endpreis hängt vom Umfang ab. Nach einem kurzen Gespräch erhalten Sie eine schriftliche Schätzung.",
     studio: {
       title: "Wer hinter dem Studio steht",
       text: "Mirelli Studio wird vom Gründer geführt, der selbst entwickelt. Sie sprechen direkt mit der Person, die Ihr System baut.",
@@ -119,7 +118,7 @@ export const pricingText: Record<Lang, PricingText> = {
       support: { title: "Hébergement et support", text: "Des serveurs rapides et fiables, en ligne en permanence, avec corrections rapides et mises à jour." },
       start: { title: "Analyse et prototype", text: "Analyse et prototype cliquable en 1-2 semaines. Le montant est déduit du projet si nous continuons." },
     },
-    startLabel: "Démarrage rapide", note: "Le prix final dépend du périmètre. Après un court échange, vous recevez une estimation écrite.", cta: "Décrire votre besoin",
+    startLabel: "Démarrage rapide", note: "Le prix final dépend du périmètre. Après un court échange, vous recevez une estimation écrite.",
     studio: {
       title: "Qui est derrière le studio",
       text: "Mirelli Studio est dirigé par son fondateur, qui est aussi le développeur. Vous parlez directement à la personne qui construit votre système.",
@@ -145,7 +144,7 @@ export const pricingText: Record<Lang, PricingText> = {
       support: { title: "Hosting a podpora", text: "Rýchle a spoľahlivé servery, online nepretržite, s rýchlymi opravami a aktualizáciami." },
       start: { title: "Analýza a prototyp", text: "Analýza a klikateľný prototyp za 1-2 týždne. Suma sa započíta do projektu, ak pokračujeme." },
     },
-    startLabel: "Rýchly štart", note: "Konečná cena závisí od rozsahu. Po krátkom rozhovore dostanete písomný odhad.", cta: "Opísať zadanie",
+    startLabel: "Rýchly štart", note: "Konečná cena závisí od rozsahu. Po krátkom rozhovore dostanete písomný odhad.",
     studio: {
       title: "Kto stojí za štúdiom",
       text: "Mirelli Studio vedie zakladateľ, ktorý je zároveň vývojár. Rozprávate sa priamo s človekom, ktorý váš systém stavia.",
@@ -171,7 +170,7 @@ export const pricingText: Record<Lang, PricingText> = {
       support: { title: "Hosting a podpora", text: "Rychlé a spolehlivé servery, online nepřetržitě, s rychlými opravami a aktualizacemi." },
       start: { title: "Analýza a prototyp", text: "Analýza a proklikávací prototyp za 1-2 týdny. Částka se započítá do projektu, pokud pokračujeme." },
     },
-    startLabel: "Rychlý start", note: "Konečná cena závisí na rozsahu. Po krátkém rozhovoru dostanete písemný odhad.", cta: "Popsat zadání",
+    startLabel: "Rychlý start", note: "Konečná cena závisí na rozsahu. Po krátkém rozhovoru dostanete písemný odhad.",
     studio: {
       title: "Kdo stojí za studiem",
       text: "Mirelli Studio vede zakladatel, který je zároveň vývojář. Mluvíte přímo s člověkem, který váš systém staví.",
@@ -197,7 +196,7 @@ export const pricingText: Record<Lang, PricingText> = {
       support: { title: "Хостинг және қолдау", text: "Жылдам әрі сенімді серверлер, тәулік бойы онлайн, жылдам түзетулер мен жаңартулар." },
       start: { title: "Талдау және прототип", text: "Тапсырманы талдау және басып көретін прототип 1-2 аптада. Жалғастырсақ, сомасы жоба құнына есептеледі." },
     },
-    startLabel: "Жылдам бастау", note: "Соңғы баға көлемге байланысты. Қысқа әңгімеден кейін жазбаша баға аласыз.", cta: "Тапсырманы сипаттау",
+    startLabel: "Жылдам бастау", note: "Соңғы баға көлемге байланысты. Қысқа әңгімеден кейін жазбаша баға аласыз.",
     studio: {
       title: "Студияның артында кім тұр",
       text: "Mirelli Studio-ны негізін қалаушы жүргізеді, ол өзі де әзірлеуші. Жүйеңізді жасайтын адаммен тікелей сөйлесесіз.",

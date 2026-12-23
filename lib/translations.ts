@@ -145,7 +145,7 @@ const en = {
       {
         title: "Estimate and agreement",
         description:
-          "Before any work starts, we agree the scope and price in writing, as a contract or a simple written agreement, whichever you prefer.",
+          "Before any work starts, we agree the scope and price in writing in a contract.",
       },
       {
         title: "Build, with weekly previews",
@@ -163,7 +163,7 @@ const en = {
     title: "Who you will work with",
     paragraphs: [
       "Mirelli Studio helps businesses around the world with software that fits how they really work: a website that brings enquiries, online booking and orders, a simple system instead of Excel, and the support to keep it all running.",
-      "You deal with a person, not a ticket system: you describe the problem, we agree scope and price in writing, and you see a working version every week. We work by contract or by a simple written agreement, whichever you prefer.",
+      "You deal with a person, not a ticket system: you describe the problem, we agree scope and price in writing, and you see a working version every week. We work by contract.",
     ],
     facts: [
       { value: "100+", label: "clients served" },
@@ -176,27 +176,6 @@ const en = {
     description:
       "Describe what you want to build, connect or replace. Every message gets a personal reply with concrete next steps.",
     email: "Email",
-    form: {
-      name: "Your name",
-      email: "Email",
-      topic: "What do you need?",
-      message: "Describe your project",
-      send: "Send message",
-      sending: "Sending…",
-      ok: "Thank you. Your message has been sent and you will receive a personal reply.",
-      invalid: "Please fill in your name, a valid email and a short message.",
-      fail: "Your message could not be sent. Please write to us directly at:",
-      consent: "These details are used only to reply to you.",
-      privacy: "Privacy",
-      topics: [
-        "A new website or web platform",
-        "An internal tool or ERP",
-        "A marketplace",
-        "A Telegram bot or Mini App",
-        "Connecting or replacing an existing system",
-        "Something else",
-      ],
-    },
   },
   footer: {
     privacy: "Privacy and legal",
@@ -216,35 +195,42 @@ const en = {
     who: "Who it is for",
     builtWith: "Technologies",
     tryDemo: "Open the live demo",
-    contactCta: "Discuss a similar project",
     other: "More projects",
     sample: "The demo runs on sample data.",
   },
   privacy: {
-    metaTitle: "Privacy — Mirelli Studio",
-    metaDescription: "What this website and its demos do with your data: no cookies, no analytics, no third-party requests.",
+    metaTitle: "Privacy | Mirelli Studio",
+    metaDescription: "What this website and its demos do with your data: no cookies, no third-party services, our own visit statistics without names or addresses.",
     title: "Privacy",
     back: "Back to the home page",
-    updated: "Last updated: November 2026",
+    updated: "Last updated: December 2026",
     legalTitle: "Provider",
     legalPrefix: "Services are provided by:",
     sections: [
       {
         title: "Summary",
         body: [
-          "This website and the live demos set no cookies, run no analytics and load nothing from third-party servers. Fonts and images are served from this site.",
+          "This website and the demos set no cookies and load nothing from third-party servers. We keep our own visit statistics, without names or IP addresses. If you leave your contact, it goes into our list of requests.",
         ],
       },
       {
         title: "What the website does",
         body: [
-          "It is a static site. Pages are delivered as files and the server keeps no access logs. The demos run in your browser with sample data. They store nothing on your device and send nothing anywhere.",
+          "Pages are delivered as files and the server keeps no logs with visitors' addresses. The demos run in your browser on made-up data. What you type into them goes nowhere until you send us a request yourself: the business name and your choices in the demo then come with it.",
+        ],
+      },
+      {
+        title: "Visit statistics",
+        body: [
+          "To see what people find useful, our server records which page or demo was opened, how long it was open, which buttons were pressed, the site the visitor came from, the language, the time zone and the type of device.",
+          "We do not record the IP address. Together with browser details and a random number that changes every day it is turned into a visitor number that is valid for one day. Records are deleted after a year. The legal basis is our legitimate interest in improving the site. If your browser asks not to be tracked (Do Not Track or Global Privacy Control), no statistics are kept.",
         ],
       },
       {
         title: "If you get in touch",
         body: [
-          "If you write by email, Telegram or the contact form, Mirelli Studio receives your message, your address or username, and whatever you choose to share. The form passes your message from this site's own server to the studio's Telegram (via Telegram's Bot API); the server does not store it. The details are used to reply and to run the project you discuss, and kept only as long as that needs, or as the law requires for contracts and invoices. They are not passed on or sold.",
+          "If you leave a request in the form or the bot, or write on WhatsApp, Telegram or by email, Mirelli Studio receives your contact, your message and whatever you choose to share. Requests from the form and the bot are stored on our own server, and a notification goes to the studio's Telegram (via Telegram's Bot API).",
+          "With a request from the form we see which pages and demos you opened that day, so that we can answer to the point. The details are used to reply and to run the project you discuss, and kept only as long as that needs, or as the law requires for contracts and invoices. We do not sell them or pass them to other companies. If you ask, we delete the request together with the visit history.",
         ],
       },
       {
@@ -436,27 +422,6 @@ const ru: Translations = {
     description:
       "Расскажите, что вы хотите создать, подключить или заменить. На каждое сообщение приходит личный ответ с конкретными следующими шагами.",
     email: "Почта",
-    form: {
-      name: "Ваше имя",
-      email: "Почта",
-      topic: "Что вам нужно?",
-      message: "Расскажите о проекте",
-      send: "Отправить",
-      sending: "Отправляю…",
-      ok: "Спасибо. Сообщение отправлено, вы получите личный ответ.",
-      invalid: "Укажите имя, корректную почту и короткое сообщение.",
-      fail: "Не получилось отправить. Напишите напрямую:",
-      consent: "Эти данные используются только для ответа вам.",
-      privacy: "Конфиденциальность",
-      topics: [
-        "Новая веб-платформа или SaaS",
-        "Внутренняя система или ERP",
-        "Маркетплейс",
-        "Telegram-бот или Mini App",
-        "Подключить или заменить существующую систему",
-        "Другое",
-      ],
-    },
   },
   footer: {
     privacy: "Конфиденциальность и реквизиты",
@@ -476,35 +441,42 @@ const ru: Translations = {
     who: "Для кого",
     builtWith: "Технологии",
     tryDemo: "Открыть живое демо",
-    contactCta: "Обсудить похожий проект",
     other: "Другие работы",
     sample: "Демо работает на примерных данных.",
   },
   privacy: {
-    metaTitle: "Конфиденциальность — Mirelli Studio",
-    metaDescription: "Что сайт и демо делают с вашими данными: без cookie, без аналитики, без запросов к сторонним серверам.",
+    metaTitle: "Конфиденциальность | Mirelli Studio",
+    metaDescription: "Что сайт и демо делают с вашими данными: без cookie, без сторонних сервисов, собственная статистика без адресов и имён.",
     title: "Конфиденциальность",
     back: "На главную",
-    updated: "Обновлено: ноябрь 2026",
+    updated: "Обновлено: декабрь 2026",
     legalTitle: "Исполнитель",
     legalPrefix: "Услуги оказывает:",
     sections: [
       {
         title: "Коротко",
         body: [
-          "Сайт и живые демо не ставят cookie, не ведут аналитику и ничего не загружают со сторонних серверов. Шрифты и изображения отдаются с этого же сайта.",
+          "Сайт и демо не ставят cookie и ничего не загружают со сторонних серверов. Мы ведём собственную статистику посещений, в которой нет имён и IP-адресов. Если вы оставите контакт, он попадёт в наш список заявок.",
         ],
       },
       {
         title: "Что делает сайт",
         body: [
-          "Это статический сайт. Страницы отдаются как файлы, сервер не хранит журналы посещений. Демо работают в вашем браузере на примерных данных, ничего не сохраняют на устройстве и никуда не отправляют.",
+          "Страницы отдаются как файлы, журналы с адресами посетителей сервер не ведёт. Демо работают в вашем браузере на придуманных данных. То, что вы в них вводите, никуда не уходит, пока вы сами не отправите заявку: тогда вместе с ней приходят название бизнеса и ваш выбор в демо.",
+        ],
+      },
+      {
+        title: "Статистика посещений",
+        body: [
+          "Чтобы понимать, что людям полезно, наш сервер записывает: какую страницу или демо открыли, сколько времени на ней провели, какие кнопки нажали, с какого сайта пришли, язык, часовой пояс и тип устройства.",
+          "IP-адрес мы не записываем. Из него, данных браузера и случайного числа, которое меняется каждый день, получается номер посетителя, действующий один день. Записи удаляются через год. Основание: наш законный интерес делать сайт лучше. Если в браузере включён запрет отслеживания (Do Not Track или Global Privacy Control), статистика не ведётся.",
         ],
       },
       {
         title: "Если вы свяжетесь",
         body: [
-          "Если вы напишете на почту, в Telegram или через форму, Mirelli Studio получит ваше сообщение, ваш адрес или имя пользователя и то, что вы решите рассказать. Форма передаёт сообщение с собственного сервера этого сайта в Telegram студии (через Bot API Telegram); сервер его не хранит. Данные используются, чтобы ответить и вести обсуждаемый проект, и хранятся столько, сколько для этого нужно или сколько требует закон для договоров и счетов. Они не передаются третьим лицам и не продаются.",
+          "Если вы оставите заявку в форме или в боте, напишете в WhatsApp, Telegram или на почту, Mirelli Studio получит ваш контакт, сообщение и то, что вы решите рассказать. Заявки из формы и бота хранятся на нашем сервере, а уведомление приходит в Telegram студии (через Bot API Telegram).",
+          "С заявкой из формы мы видим, какие страницы и демо вы открывали в этот день, чтобы ответить по делу. Данные нужны, чтобы ответить и вести обсуждаемый проект, и хранятся столько, сколько для этого нужно или сколько требует закон для договоров и счетов. Мы не продаём их и не передаём другим компаниям. По вашей просьбе удалим заявку вместе с историей посещений.",
         ],
       },
       {

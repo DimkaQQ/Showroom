@@ -1,6 +1,7 @@
 import { projects, siteConfig } from "@/lib/data";
 import { translations } from "@/lib/translations";
-import { supportLine, tgLabel } from "@/lib/hybrid";
+import { supportLine } from "@/lib/hybrid";
+import icons from "@/widget/icons.json";
 import { homeText } from "@/lib/home-text";
 import { demoUrl, demoLang } from "@/lib/demo-url";
 import { pathFor, type Lang } from "@/lib/i18n";
@@ -8,7 +9,7 @@ import { Fx } from "@/components/fx";
 import { Eggs } from "@/components/eggs";
 import { Logo } from "@/components/logo";
 import { LangMenu } from "@/components/lang-menu";
-import { Wizard } from "@/components/wizard";
+import { LeadForm } from "@/components/lead-form";
 import { Palette } from "@/components/palette";
 import { pricingText } from "@/lib/pricing-text";
 import { testimonials } from "@/lib/testimonials";
@@ -64,6 +65,7 @@ function TopBar({ lang }: { lang: Lang }) {
           <a href="#work">{h.nav.work}</a>
           <a href="#services">{h.nav.custom}</a>
           <a href="#process">{h.nav.process}</a>
+          <a href={`${pathFor(lang)}price/`}>{pricingText[lang].nav}</a>
           <a href="#faq">{h.nav.faq}</a>
         </nav>
         <a className="btn btn-primary mag top-cta" href="#contact">{h.cta}</a>
@@ -124,14 +126,6 @@ function Work({ lang, t }: { lang: Lang; t: T }) {
             </div>
             <div className="dir-vis"><Shot name="restaurant-desk" lang={lang} alt={`${w.demoAlt}: ${w.rest.t}`} /></div>
           </article>
-          <article className="dir dir-a" id="garage">
-            <div className="dir-text">
-              <h3>{w.service.t}</h3>
-              <p>{w.service.d}</p>
-              {links("garage", w.service.t)}
-            </div>
-            <div className="dir-vis"><Shot name="garage-desk" lang={lang} alt={`${w.demoAlt}: ${w.service.t}`} /></div>
-          </article>
           <article className="dir dir-b" id="botfactory">
             <div className="dir-text">
               <h3>{w.tg.t}</h3>
@@ -139,6 +133,14 @@ function Work({ lang, t }: { lang: Lang; t: T }) {
               {links("botfactory", w.tg.t)}
             </div>
             <div className="dir-vis"><Shot name="botfactory-phone" lang={lang} alt={`${w.demoAlt}: ${w.tg.t}`} /></div>
+          </article>
+          <article className="dir dir-a" id="garage">
+            <div className="dir-text">
+              <h3>{w.service.t}</h3>
+              <p>{w.service.d}</p>
+              {links("garage", w.service.t)}
+            </div>
+            <div className="dir-vis"><Shot name="garage-desk" lang={lang} alt={`${w.demoAlt}: ${w.service.t}`} /></div>
           </article>
         </div>
       </div>
@@ -218,6 +220,12 @@ function Process({ lang }: { lang: Lang }) {
   );
 }
 
+// The last sentence of the first answer points to the price page: it is the link.
+function PriceAnswer({ text, href }: { text: string; href: string }) {
+  const cut = text.lastIndexOf(". ") + 2;
+  return <>{text.slice(0, cut)}<a href={href}>{text.slice(cut)}</a></>;
+}
+
 function Faq({ lang }: { lang: Lang }) {
   const f = homeText[lang].faq;
   return (
@@ -225,10 +233,10 @@ function Faq({ lang }: { lang: Lang }) {
       <div className="wrap">
         <h2 id="faq-h">{f.title}</h2>
         <div className="faq-list">
-          {f.items.map((x) => (
+          {f.items.map((x, i) => (
             <details key={x.q} className="faq-item">
               <summary>{x.q}</summary>
-              <p>{x.a}</p>
+              <p>{i ? x.a : <PriceAnswer text={x.a} href={`${pathFor(lang)}price/`} />}</p>
             </details>
           ))}
         </div>
@@ -236,6 +244,8 @@ function Faq({ lang }: { lang: Lang }) {
     </section>
   );
 }
+
+const Ico = ({ d }: { d: string }) => <svg className="ico-fill" viewBox="0 0 256 256" aria-hidden="true"><path d={d} /></svg>;
 
 function Contact({ lang, t }: { lang: Lang; t: T }) {
   return (
@@ -245,14 +255,14 @@ function Contact({ lang, t }: { lang: Lang; t: T }) {
         <div className="contact-body">
           <div className="contact-info">
             <p>{t.contact.description}</p>
-            <a className="mail" id="mail" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
-            <p className="support">{supportLine[lang]} <a href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a></p>
-            <div className="contact-links">
-              {siteConfig.whatsapp && <a href={`https://wa.me/${siteConfig.whatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>}
-              {siteConfig.telegramBot && <a href={`${siteConfig.telegramBot}?start=${lang}`} target="_blank" rel="me noopener noreferrer" className="btn btn-primary tg-btn">{tgLabel[lang]}</a>}
+            <div className="direct">
+              {siteConfig.whatsapp && <a className="btn btn-inv" href={`https://wa.me/${siteConfig.whatsapp}`} target="_blank" rel="noopener noreferrer"><Ico d={icons.whatsapp} />WhatsApp</a>}
+              <a className={siteConfig.whatsapp ? "btn" : "btn btn-inv"} href={`${siteConfig.telegramBot}?start=${lang}`} target="_blank" rel="me noopener noreferrer"><Ico d={icons.telegram} />Telegram</a>
             </div>
+            <p className="support"><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></p>
+            <p className="support">{supportLine[lang]} <a href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a></p>
           </div>
-          <Wizard lang={lang} />
+          <LeadForm />
         </div>
       </div>
     </section>

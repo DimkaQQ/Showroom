@@ -24,7 +24,12 @@ sudo install -m 644 deploy/Caddyfile /etc/caddy/Caddyfile
 ln -sfn "$rel" "$ROOT/current"
 sudo systemctl reload caddy
 
-# Contact form endpoint (needs server/contact/.env once; without it the form shows the email fallback).
+# Requests, statistics and CRM (server/contact). The CRM password is made here once and stays on the server.
+CENV=server/contact/.env
+touch "$CENV" && chmod 600 "$CENV"
+if ! grep -q '^CRM_PASSWORD=.' "$CENV"; then
+  printf '\nCRM_PASSWORD=%s\n' "$(node -e 'const a="abcdefghjkmnpqrstuvwxyz23456789",r=require("crypto").randomInt;console.log([0,1,2].map(()=>Array.from({length:4},()=>a[r(a.length)]).join("")).join("-"))')" >> "$CENV"
+fi
 pm2 startOrReload deploy/ecosystem.config.cjs --update-env
 pm2 save >/dev/null
 
@@ -32,3 +37,4 @@ pm2 save >/dev/null
 node tools/indexnow.mjs || true
 ls -1dt "$ROOT"/releases/* | tail -n +6 | xargs -r rm -rf
 echo "deployed $rel"
+echo "CRM: https://crm.mirelli.eu  password: grep CRM_PASSWORD $PWD/$CENV"

@@ -2,8 +2,9 @@ import { Logo } from "@/components/logo";
 import { LangMenu } from "@/components/lang-menu";
 import { projects, siteConfig } from "@/lib/data";
 import { results } from "@/lib/results";
-import { demoUrl, shotOf } from "@/lib/demo-url";
+import { demoUrl, shotOf, needOf } from "@/lib/demo-url";
 import { cases } from "@/lib/cases";
+import { homeText } from "@/lib/home-text";
 import { translations } from "@/lib/translations";
 import { pathFor, locales, langName, type Lang } from "@/lib/i18n";
 import { caseJsonLd } from "@/lib/seo";
@@ -34,6 +35,7 @@ export function CasePage({ lang, slug }: { lang: Lang; slug: string }) {
       <div className="case-shot">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={shotOf(slug, lang)} width={1200} height={750} alt={`${p.name}: ${t.showroom.projects[i].tagline}`} decoding="async" />
+        <p className="case-note">{t.case.sample}</p>
       </div>
 
       <section>
@@ -54,10 +56,9 @@ export function CasePage({ lang, slug }: { lang: Lang; slug: string }) {
       </section>
 
       <p className="case-cta">
-        <a className="btn" href={demo} target="_blank" rel="nofollow noopener noreferrer">{t.case.tryDemo}</a>{" "}
-        <a className="btn btn-light" href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(p.name)}`}>{t.case.contactCta}</a>
+        <a className="btn btn-primary" href={`${pathFor(lang)}#contact`} data-need={needOf[slug]} data-from={slug}>{homeText[lang].cta}</a>{" "}
+        <a className="btn" href={demo} target="_blank" rel="nofollow noopener noreferrer">{t.case.tryDemo}</a>
       </p>
-      <p className="doc-date">{t.case.sample}</p>
 
       <section>
         <h2>{t.case.other}</h2>

@@ -62,8 +62,8 @@ svg { display: block; }
 .notice a.by { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 
 /* shell */
-.app { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); min-height: calc(100svh - 29px); }
-.side { position: sticky; top: 0; height: calc(100svh - 29px); display: flex; flex-direction: column; padding: 18px 12px 14px; border-right: 1px solid var(--border); background: var(--surface); }
+.app { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); min-height: calc(100svh - 56px); }
+.side { position: sticky; top: 0; height: calc(100svh - 56px); display: flex; flex-direction: column; padding: 18px 12px 14px; border-right: 1px solid var(--border); background: var(--surface); }
 .brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 18px; }
 .brand-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; flex: none; }
 .brand-mark .ic { width: 18px; height: 18px; stroke-width: 2; }
@@ -129,7 +129,7 @@ svg { display: block; }
 .btn[disabled] { opacity: .45; pointer-events: none; }
 
 .tabs { display: inline-flex; gap: 2px; padding: 3px; border-radius: 9px; background: var(--raised); margin-bottom: var(--gap); }
-.tabs button { height: 28px; padding: 0 14px; border: 0; border-radius: 7px; background: none; color: var(--muted); cursor: pointer; transition: background-color .15s, color .15s; }
+.tabs button { flex: none; white-space: nowrap; height: 28px; padding: 0 14px; border: 0; border-radius: 7px; background: none; color: var(--muted); cursor: pointer; transition: background-color .15s, color .15s; }
 .tabs button.on { background: var(--surface); color: var(--text); font-weight: 500; }
 :root[data-theme="light"] .tabs button.on { box-shadow: 0 1px 2px rgba(0,0,0,.08); }
 
@@ -192,6 +192,8 @@ svg { display: block; }
   .tabbar .count { position: absolute; top: 2px; left: calc(50% + 6px); min-width: 16px; height: 16px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 700; display: grid; place-items: center; }
   .c4, .c5, .c6, .c7, .c8 { grid-column: span 12; }
   .head h1 { font-size: 22px; }
+  .tabs { display: flex; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tabs button { height: 40px; }
   .kpis { gap: 24px; }
   .kpi b { font-size: 24px; }
   .hm { display: none !important; }
@@ -353,7 +355,7 @@ button.kc { cursor: pointer; } button.kc:hover { border-color: var(--faint); } b
 
 /* sign in, skeleton, permission, undo */
 body.out .app, body.out .tabbar { display: none; }
-.signin { min-height: calc(100svh - 29px); display: grid; place-items: center; padding: 24px 16px; background: radial-gradient(900px 420px at 70% -10%, rgba(200,240,60,.08), transparent 60%), var(--bg); }
+.signin { min-height: calc(100svh - 56px); display: grid; place-items: center; padding: 24px 16px; background: radial-gradient(900px 420px at 70% -10%, rgba(200,240,60,.08), transparent 60%), var(--bg); }
 .signin[hidden] { display: none; }
 .si-card { width: 100%; max-width: 430px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px; animation: pop .25s var(--ease) both; }
 .si-card .brand { padding: 0 0 20px; } .si-card h1 { font-size: 22px; letter-spacing: -.02em; } .si-card > p { color: var(--muted); margin: 4px 0 18px; }
@@ -391,7 +393,7 @@ body.out .app, body.out .tabbar { display: none; }
 </style>
 </head>
 <body>
-<div class="notice"><b>Demo</b> DizelTrade ERP · sample data <a class="by" href="https://mirelli.eu/" target="_blank" rel="noopener">by Mirelli Studio</a></div>
+<div data-mq-bar style="min-height:56px;background:#111418;color:#f3f3f5"><a href="https://mirelli.eu/?utm_source=demo&amp;utm_medium=badge&amp;utm_campaign=dizeltrade" style="display:inline-block;padding:16px;color:inherit;font:600 15px/24px system-ui,sans-serif">Mirelli Studio</a></div>
 <div class="app" id="app">
   <aside class="side">
     <div class="brand">
@@ -1739,5 +1741,5 @@ setInterval(() => {
 
 render();
 </script>
-<a class="mirelli-by" href="https://mirelli.eu/?utm_source=demo&amp;utm_medium=badge&amp;utm_campaign=dizeltrade" target="_blank" rel="noopener" aria-label="Created by Mirelli Studio"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#111418"/><path d="M17 46V29a7.5 7.5 0 0 1 15 0v17M32 29a7.5 7.5 0 0 1 15 0v17" fill="none" stroke="#F5F6F3" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="49.5" cy="14" r="4.2" fill="#2B63D9"/></svg><span>Created by <b>Mirelli Studio</b></span></a><style>.mirelli-by{position:fixed;left:14px;bottom:14px;z-index:2147483000;display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 14px 0 7px;border-radius:14px;background:#111418;border:1px solid rgba(245,246,243,.16);box-shadow:0 8px 24px rgba(0,0,0,.35);color:#c9ccd1;font:500 12.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;letter-spacing:0}.mirelli-by b{color:#F5F6F3;font-weight:600}.mirelli-by:hover{border-color:#2B63D9}.mirelli-by:focus-visible{outline:2px solid #2B63D9;outline-offset:2px}@media(max-width:520px){.mirelli-by{left:10px;bottom:calc(80px + env(safe-area-inset-bottom,0px));height:36px;font-size:12px}.mirelli-by span{display:none}.mirelli-by{padding:0 5px}}</style></body>
+<script defer src="/lead.js"></script></body>
 </html>

@@ -4,14 +4,15 @@ import { useEffect, useMemo, useState } from "react";
 import pricing from "@/lib/pricing.json";
 import { pricingText } from "@/lib/pricing-text";
 import { Calculator } from "@/components/calculator";
+import { homeText } from "@/lib/home-text";
 import { pathFor, type Lang } from "@/lib/i18n";
 
 type Region = "cis" | "intl";
 const SYMBOL: Record<string, string> = { KZT: "₸", RUB: "₽", EUR: "€", USD: "$" };
 // Deterministic formatting (no Intl): the server and the browser must print exactly the same text.
-const group = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+const group = (n: number, sep = "\u00a0") => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
 const makeMoney = (lang: Lang, cur: string) => ({
-  format: (n: number) => (lang === "en" && (cur === "EUR" || cur === "USD") ? `${SYMBOL[cur]}${group(n)}` : `${group(n)}\u00a0${SYMBOL[cur]}`),
+  format: (n: number) => (lang === "en" && (cur === "EUR" || cur === "USD") ? `${SYMBOL[cur]}${group(n, ",")}` : `${group(n)}\u00a0${SYMBOL[cur]}`),
 });
 const DEFAULT_REGION: Record<Lang, Region> = { en: "intl", de: "intl", fr: "intl", sk: "intl", cs: "intl", ru: "cis", kk: "cis" };
 const KEY = "mirelli.price";
@@ -95,7 +96,7 @@ export function Pricing({ lang }: { lang: Lang }) {
         )}
 
         <p className="pr-foot">{t.note}</p>
-        <p className="pr-cta"><a className="btn btn-primary" href={`${pathFor(lang)}#contact`}>{t.cta}</a></p>
+        <p className="pr-cta"><a className="btn btn-primary" href={`${pathFor(lang)}#contact`} data-from="price">{homeText[lang].cta}</a></p>
 
         <Calculator lang={lang} cur={cur} money={money} />
       </div>
