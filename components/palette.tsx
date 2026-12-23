@@ -30,8 +30,9 @@ export function Palette({ lang }: { lang: Lang }) {
     a.push({ label: pricingText[lang].nav, hint: "", run: () => location.assign(`${pathFor(lang)}price/`) });
     projects.forEach((pr, i) => a.push({ label: `${p.project}: ${pr.name}`, hint: t.showroom.projects[i].tagline, run: () => location.assign(`${pathFor(lang)}work/${pr.id}/`) }));
     projects.forEach((pr) => a.push({ label: `${p.openDemo}: ${pr.name}`, hint: `${pr.subdomain}.${siteConfig.domain}`, run: () => window.open(demoUrl(pr.id, lang), "_blank", "noopener") }));
-    a.push({ label: p.copyEmail, hint: siteConfig.email, run: () => { navigator.clipboard?.writeText(siteConfig.email).catch(() => {}); to("contact")(); } });
+    if (siteConfig.whatsapp) a.push({ label: p.openTg.replace("Telegram", "WhatsApp"), hint: "wa.me", run: () => window.open(`https://wa.me/${siteConfig.whatsapp}`, "_blank", "noopener") });
     if (siteConfig.telegramBot) a.push({ label: p.openTg, hint: "t.me", run: () => window.open(`${siteConfig.telegramBot}?start=${lang}`, "_blank", "noopener") });
+    a.push({ label: p.copyEmail, hint: siteConfig.email, run: () => { navigator.clipboard?.writeText(siteConfig.email).catch(() => {}); to("contact")(); } });
     return a;
   }, [p, t, h, lang]);
 

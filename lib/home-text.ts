@@ -56,10 +56,10 @@ export const homeText: Record<Lang, HomeText> = {
     faq: {
       title: "Вопросы до старта",
       items: [
-        { q: "Сколько стоит проект?", a: "Зависит от состава работ. После первого разговора вы получаете письменную оценку с фиксированным составом, и только потом начинается работа. Ориентиры есть на странице «Цены»." },
+        { q: "Сколько стоит проект и сколько занимает?", a: "Зависит от состава работ, срок от 1 недели. После первого разговора вы получаете письменную оценку с фиксированным составом, и только потом начинается работа. Ориентиры есть на странице «Цены»." },
         { q: "Можно взять готовое решение и доработать?", a: "Да. Ресторан, запись и Telegram уже собраны как основа. Мы добавляем ваш бренд, ваши правила и нужные подключения, поэтому запуск проходит быстрее, чем с нуля." },
         { q: "Подключите к тому, чем мы уже пользуемся?", a: "Да. Кассы, бухгалтерия, платежи, CRM, мессенджеры: если у программы есть способ обмена данными, мы её подключим. Проверяем это до договора." },
-        { q: "Мы подписываем договор?", a: "Да. В договоре прописаны состав работ, срок, цена и порядок оплаты. Его подписывают до начала работы." },
+        { q: "Как устроены договор и оплата?", a: "Оплата в два этапа: 50% до начала работы и 50% после сдачи. В договоре прописаны состав работ, срок, цена и обязательства сторон, его подписывают до начала." },
         { q: "Нужно ли разбираться в IT?", a: "Нет. Расскажите своими словами, что занимает время и где теряются клиенты. Мы предложим самый простой вариант, который решает задачу." },
         { q: "Что будет после запуска?", a: "Мы размещаем систему, следим за её работой и быстро исправляем, если что-то сломалось. Документация остаётся у вас, поэтому вы не привязаны к нам." },
       ],
@@ -106,10 +106,10 @@ export const homeText: Record<Lang, HomeText> = {
     faq: {
       title: "Бастамас бұрынғы сұрақтар",
       items: [
-        { q: "Жоба қанша тұрады?", a: "Жұмыс құрамына байланысты. Алғашқы әңгімеден кейін құрамы бекітілген жазбаша баға аласыз, жұмыс содан кейін ғана басталады. Шамамен бағалар «Бағалар» бетінде." },
+        { q: "Жоба қанша тұрады және қанша уақыт алады?", a: "Жұмыс құрамына байланысты, мерзімі 1 аптадан басталады. Алғашқы әңгімеден кейін құрамы бекітілген жазбаша баға аласыз, жұмыс содан кейін ғана басталады. Шамамен бағалар «Бағалар» бетінде." },
         { q: "Дайын шешімді алып, бейімдеуге бола ма?", a: "Иә. Мейрамхана, жазылу және Telegram негізі дайын. Біз сіздің брендті, ережелерді және қажетті қосылымдарды қосамыз, сондықтан нөлден бастағаннан тезірек іске қосылады." },
         { q: "Қазір қолданып жүрген бағдарламаларға қосасыз ба?", a: "Иә. Касса, бухгалтерия, төлем, CRM, мессенджерлер: бағдарламада дерек алмасу жолы болса, қосамыз. Мұны келісімшартқа дейін тексереміз." },
-        { q: "Келісімшарт жасаймыз ба?", a: "Иә. Келісімшартта жұмыс құрамы, мерзімі, бағасы және төлем тәртібі жазылады. Оған жұмыс басталғанға дейін қол қойылады." },
+        { q: "Келісімшарт пен төлем қалай жүреді?", a: "Төлем екі бөлікпен: 50% жұмыс басталғанға дейін, 50% жұмыс тапсырылғаннан кейін. Келісімшартта жұмыс құрамы, мерзімі, бағасы және екі жақтың міндеттері жазылады, оған жұмыс басталғанға дейін қол қойылады." },
         { q: "IT-ді түсіну керек пе?", a: "Жоқ. Уақытты не алатынын және клиент қай жерде жоғалатынын өз сөзіңізбен айтыңыз. Біз мәселені шешетін ең қарапайым нұсқаны ұсынамыз." },
         { q: "Іске қосқаннан кейін не болады?", a: "Жүйені орналастырамыз, жұмысын бақылаймыз және бірдеңе бұзылса, тез түзетеміз. Құжаттама сізде қалады, сондықтан бізге тәуелді болмайсыз." },
       ],
@@ -156,10 +156,10 @@ export const homeText: Record<Lang, HomeText> = {
     faq: {
       title: "Before we start",
       items: [
-        { q: "How much does a project cost?", a: "It depends on the scope. After a first conversation you get a written estimate with a fixed scope, and only then does work begin. The Pricing page has indicative ranges." },
+        { q: "How much does a project cost and how long does it take?", a: "It depends on the scope, starting from 1 week. After a first conversation you get a written estimate with a fixed scope, and only then does work begin. The Pricing page has indicative ranges." },
         { q: "Can we take a ready solution and adapt it?", a: "Yes. The restaurant, booking and Telegram systems already exist as a base. We add your brand, your rules and the connections you need, so launch is quicker than starting from zero." },
         { q: "Will it connect to what we already use?", a: "Yes. Tills, accounting, payments, CRM, messengers: if the software has a way to exchange data, we connect it. We check this before you sign." },
-        { q: "Do we sign a contract?", a: "Yes. The contract states the scope, the deadline, the price and how payment works. It is signed before any work starts." },
+        { q: "How do the contract and payment work?", a: "You pay in two parts: 50% before work starts and 50% on delivery. The contract states the scope, the deadline, the price and what each side is responsible for, and it is signed before any work starts." },
         { q: "Do I need to understand IT?", a: "No. Tell us in your own words what takes up time and where clients get lost. We suggest the simplest option that solves it." },
         { q: "What happens after launch?", a: "We host the system, watch over it and fix problems quickly. The documentation stays with you, so you are never locked in." },
       ],
@@ -206,10 +206,10 @@ export const homeText: Record<Lang, HomeText> = {
     faq: {
       title: "Fragen vor dem Start",
       items: [
-        { q: "Was kostet ein Projekt?", a: "Das hängt vom Umfang ab. Nach dem ersten Gespräch erhalten Sie ein schriftliches Angebot mit festem Umfang, erst dann beginnt die Arbeit. Richtwerte stehen auf der Preisseite." },
+        { q: "Was kostet ein Projekt und wie lange dauert es?", a: "Das hängt vom Umfang ab, die Dauer beginnt bei 1 Woche. Nach dem ersten Gespräch erhalten Sie ein schriftliches Angebot mit festem Umfang, erst dann beginnt die Arbeit. Richtwerte stehen auf der Preisseite." },
         { q: "Können wir eine fertige Lösung anpassen lassen?", a: "Ja. Restaurant, Terminbuchung und Telegram gibt es bereits als Grundlage. Wir ergänzen Ihre Marke, Ihre Regeln und die nötigen Anbindungen, daher geht es schneller als bei null." },
         { q: "Lässt sich das mit unseren Programmen verbinden?", a: "Ja. Kasse, Buchhaltung, Zahlungen, CRM, Messenger: Wenn ein Programm Daten austauschen kann, binden wir es an. Das prüfen wir vor Vertragsabschluss." },
-        { q: "Gibt es einen Vertrag?", a: "Ja. Im Vertrag stehen Umfang, Termin, Preis und Zahlungsweise. Er wird vor Arbeitsbeginn unterschrieben." },
+        { q: "Wie laufen Vertrag und Zahlung ab?", a: "Sie zahlen in zwei Teilen: 50% vor Beginn und 50% nach der Übergabe. Im Vertrag stehen Umfang, Termin, Preis und die Pflichten beider Seiten. Er wird vor Arbeitsbeginn unterschrieben." },
         { q: "Muss ich mich mit IT auskennen?", a: "Nein. Erzählen Sie in eigenen Worten, was Zeit kostet und wo Kunden verloren gehen. Wir schlagen die einfachste Lösung vor." },
         { q: "Was passiert nach dem Start?", a: "Wir hosten das System, behalten es im Blick und beheben Fehler schnell. Die Dokumentation bleibt bei Ihnen, Sie sind also nicht an uns gebunden." },
       ],
@@ -256,10 +256,10 @@ export const homeText: Record<Lang, HomeText> = {
     faq: {
       title: "Avant de commencer",
       items: [
-        { q: "Combien coûte un projet ?", a: "Cela dépend du périmètre. Après un premier échange, vous recevez une estimation écrite au périmètre fixe, et le travail ne commence qu'ensuite. La page Tarifs donne des repères." },
+        { q: "Combien coûte un projet et combien de temps prend-il ?", a: "Cela dépend du périmètre, à partir d'une semaine. Après un premier échange, vous recevez une estimation écrite au périmètre fixe, et le travail ne commence qu'ensuite. La page Tarifs donne des repères." },
         { q: "Peut-on adapter une solution existante ?", a: "Oui. Les systèmes restaurant, réservation et Telegram existent déjà comme base. Nous ajoutons votre marque, vos règles et les connexions utiles, le lancement est donc plus rapide." },
         { q: "Est-ce compatible avec nos logiciels ?", a: "Oui. Caisse, comptabilité, paiement, CRM, messageries : si le logiciel peut échanger des données, nous le connectons. Nous le vérifions avant la signature." },
-        { q: "Signons-nous un contrat ?", a: "Oui. Le contrat fixe le périmètre, le délai, le prix et les modalités de paiement. Il est signé avant le début des travaux." },
+        { q: "Comment se passent le contrat et le paiement ?", a: "Vous payez en deux fois : 50 % avant le début et 50 % à la livraison. Le contrat fixe le périmètre, le délai, le prix et les obligations de chacun. Il est signé avant le début des travaux." },
         { q: "Faut-il s'y connaître en informatique ?", a: "Non. Dites avec vos mots ce qui prend du temps et où vous perdez des clients. Nous proposons la solution la plus simple." },
         { q: "Que se passe-t-il après le lancement ?", a: "Nous hébergeons le système, le surveillons et corrigeons vite les problèmes. La documentation vous appartient, vous n'êtes donc jamais captif." },
       ],
@@ -306,10 +306,10 @@ export const homeText: Record<Lang, HomeText> = {
     faq: {
       title: "Otázky pred začiatkom",
       items: [
-        { q: "Koľko stojí projekt?", a: "Závisí od rozsahu. Po prvom rozhovore dostanete písomný odhad s pevným rozsahom a až potom sa začína pracovať. Orientačné ceny sú na stránke Cenník." },
+        { q: "Koľko stojí projekt a ako dlho trvá?", a: "Závisí od rozsahu, trvá to od 1 týždňa. Po prvom rozhovore dostanete písomný odhad s pevným rozsahom a až potom sa začína pracovať. Orientačné ceny sú na stránke Cenník." },
         { q: "Dá sa upraviť hotové riešenie?", a: "Áno. Reštaurácia, rezervácie a Telegram už existujú ako základ. Doplníme vašu značku, pravidlá a potrebné prepojenia, takže spustenie je rýchlejšie než od nuly." },
         { q: "Prepojíte to s tým, čo už používame?", a: "Áno. Pokladne, účtovníctvo, platby, CRM, messengery: ak si program vie vymieňať údaje, pripojíme ho. Overíme to pred podpisom." },
-        { q: "Podpisujeme zmluvu?", a: "Áno. V zmluve je rozsah prác, termín, cena a spôsob platby. Podpisuje sa pred začiatkom práce." },
+        { q: "Ako je to so zmluvou a platbou?", a: "Platí sa na dvakrát: 50 % pred začiatkom a 50 % po odovzdaní. V zmluve je rozsah prác, termín, cena a povinnosti oboch strán. Podpisuje sa pred začiatkom práce." },
         { q: "Musím rozumieť IT?", a: "Nie. Povedzte vlastnými slovami, čo vám berie čas a kde strácate klientov. Navrhneme najjednoduchšie riešenie." },
         { q: "Čo bude po spustení?", a: "Systém prevádzkujeme, sledujeme a chyby rýchlo opravíme. Dokumentácia zostáva vám, takže nie ste na nás závislí." },
       ],
@@ -356,10 +356,10 @@ export const homeText: Record<Lang, HomeText> = {
     faq: {
       title: "Otázky před začátkem",
       items: [
-        { q: "Kolik stojí projekt?", a: "Záleží na rozsahu. Po prvním rozhovoru dostanete písemný odhad s pevným rozsahem a teprve pak se začíná pracovat. Orientační ceny jsou na stránce Ceník." },
+        { q: "Kolik stojí projekt a jak dlouho trvá?", a: "Záleží na rozsahu, trvá to od 1 týdne. Po prvním rozhovoru dostanete písemný odhad s pevným rozsahem a teprve pak se začíná pracovat. Orientační ceny jsou na stránce Ceník." },
         { q: "Dá se upravit hotové řešení?", a: "Ano. Restaurace, rezervace a Telegram už existují jako základ. Doplníme vaši značku, pravidla a potřebná propojení, takže spuštění je rychlejší než od nuly." },
         { q: "Propojíte to s tím, co už používáme?", a: "Ano. Pokladny, účetnictví, platby, CRM, messengery: pokud si program umí vyměňovat data, připojíme ho. Ověříme to před podpisem." },
-        { q: "Podepisujeme smlouvu?", a: "Ano. Ve smlouvě je rozsah prací, termín, cena a způsob platby. Podepisuje se před začátkem práce." },
+        { q: "Jak je to se smlouvou a platbou?", a: "Platí se na dvakrát: 50 % před začátkem a 50 % po předání. Ve smlouvě je rozsah prací, termín, cena a povinnosti obou stran. Podepisuje se před začátkem práce." },
         { q: "Musím rozumět IT?", a: "Ne. Řekněte vlastními slovy, co vám bere čas a kde ztrácíte klienty. Navrhneme nejjednodušší řešení." },
         { q: "Co bude po spuštění?", a: "Systém provozujeme, sledujeme a chyby rychle opravíme. Dokumentace zůstává vám, takže na nás nejste závislí." },
       ],

@@ -103,6 +103,7 @@ const organisation = (lang: Lang) => {
     url: abs("/"),
     description: t.meta.description,
     email: siteConfig.email,
+    ...(siteConfig.whatsapp ? { telephone: `+${siteConfig.whatsapp}` } : {}),
     foundingDate: siteConfig.founded,
     disambiguatingDescription: "A software and website studio (booking systems, business systems, websites, Telegram bots). Not related to the online clothing shop Studio Mirelli.",
     logo: abs("/icon-512.png"),
@@ -110,9 +111,9 @@ const organisation = (lang: Lang) => {
     areaServed: "Worldwide",
     knowsLanguage: locales,
     knowsAbout: KNOWS_ABOUT,
-    sameAs: [siteConfig.github, siteConfig.telegramBot].filter(Boolean),
+    sameAs: [siteConfig.telegramBot].filter(Boolean),
     contactPoint: [
-      { "@type": "ContactPoint", contactType: "sales", email: siteConfig.email, availableLanguage: ["English", "Russian"] },
+      { "@type": "ContactPoint", contactType: "sales", email: siteConfig.email, ...(siteConfig.whatsapp ? { telephone: `+${siteConfig.whatsapp}`, url: `https://wa.me/${siteConfig.whatsapp}` } : {}), availableLanguage: ["English", "Russian"] },
       { "@type": "ContactPoint", contactType: "customer support", email: siteConfig.supportEmail, availableLanguage: ["English", "Russian"] },
     ],
     hasOfferCatalog: {
