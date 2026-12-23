@@ -2,6 +2,7 @@ import { projects, siteConfig } from "@/lib/data";
 import { translations } from "@/lib/translations";
 import { supportLine } from "@/lib/hybrid";
 import icons from "@/widget/icons.json";
+import formText from "@/widget/text.json";
 import { homeText } from "@/lib/home-text";
 import { demoUrl, demoLang } from "@/lib/demo-url";
 import { pathFor, type Lang } from "@/lib/i18n";
@@ -247,6 +248,10 @@ function Faq({ lang }: { lang: Lang }) {
 
 const Ico = ({ d }: { d: string }) => <svg className="ico-fill" viewBox="0 0 256 256" aria-hidden="true"><path d={d} /></svg>;
 
+// WhatsApp opens with a greeting already typed, as from the form.
+const waLink = (lang: Lang) => `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(formText[lang].hi)}`;
+const tgLink = (lang: Lang) => `${siteConfig.telegramBot}?start=${lang}`;
+
 function Contact({ lang, t }: { lang: Lang; t: T }) {
   return (
     <section className="sec contact" id="contact" aria-labelledby="contact-h">
@@ -256,8 +261,8 @@ function Contact({ lang, t }: { lang: Lang; t: T }) {
           <div className="contact-info">
             <p>{t.contact.description}</p>
             <div className="direct">
-              {siteConfig.whatsapp && <a className="btn btn-inv" href={`https://wa.me/${siteConfig.whatsapp}`} target="_blank" rel="noopener noreferrer"><Ico d={icons.whatsapp} />WhatsApp</a>}
-              <a className={siteConfig.whatsapp ? "btn" : "btn btn-inv"} href={`${siteConfig.telegramBot}?start=${lang}`} target="_blank" rel="me noopener noreferrer"><Ico d={icons.telegram} />Telegram</a>
+              {siteConfig.whatsapp && <a className="btn btn-inv" href={waLink(lang)} target="_blank" rel="noopener noreferrer"><Ico d={icons.whatsapp} />WhatsApp</a>}
+              <a className={siteConfig.whatsapp ? "btn" : "btn btn-inv"} href={tgLink(lang)} target="_blank" rel="me noopener noreferrer"><Ico d={icons.telegram} />Telegram</a>
             </div>
             <p className="support"><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></p>
             <p className="support">{supportLine[lang]} <a href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a></p>
@@ -295,6 +300,8 @@ function Footer({ lang, t }: { lang: Lang; t: T }) {
             <ul>
               <li><a href={`${pathFor(lang)}price/`}>{pricingText[lang].nav}</a></li>
               <li><a href={`${pathFor(lang)}privacy/`}>{t.footer.privacy}</a></li>
+              {siteConfig.whatsapp && <li><a href={waLink(lang)} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>}
+              <li><a href={tgLink(lang)} target="_blank" rel="noopener noreferrer">Telegram</a></li>
               <li><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></li>
             </ul>
           </nav>

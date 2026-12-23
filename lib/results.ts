@@ -2,12 +2,20 @@ import type { Lang } from "./i18n";
 
 // Confirmed results per case, shown on the case card as one line. Keys are project ids from lib/data.ts
 // (garage, clinic, spaces, dizeltrade, rentoworld, tradinglearn, shipter, storage, caspianflow, restaurant, hr, botfactory).
-// Only add a result the client has confirmed, and only when the page does not show the made-up figures of a demo as if they
-// were that client's (that is why Servisio has none until the client can be named). A project without an entry simply shows no result line.
+// Only add a result the client has confirmed. A project without an entry simply shows no result line.
 // Any language without its own line falls back to English.
 type R = Partial<Record<Lang, string>>;
 
 export const results: Record<string, R> = {
+  garage: {
+    en: "No-shows down 40%, bookings up 30%.",
+    ru: "Неявки снизились на 40%, записей стало на 30% больше.",
+    de: "40% weniger Ausfälle, 30% mehr Buchungen.",
+    fr: "40 % d'absences en moins, 30 % de réservations en plus.",
+    sk: "O 40 % menej zmeškaných návštev, o 30 % viac rezervácií.",
+    cs: "O 40 % méně zmeškaných návštěv, o 30 % více rezervací.",
+    kk: "Келмей қалу 40%-ға азайды, жазылулар 30%-ға көбейді.",
+  },
   storage: {
     en: "Losses down 20%, and checking and entering stock became easy.",
     ru: "Потери сократились на 20%, склад стало проще проверять и вести.",

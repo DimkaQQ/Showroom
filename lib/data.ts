@@ -7,8 +7,6 @@ export const siteConfig = {
   email: contact.email,
   // For existing clients. Shown in the contact section.
   supportEmail: "support@mirelli.eu",
-  github: "https://github.com/DimkaQQ",
-  telegram: "https://t.me/Dimka_Hum",
   // Set in lib/contact.json, because the contact form (widget/) and the demos use them too. No WhatsApp number = no button.
   telegramBot: contact.telegramBot,
   whatsapp: contact.whatsapp,
