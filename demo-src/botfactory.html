@@ -145,7 +145,7 @@ ru: {
   whom: "Кому", segs: ["Всем подписчикам", "Кто уже покупал", "Кто ещё не покупал"], msg: "Текст", btn: "Кнопка ведёт в", sendN: function (n) { return "Отправить, " + group(n) + " " + plural(n, "человек", "человека", "человек"); }, tpl: "Новый урожай Эфиопии уже в магазине. Сегодня доставка бесплатная.", past: "Отправленные", deliv: "Доставлено", opened: "Открыли", bought: "Купили", old: "Курс «Кофе дома» открыт. Первый урок бесплатно.",
   noMsg: "Здесь появятся сообщения клиентов. Напишите что-нибудь в чат слева, как клиент, и ответьте отсюда.", noMsgM: "Здесь появятся сообщения клиентов. Откройте вкладку Telegram, напишите что-нибудь как клиент и вернитесь сюда.", quick: ["Здравствуйте! Да, есть в наличии.", "Доставим сегодня до 19:00.", "Сейчас уточню и вернусь к вам."],
   nBuy: "Покупка уже в кабинете", nStat: "Клиент получил уведомление в Telegram", nCast: "Рассылка пришла клиенту в Telegram", nMsg: "Сообщение клиента в кабинете", nAns: "Клиент получил ответ",
-  c1: "Подписчиков", c2: "Покупают в месяц", c3: "Средний чек", c4: "Сообщений в день", c5: "Минут на один ответ", min: "мин", res: "Выручка из Telegram в месяц"
+  c1: "Подписчиков", c2: "Покупают в месяц", c3: "Средний чек", c4: "Сообщений в день", c5: "Минут на один ответ", c6: "На сколько из них ответит бот", min: "мин", res: "Продажи через Telegram при этих цифрах, в месяц"
 },
 kk: {
   title: "BotFactory, Telegram ішіндегі дүкен, оқу және клуб", name: "Сіздің бренд", capClient: "Клиентіңіздің Telegram-ы", capDesk: "Сіздің кабинет", tabClient: "Telegram", tabDesk: "Кабинет", it: "Бұл сіздің Telegram деп елестетіңіз",
@@ -164,7 +164,7 @@ kk: {
   whom: "Кімге", segs: ["Барлық жазылушыға", "Сатып алғандарға", "Әлі алмағандарға"], msg: "Мәтін", btn: "Батырма ашады", sendN: function (n) { return "Жіберу, " + group(n) + " адам"; }, tpl: "Эфиопияның жаңа өнімі дүкенде. Бүгін жеткізу тегін.", past: "Жіберілгендер", deliv: "Жеткізілді", opened: "Ашты", bought: "Сатып алды", old: "«Үйдегі кофе» курсы ашылды. Бірінші сабақ тегін.",
   noMsg: "Клиенттердің хабарлары осында шығады. Сол жақтағы чатқа клиент ретінде жазып, осы жерден жауап беріңіз.", noMsgM: "Клиенттердің хабарлары осында шығады. Telegram қойындысын ашып, клиент ретінде жазыңыз да, осында оралыңыз.", quick: ["Сәлеметсіз бе! Иә, бар.", "Бүгін 19:00-ге дейін жеткіземіз.", "Қазір нақтылап, жауап беремін."],
   nBuy: "Сатып алу кабинетте көрінді", nStat: "Клиент Telegram-да хабарлама алды", nCast: "Тарату клиентке Telegram-да келді", nMsg: "Клиенттің хабары кабинетте", nAns: "Клиент жауап алды",
-  c1: "Жазылушылар", c2: "Айына сатып алады", c3: "Орташа чек", c4: "Күніне хабарлама", c5: "Бір жауапқа минут", min: "мин", res: "Telegram-нан айлық түсім"
+  c1: "Жазылушылар", c2: "Айына сатып алады", c3: "Орташа чек", c4: "Күніне хабарлама", c5: "Бір жауапқа минут", c6: "Олардың қаншасына бот жауап береді", min: "мин", res: "Осы сандармен Telegram арқылы айлық сатылым"
 },
 en: {
   title: "BotFactory, a shop, a course and a club in Telegram", name: "Your brand", capClient: "Your client's Telegram", capDesk: "Your workspace", tabClient: "Telegram", tabDesk: "Workspace", it: "Imagine this is your Telegram",
@@ -183,7 +183,7 @@ en: {
   whom: "To", segs: ["All subscribers", "Those who bought", "Those who haven't yet"], msg: "Text", btn: "Button opens", sendN: function (n) { return "Send to " + group(n) + " people"; }, tpl: "The new Ethiopia harvest is in the shop. Free delivery today.", past: "Sent", deliv: "Delivered", opened: "Opened", bought: "Bought", old: "The home coffee course is open. First lesson free.",
   noMsg: "Client messages appear here. Write something in the chat on the left as a client, then reply from here.", noMsgM: "Client messages appear here. Open the Telegram tab, write something as a client and come back.", quick: ["Hello! Yes, it's in stock.", "We'll deliver today by 7 pm.", "Let me check and get back to you."],
   nBuy: "The purchase is in the workspace", nStat: "The client was notified in Telegram", nCast: "The broadcast reached the client's Telegram", nMsg: "The client's message is in the workspace", nAns: "The client received the reply",
-  c1: "Subscribers", c2: "Buy each month", c3: "Average purchase", c4: "Messages per day", c5: "Minutes per reply", min: "min", res: "Monthly revenue from Telegram"
+  c1: "Subscribers", c2: "Buy each month", c3: "Average purchase", c4: "Messages per day", c5: "Minutes per reply", c6: "Share the bot answers itself", min: "min", res: "Monthly sales in Telegram at these figures"
 }};
 
 var G = [["beans1", 5500], ["beans2", 5000], ["dripper", 14500], ["cup", 7500]];
@@ -204,8 +204,9 @@ CONF = {
   calc: function () {
     return { label: t("res"), rows: [
       { t: t("c1"), min: 100, max: 20000, step: 100, v: 1500, f: group }, { t: t("c2"), min: 0, max: 15, step: .5, v: 3, f: function (v) { return String(v).replace(".", lang === "en" ? "." : ",") + "%"; } }, { t: t("c3"), min: 1000, max: 100000, step: 1000, v: 12000, f: money },
-      { t: t("c4"), min: 0, max: 200, step: 5, v: 30, f: group }, { t: t("c5"), min: 0, max: 10, step: 1, v: 3, f: function (v) { return v + " " + t("min"); } }],
-      sum: function (v) { return [v[0] * v[1] / 100 * v[2], v[3] * 30 * v[4] / 60]; } };
+      { t: t("c4"), min: 0, max: 200, step: 5, v: 30, f: group }, { t: t("c5"), min: 0, max: 10, step: 1, v: 3, f: function (v) { return v + " " + t("min"); } },
+      { t: t("c6"), min: 0, max: 90, step: 5, v: 50, f: function (v) { return v + "%"; } }],
+      sum: function (v) { return [v[0] * v[1] / 100 * v[2], v[3] * 30 * v[4] / 60 * v[5] / 100]; } };
   }
 };
 
@@ -281,7 +282,7 @@ function sale(kind, m, extra) {
   S.ev.unshift(e); S.sum[kind] += m; S.cnt++; S.tab = "sales";
   if (S.fromCast) { S.fromCast.b++; S.fromCast = null; }
   done(0); if (kind !== "shop") done(1);
-  tell(t("nBuy"), "desk");
+  tell(t("nBuy"), "desk", "sales");
 }
 ACT.open = function (v) { S.app = true; S.slide = true; if (v) S.sec = v; S.les = null; setTimeout(function () { S.slide = false; cache.client = (cache.client || "").replace('class="sheet go"', 'class="sheet"'); }, 450); };
 ACT.fromcast = function (v) { ACT.open(v); var c = S.sent[0]; if (!c.old && !c.seen) { c.seen = true; S.fromCast = c; } };
@@ -307,7 +308,7 @@ ACT.sendcast = function () {
 };
 ACT.say = function () {
   var x = (INP.dr || "").trim(); INP.dr = ""; if (!x) return;
-  S.chat.push({ x: x, out: true }); S.inb.push({ x: x }); if (S.tab !== "inbox") S.unread++; tell(t("nMsg"), "desk");
+  S.chat.push({ x: x, out: true }); S.inb.push({ x: x }); if (S.tab !== "inbox") S.unread++; tell(t("nMsg"), "desk", "inbox");
   if (S.inb.length === 1) setTimeout(function () { bot(function () { return t("auto"); }); paint(); }, 900);
 };
 function answer(x) { S.chat.push({ x: x }); S.inb.push({ x: x, out: true }); S.app = false; done(3); tell(t("nAns"), "client"); }

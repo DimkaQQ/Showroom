@@ -18,7 +18,9 @@ out/
 .claude/
 tsconfig.tsbuildinfo
 
-# secrets
+# secrets and clients' data
 server/contact/.env
+server/contact/data/
 bot/lang.json
+public/lead.js
 tools/.shots/

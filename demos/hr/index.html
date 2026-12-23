@@ -62,8 +62,8 @@ svg { display: block; }
 .notice a.by { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 
 /* shell */
-.app { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); min-height: calc(100svh - 29px); }
-.side { position: sticky; top: 0; height: calc(100svh - 29px); display: flex; flex-direction: column; padding: 18px 12px 14px; border-right: 1px solid var(--border); background: var(--surface); }
+.app { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); min-height: calc(100svh - 56px); }
+.side { position: sticky; top: 0; height: calc(100svh - 56px); display: flex; flex-direction: column; padding: 18px 12px 14px; border-right: 1px solid var(--border); background: var(--surface); }
 .brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 18px; }
 .brand-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; flex: none; }
 .brand-mark .ic { width: 18px; height: 18px; stroke-width: 2; }
@@ -129,7 +129,7 @@ svg { display: block; }
 .btn[disabled] { opacity: .45; pointer-events: none; }
 
 .tabs { display: inline-flex; gap: 2px; padding: 3px; border-radius: 9px; background: var(--raised); margin-bottom: var(--gap); }
-.tabs button { height: 28px; padding: 0 14px; border: 0; border-radius: 7px; background: none; color: var(--muted); cursor: pointer; transition: background-color .15s, color .15s; }
+.tabs button { flex: none; white-space: nowrap; height: 28px; padding: 0 14px; border: 0; border-radius: 7px; background: none; color: var(--muted); cursor: pointer; transition: background-color .15s, color .15s; }
 .tabs button.on { background: var(--surface); color: var(--text); font-weight: 500; }
 :root[data-theme="light"] .tabs button.on { box-shadow: 0 1px 2px rgba(0,0,0,.08); }
 
@@ -192,6 +192,8 @@ svg { display: block; }
   .tabbar .count { position: absolute; top: 2px; left: calc(50% + 6px); min-width: 16px; height: 16px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 700; display: grid; place-items: center; }
   .c4, .c5, .c6, .c7, .c8 { grid-column: span 12; }
   .head h1 { font-size: 22px; }
+  .tabs { display: flex; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tabs button { height: 40px; }
   .kpis { gap: 24px; }
   .kpi b { font-size: 24px; }
   .hm { display: none !important; }
@@ -475,7 +477,7 @@ body { font-size: 15px; font-weight: 500; overflow-x: hidden; }
 .undo.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; } .undo button { border: 0; background: rgba(255,255,255,.14); color: #fff; font-weight: 800; height: 32px; padding: 0 12px; border-radius: 8px; cursor: pointer; }
 
 /* sign-in */
-.auth { min-height: calc(100svh - 29px); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.auth { min-height: calc(100svh - 56px); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
 .auth-art { position: relative; overflow: hidden; } .auth-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .auth-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40, 10, 30, .1), rgba(40, 10, 30, .78)); }
 .auth-art div { position: absolute; left: 40px; right: 40px; bottom: 40px; color: #fff; z-index: 1; } .auth-art h2 { font-size: 30px; font-weight: 900; line-height: 1.15; letter-spacing: -.01em; } .auth-art p { opacity: .85; margin-top: 8px; max-width: 420px; }
@@ -495,7 +497,7 @@ body { font-size: 15px; font-weight: 500; overflow-x: hidden; }
   .wrap, .wrap.employee { display: block; padding: 0; }
   .wrap.manager { padding: 16px 16px 40px; } .wrap.manager .pcol { display: none; }
   .pcol { position: static; } .plabel { display: none; }
-  .phone { height: calc(100svh - 29px - 56px); min-height: 480px; border: 0; border-radius: 0; box-shadow: none; }
+  .phone { height: calc(100svh - 56px - 56px); min-height: 480px; border: 0; border-radius: 0; box-shadow: none; }
   .hdr { padding: 0 8px 0 12px; gap: 4px; } .ubtn .who, .ver, .hhelp { display: none; }
   .menu.bell { right: 8px; }
   .auth { grid-template-columns: 1fr; } .auth-art { min-height: 170px; } .auth-art div { left: 20px; right: 20px; bottom: 18px; } .auth-art h2 { font-size: 21px; } .auth-art p { display: none; }
@@ -513,7 +515,7 @@ body { font-size: 15px; font-weight: 500; overflow-x: hidden; }
 </style>
 </head>
 <body>
-<div class="notice"><b>Demo</b> RestOS HR · sample data <a class="by" href="https://mirelli.eu/" target="_blank" rel="noopener">by Mirelli Studio</a></div>
+<div data-mq-bar style="min-height:56px;background:#111418;color:#f3f3f5"><a href="https://mirelli.eu/?utm_source=demo&amp;utm_medium=badge&amp;utm_campaign=hr" style="display:inline-block;padding:16px;color:inherit;font:600 15px/24px system-ui,sans-serif">Mirelli Studio</a></div>
 <div id="root"></div>
 <div class="undo" id="undo" role="status" aria-live="polite"></div>
 
@@ -1598,5 +1600,5 @@ shell();
 console.assert(me().done === undefined && doneOf(me()) === 2, 'Sofia reconciles with the path');
 console.assert(funnel()[0][1] === active().length, 'funnel top equals learners');
 </script>
-<a class="mirelli-by" href="https://mirelli.eu/?utm_source=demo&amp;utm_medium=badge&amp;utm_campaign=hr" target="_blank" rel="noopener" aria-label="Created by Mirelli Studio"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#111418"/><path d="M17 46V29a7.5 7.5 0 0 1 15 0v17M32 29a7.5 7.5 0 0 1 15 0v17" fill="none" stroke="#F5F6F3" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="49.5" cy="14" r="4.2" fill="#2B63D9"/></svg><span>Created by <b>Mirelli Studio</b></span></a><style>.mirelli-by{position:fixed;left:14px;bottom:14px;z-index:2147483000;display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 14px 0 7px;border-radius:14px;background:#111418;border:1px solid rgba(245,246,243,.16);box-shadow:0 8px 24px rgba(0,0,0,.35);color:#c9ccd1;font:500 12.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;letter-spacing:0}.mirelli-by b{color:#F5F6F3;font-weight:600}.mirelli-by:hover{border-color:#2B63D9}.mirelli-by:focus-visible{outline:2px solid #2B63D9;outline-offset:2px}@media(max-width:520px){.mirelli-by{left:10px;bottom:calc(80px + env(safe-area-inset-bottom,0px));height:36px;font-size:12px}.mirelli-by span{display:none}.mirelli-by{padding:0 5px}}</style></body>
+<script defer src="/lead.js"></script></body>
 </html>

@@ -35,7 +35,8 @@ kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; 
 .field .err { color: var(--neg); font-size: 12px; }
 .field .hint { color: var(--faint); font-size: 12px; }
 .field [aria-invalid="true"] { border-color: var(--neg) !important; }
-.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.row2 input:not([type=checkbox]) { min-width: 0; width: 100%; }
 .ver { padding: 10px 10px 0; font-size: 11px; color: var(--faint); }
 
 /* top bar */
@@ -248,7 +249,7 @@ textarea.note:focus { border-color: var(--accent); }
 .result { text-align: center; padding: 8px 0; } .result .big { margin: 6px 0; }
 
 /* sign in */
-.auth { min-height: calc(100svh - 29px); display: grid; place-items: center; padding: 24px 16px; }
+.auth { min-height: calc(100svh - 56px); display: grid; place-items: center; padding: 24px 16px; }
 .auth-card { width: 100%; max-width: 400px; padding: 28px; }
 .auth-card h1 { font-size: 22px; letter-spacing: -.02em; margin: 18px 0 4px; } .auth-card > p { color: var(--muted); margin-bottom: 20px; }
 .auth-err { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: 8px; background: var(--neg-bg); color: var(--neg); font-size: 13px; margin-bottom: 14px; }

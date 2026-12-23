@@ -84,6 +84,11 @@ a { color: inherit; }
 .calc .res .big { color: #fff; font-size: 58px; line-height: 1.05; font-weight: 600; letter-spacing: -.04em; margin: 6px 0 24px; }
 .calc .res .mid { color: #fff; font-size: 30px; font-weight: 600; letter-spacing: -.03em; margin: 4px 0 28px; }
 .calc .res .btn { align-self: flex-start; background: #fff; color: var(--ink); }
+.calc .res .cost { margin-top: 26px; padding-top: 22px; border-top: 1px solid #3a4047; font-size: 15.5px; max-width: 46ch; }
+.calc .res .cost b { color: #fff; font-weight: 600; }
+.calc .res .cost > b { display: block; margin-bottom: 4px; }
+.calc .more { padding: 20px 4px 0; color: var(--mut); }
+.calc .more a { display: inline-block; min-height: 44px; line-height: 44px; margin-left: 14px; color: var(--ink); font-weight: 600; text-underline-offset: 4px; }
 .calc .res .fine { font-size: 13.5px; color: #a3aab2; margin-top: 18px; max-width: 46ch; }
 
 /* intro: make it yours */
@@ -92,6 +97,7 @@ a { color: inherit; }
 .intro-in { width: 100%; max-width: 480px; max-height: 100%; overflow: auto; background: #fff; border-radius: 26px; padding: 34px; }
 .intro h1 { font-size: 30px; line-height: 1.12; font-weight: 600; letter-spacing: -.03em; }
 .intro p { color: var(--mut); margin: 10px 0 24px; }
+.intro .nt { margin: 14px 0 0; font-size: 13.5px; text-align: center; }
 .sw { display: flex; margin: 0 -5px 26px; }
 .sw button { width: 46px; height: 46px; margin: 0 5px; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 0 0 1px var(--line); }
 .sw button[aria-pressed=true] { box-shadow: 0 0 0 2.5px var(--ink); }
@@ -141,10 +147,13 @@ a { color: inherit; }
   .mtabs button { flex: 1; min-height: 56px; text-align: center; font-size: 14.5px; color: var(--mut); position: relative; }
   .mtabs button[aria-selected=true] { color: var(--ink); font-weight: 600; box-shadow: inset 0 3px 0 var(--b); }
   .mtabs button.dot::after { content: ""; position: absolute; top: 12px; margin-left: 5px; width: 9px; height: 9px; border-radius: 50%; background: #c8321f; }
+  .mtabs .talk { display: none; flex: 1.15; align-items: center; justify-content: center; min-height: 44px; margin: 6px 8px 6px 2px; border-radius: 13px; background: var(--ink); color: #fff; font-size: 14.5px; font-weight: 600; text-decoration: none; }
+  .calc .more { padding: 0 18px 28px; color: #c9ced4; }
+  .calc .more a { color: #fff; }
   .toast { top: auto; max-width: 460px; transform: translate(-50%, 24px); bottom: 76px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
   .toast button { display: block; }
   .intro { align-items: flex-end; padding: 0; }
   .intro-in { max-width: none; border-radius: 26px 26px 0 0; padding: 28px 20px; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
 }
-@media (max-width: 480px) { .top .btn { display: none; } }
+@media (max-width: 480px) { .top .btn { display: none; } .mtabs .talk { display: flex; } .mtabs button { font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

@@ -171,27 +171,6 @@ export const fr: Translations = {
     description:
       "Décrivez ce que vous souhaitez créer, relier ou remplacer. Chaque message reçoit une réponse personnelle avec des prochaines étapes concrètes.",
     email: "E-mail",
-    form: {
-      name: "Votre nom",
-      email: "E-mail",
-      topic: "De quoi avez-vous besoin ?",
-      message: "Décrivez votre projet",
-      send: "Envoyer le message",
-      sending: "Envoi en cours…",
-      ok: "Merci. Votre message est en route et recevra une réponse personnelle.",
-      invalid: "Merci d'indiquer votre nom, une adresse e-mail valide et un court message.",
-      fail: "Désolé, l'envoi a échoué. Écrivez directement à :",
-      consent: "Ces informations servent uniquement à vous répondre.",
-      privacy: "Confidentialité",
-      topics: [
-        "Une nouvelle plateforme web ou un SaaS",
-        "Un outil interne ou un ERP",
-        "Une place de marché",
-        "Un bot ou une Mini App Telegram",
-        "Relier ou remplacer un système existant",
-        "Autre chose",
-      ],
-    },
   },
   footer: {
     privacy: "Confidentialité et informations légales",
@@ -211,35 +190,42 @@ export const fr: Translations = {
     who: "Pour qui",
     builtWith: "Technologies",
     tryDemo: "Ouvrir la démo en ligne",
-    contactCta: "Parler d'un projet similaire",
     other: "Autres réalisations",
     sample: "La démo fonctionne avec des données d'exemple.",
   },
   privacy: {
-    metaTitle: "Confidentialité – Mirelli Studio",
-    metaDescription: "Ce que ce site et ses démos font de vos données : pas de cookies, pas d'analyse, pas de requêtes vers des tiers.",
+    metaTitle: "Confidentialité | Mirelli Studio",
+    metaDescription: "Ce que ce site et ses démos font de vos données : pas de cookies, pas de services tiers, nos propres statistiques de visite sans noms ni adresses.",
     title: "Confidentialité",
     back: "Retour à l'accueil",
-    updated: "Dernière mise à jour : novembre 2026",
+    updated: "Dernière mise à jour : décembre 2026",
     legalTitle: "Prestataire",
     legalPrefix: "Les services sont fournis par :",
     sections: [
       {
         title: "En bref",
         body: [
-          "Ce site et les démos en ligne ne déposent aucun cookie, n'utilisent aucun outil d'analyse et ne chargent rien depuis des serveurs tiers. Les polices et les images sont servies par ce site.",
+          "Ce site et les démos ne déposent aucun cookie et ne chargent rien depuis des serveurs tiers. Nous tenons nos propres statistiques de visite, sans noms ni adresses IP. Si vous laissez votre contact, il est ajouté à notre liste de demandes.",
         ],
       },
       {
         title: "Ce que fait le site",
         body: [
-          "C'est un site statique. Les pages sont livrées sous forme de fichiers et le serveur ne conserve aucun journal d'accès. Les démos fonctionnent dans votre navigateur avec des données d'exemple. Elles ne stockent rien sur votre appareil et n'envoient rien nulle part.",
+          "Les pages sont livrées sous forme de fichiers et le serveur ne tient aucun journal contenant l'adresse des visiteurs. Les démos fonctionnent dans votre navigateur avec des données inventées. Ce que vous y saisissez n'est envoyé nulle part tant que vous n'envoyez pas vous-même une demande : le nom de l'entreprise et vos choix dans la démo l'accompagnent alors.",
+        ],
+      },
+      {
+        title: "Statistiques de visite",
+        body: [
+          "Pour savoir ce qui est utile, notre serveur enregistre la page ou la démo ouverte, le temps passé, les boutons utilisés, le site d'où vient le visiteur, la langue, le fuseau horaire et le type d'appareil.",
+          "Nous n'enregistrons pas l'adresse IP. Avec des informations du navigateur et un nombre aléatoire qui change chaque jour, elle donne un numéro de visiteur valable un jour. Les données sont supprimées au bout d'un an. La base légale est notre intérêt légitime à améliorer le site. Si votre navigateur refuse le suivi (Do Not Track ou Global Privacy Control), aucune statistique n'est tenue.",
         ],
       },
       {
         title: "Si vous prenez contact",
         body: [
-          "Si vous écrivez par e-mail, via Telegram ou avec le formulaire de contact, Mirelli Studio reçoit votre message, votre adresse ou votre nom d'utilisateur et ce que vous choisissez de partager. Le formulaire transmet votre message depuis le serveur de ce site vers le Telegram du studio (via l'API Bot de Telegram) ; le serveur ne le conserve pas. Ces informations servent à répondre et à mener le projet discuté, et ne sont conservées que le temps nécessaire ou celui que la loi impose pour les contrats et les factures. Elles ne sont ni transmises ni vendues.",
+          "Si vous laissez une demande dans le formulaire ou le bot, ou si vous écrivez par WhatsApp, Telegram ou e-mail, Mirelli Studio reçoit votre contact, votre message et ce que vous choisissez de partager. Les demandes du formulaire et du bot sont conservées sur notre propre serveur, et une notification est envoyée au Telegram du studio (via l'API Bot de Telegram).",
+          "Avec une demande du formulaire, nous voyons les pages et les démos que vous avez ouvertes ce jour-là, afin de répondre utilement. Ces informations servent à répondre et à mener le projet discuté, et ne sont conservées que le temps nécessaire ou celui que la loi impose pour les contrats et les factures. Nous ne les vendons pas et ne les transmettons pas à d'autres entreprises. À votre demande, nous supprimons la demande et l'historique de visite.",
         ],
       },
       {

@@ -1,16 +1,17 @@
+import contact from "./contact.json";
+
 export const siteConfig = {
   name: "Mirelli Studio",
   domain: "mirelli.eu",
   url: "https://mirelli.eu",
-  email: "info@mirelli.eu",
-  // For existing clients. Shown in the contact section; the contact form itself posts to Telegram, not to mail.
+  email: contact.email,
+  // For existing clients. Shown in the contact section.
   supportEmail: "support@mirelli.eu",
   github: "https://github.com/DimkaQQ",
   telegram: "https://t.me/Dimka_Hum",
-  // The studio bot. Set it to e.g. "https://t.me/YourBot" and the contact link and the search palette will use it.
-  telegramBot: "https://t.me/Mirelli_studio_bot",
-  // WhatsApp number in international format without plus or spaces, e.g. "77001234567". Empty = no WhatsApp button.
-  whatsapp: "",
+  // Set in lib/contact.json, because the contact form (widget/) and the demos use them too. No WhatsApp number = no button.
+  telegramBot: contact.telegramBot,
+  whatsapp: contact.whatsapp,
   // The legal entities the studio contracts through. Empty list = nothing is shown.
   // role "intl" = company in the EU (EUR, USD); role "cis" = sole proprietorship in Kazakhstan (KZT, RUB).
   entities: [] as { role: "intl" | "cis"; name: string; id: string; address: string }[],

@@ -1,0 +1,93 @@
+{
+  "ru": {
+    "sub": "Напишите нам или оставьте контакт, и мы свяжемся с вами сами.", "or": "Или оставьте контакт", "need": "Что вам нужно?",
+    "needs": { "site": "Сайт", "bot": "Telegram-бот", "booking": "Запись и заказы", "system": "Система для бизнеса", "integration": "Связать программы", "unsure": "Пока не знаю" },
+    "est": "Обычно {price}, срок {time}. Точную сумму назовём письменно, до начала работы.", "unsure": "Расскажите, что отнимает время. Предложим решение и посчитаем стоимость.",
+    "way": "Куда вам ответить?", "ways": { "whatsapp": "WhatsApp", "telegram": "Telegram", "phone": "Звонок", "email": "Почта" },
+    "lab": { "whatsapp": "Номер в WhatsApp", "telegram": "Ник или номер в Telegram", "phone": "Номер телефона", "email": "Адрес почты" },
+    "bad": { "whatsapp": "Проверьте номер: нужен полностью, с кодом.", "telegram": "Нужен ник вида @name или номер телефона.", "phone": "Проверьте номер: нужен полностью, с кодом.", "email": "Проверьте адрес почты." },
+    "ph": "+7 701 000 00 00", "name": "Как к вам обращаться?", "msg": "Коротко о задаче", "opt": "по желанию", "send": "Отправить", "sending": "Отправляем…",
+    "fine": "С заявкой мы увидим, какие страницы и демо вы сегодня открывали.", "policy": "Как мы храним данные", "ok": "Заявка у нас",
+    "okText": { "whatsapp": "Напишем вам в WhatsApp: {c}", "telegram": "Напишем вам в Telegram: {c}", "phone": "Позвоним вам: {c}", "email": "Ответим на {c}" },
+    "now": "Можно начать разговор прямо сейчас:", "fail": "Не отправилось. Попробуйте ещё раз или напишите нам напрямую.", "rate": "Слишком много заявок подряд. Напишите нам напрямую.",
+    "close": "Закрыть", "mail": "Или письмом:", "hi": "Здравствуйте! Пишу с сайта Mirelli Studio.", "hiNeed": "Нужно: {x}.", "hiBrand": "Бизнес: {x}.", "bar": "Демо. Имена и цифры придуманы"
+  },
+  "kk": {
+    "sub": "Бізге жазыңыз немесе байланысыңызды қалдырыңыз, өзіміз хабарласамыз.", "or": "Немесе байланысыңызды қалдырыңыз", "need": "Сізге не керек?",
+    "needs": { "site": "Сайт", "bot": "Telegram-бот", "booking": "Жазылу және тапсырыс", "system": "Бизнеске арналған жүйе", "integration": "Бағдарламаларды қосу", "unsure": "Әлі білмеймін" },
+    "est": "Әдетте {price}, мерзімі {time}. Нақты соманы жұмыс басталғанға дейін жазбаша айтамыз.", "unsure": "Уақытыңызды не алатынын айтыңыз. Шешім ұсынып, құнын есептейміз.",
+    "way": "Қайда жауап берейік?", "ways": { "whatsapp": "WhatsApp", "telegram": "Telegram", "phone": "Қоңырау", "email": "Пошта" },
+    "lab": { "whatsapp": "WhatsApp нөмірі", "telegram": "Telegram аты немесе нөмірі", "phone": "Телефон нөмірі", "email": "Пошта мекенжайы" },
+    "bad": { "whatsapp": "Нөмірді тексеріңіз: кодымен бірге толық жазыңыз.", "telegram": "@name түріндегі ат немесе телефон нөмірі керек.", "phone": "Нөмірді тексеріңіз: кодымен бірге толық жазыңыз.", "email": "Пошта мекенжайын тексеріңіз." },
+    "ph": "+7 701 000 00 00", "name": "Сізге қалай жүгінейік?", "msg": "Міндет туралы қысқаша", "opt": "қаласаңыз", "send": "Жіберу", "sending": "Жіберіп жатырмыз…",
+    "fine": "Өтініммен бірге бүгін қай беттер мен демоларды ашқаныңызды көреміз.", "policy": "Деректерді қалай сақтаймыз", "ok": "Өтініміңіз бізде",
+    "okText": { "whatsapp": "WhatsApp-қа жазамыз: {c}", "telegram": "Telegram-ға жазамыз: {c}", "phone": "Қоңырау шаламыз: {c}", "email": "Мына адреске жауап береміз: {c}" },
+    "now": "Әңгімені қазір бастауға болады:", "fail": "Жіберілмеді. Қайталап көріңіз немесе бізге тікелей жазыңыз.", "rate": "Қатарынан тым көп өтінім жіберілді. Бізге тікелей жазыңыз.",
+    "close": "Жабу", "mail": "Немесе хатпен:", "hi": "Сәлеметсіз бе! Mirelli Studio сайтынан жазып отырмын.", "hiNeed": "Керегі: {x}.", "hiBrand": "Бизнес: {x}.", "bar": "Демо. Есімдер мен сандар ойдан алынған"
+  },
+  "en": {
+    "sub": "Write to us, or leave your contact and we will get in touch.", "or": "Or leave your contact", "need": "What do you need?",
+    "needs": { "site": "A website", "bot": "A Telegram bot", "booking": "Bookings and orders", "system": "A business system", "integration": "Connect my software", "unsure": "Not sure yet" },
+    "est": "Usually {price}, takes {time}. You get the exact sum in writing before any work starts.", "unsure": "Tell us what takes up your time. We will suggest a solution and work out the cost.",
+    "way": "Where should we reply?", "ways": { "whatsapp": "WhatsApp", "telegram": "Telegram", "phone": "Phone call", "email": "Email" },
+    "lab": { "whatsapp": "WhatsApp number", "telegram": "Telegram name or number", "phone": "Phone number", "email": "Email address" },
+    "bad": { "whatsapp": "Please check the number and include the country code.", "telegram": "We need a name like @name, or a phone number.", "phone": "Please check the number and include the country code.", "email": "Please check the email address." },
+    "ph": "+44 7700 900000", "name": "What should we call you?", "msg": "The task in a few words", "opt": "optional", "send": "Send", "sending": "Sending…",
+    "fine": "Along with your request we see which pages and demos you opened today.", "policy": "How we keep your data", "ok": "We have your request",
+    "okText": { "whatsapp": "We will write to you on WhatsApp: {c}", "telegram": "We will write to you on Telegram: {c}", "phone": "We will call you: {c}", "email": "We will reply to {c}" },
+    "now": "You can start the conversation right now:", "fail": "It was not sent. Please try again or write to us directly.", "rate": "Too many requests in a row. Please write to us directly.",
+    "close": "Close", "mail": "Or by email:", "hi": "Hello! I am writing from the Mirelli Studio website.", "hiNeed": "I need: {x}.", "hiBrand": "Business: {x}.", "bar": "Demo. Names and figures are made up"
+  },
+  "de": {
+    "sub": "Schreiben Sie uns oder hinterlassen Sie Ihren Kontakt, dann melden wir uns.", "or": "Oder hinterlassen Sie Ihren Kontakt", "need": "Was brauchen Sie?",
+    "needs": { "site": "Eine Website", "bot": "Einen Telegram-Bot", "booking": "Buchung und Bestellung", "system": "Ein Geschäftssystem", "integration": "Programme verbinden", "unsure": "Weiß ich noch nicht" },
+    "est": "Meist {price}, Dauer {time}. Den genauen Betrag nennen wir schriftlich, bevor die Arbeit beginnt.", "unsure": "Erzählen Sie uns, was Zeit kostet. Wir schlagen eine Lösung vor und berechnen die Kosten.",
+    "way": "Wohin dürfen wir antworten?", "ways": { "whatsapp": "WhatsApp", "telegram": "Telegram", "phone": "Anruf", "email": "E-Mail" },
+    "lab": { "whatsapp": "WhatsApp-Nummer", "telegram": "Telegram-Name oder Nummer", "phone": "Telefonnummer", "email": "E-Mail-Adresse" },
+    "bad": { "whatsapp": "Bitte prüfen Sie die Nummer, mit Ländervorwahl.", "telegram": "Wir brauchen einen Namen wie @name oder eine Telefonnummer.", "phone": "Bitte prüfen Sie die Nummer, mit Ländervorwahl.", "email": "Bitte prüfen Sie die E-Mail-Adresse." },
+    "ph": "+49 151 00000000", "name": "Wie dürfen wir Sie ansprechen?", "msg": "Die Aufgabe in wenigen Worten", "opt": "freiwillig", "send": "Senden", "sending": "Wird gesendet…",
+    "fine": "Mit der Anfrage sehen wir, welche Seiten und Demos Sie heute geöffnet haben.", "policy": "So bewahren wir Daten auf", "ok": "Ihre Anfrage ist da",
+    "okText": { "whatsapp": "Wir schreiben Ihnen auf WhatsApp: {c}", "telegram": "Wir schreiben Ihnen auf Telegram: {c}", "phone": "Wir rufen Sie an: {c}", "email": "Wir antworten an {c}" },
+    "now": "Sie können das Gespräch gleich beginnen:", "fail": "Das Senden hat nicht geklappt. Bitte erneut versuchen oder direkt schreiben.", "rate": "Zu viele Anfragen hintereinander. Bitte schreiben Sie uns direkt.",
+    "close": "Schließen", "mail": "Oder per E-Mail:", "hi": "Guten Tag! Ich schreibe über die Website von Mirelli Studio.", "hiNeed": "Ich brauche: {x}.", "hiBrand": "Unternehmen: {x}.", "bar": "Demo. Namen und Zahlen sind erfunden"
+  },
+  "fr": {
+    "sub": "Écrivez-nous ou laissez votre contact et nous reviendrons vers vous.", "or": "Ou laissez votre contact", "need": "De quoi avez-vous besoin ?",
+    "needs": { "site": "Un site web", "bot": "Un bot Telegram", "booking": "Réservations et commandes", "system": "Un système de gestion", "integration": "Relier mes logiciels", "unsure": "Je ne sais pas encore" },
+    "est": "En général {price}, délai {time}. Le montant exact est donné par écrit avant le début des travaux.", "unsure": "Dites-nous ce qui vous prend du temps. Nous proposerons une solution et calculerons le coût.",
+    "way": "Où vous répondre ?", "ways": { "whatsapp": "WhatsApp", "telegram": "Telegram", "phone": "Appel", "email": "E-mail" },
+    "lab": { "whatsapp": "Numéro WhatsApp", "telegram": "Nom ou numéro Telegram", "phone": "Numéro de téléphone", "email": "Adresse e-mail" },
+    "bad": { "whatsapp": "Vérifiez le numéro, avec l'indicatif du pays.", "telegram": "Il nous faut un nom du type @name ou un numéro.", "phone": "Vérifiez le numéro, avec l'indicatif du pays.", "email": "Vérifiez l'adresse e-mail." },
+    "ph": "+33 6 00 00 00 00", "name": "Comment vous appeler ?", "msg": "Le projet en quelques mots", "opt": "facultatif", "send": "Envoyer", "sending": "Envoi…",
+    "fine": "Avec la demande, nous voyons les pages et les démos ouvertes aujourd'hui.", "policy": "Comment nous gardons vos données", "ok": "Demande bien reçue",
+    "okText": { "whatsapp": "Nous vous écrirons sur WhatsApp : {c}", "telegram": "Nous vous écrirons sur Telegram : {c}", "phone": "Nous vous appellerons : {c}", "email": "Nous répondrons à {c}" },
+    "now": "Vous pouvez commencer la conversation tout de suite :", "fail": "L'envoi a échoué. Réessayez ou écrivez-nous directement.", "rate": "Trop de demandes à la suite. Écrivez-nous directement.",
+    "close": "Fermer", "mail": "Ou par e-mail :", "hi": "Bonjour ! Je vous écris depuis le site de Mirelli Studio.", "hiNeed": "Il me faut : {x}.", "hiBrand": "Entreprise : {x}.", "bar": "Démo. Noms et chiffres inventés"
+  },
+  "sk": {
+    "sub": "Napíšte nám alebo nechajte kontakt a ozveme sa vám.", "or": "Alebo nechajte kontakt", "need": "Čo potrebujete?",
+    "needs": { "site": "Web", "bot": "Telegram bot", "booking": "Rezervácie a objednávky", "system": "Systém pre firmu", "integration": "Prepojiť programy", "unsure": "Ešte neviem" },
+    "est": "Zvyčajne {price}, trvanie {time}. Presnú sumu dostanete písomne pred začiatkom práce.", "unsure": "Povedzte nám, čo vám berie čas. Navrhneme riešenie a vypočítame cenu.",
+    "way": "Kam vám odpovieme?", "ways": { "whatsapp": "WhatsApp", "telegram": "Telegram", "phone": "Hovor", "email": "E-mail" },
+    "lab": { "whatsapp": "Číslo na WhatsApp", "telegram": "Meno alebo číslo na Telegrame", "phone": "Telefónne číslo", "email": "E-mailová adresa" },
+    "bad": { "whatsapp": "Skontrolujte číslo aj s predvoľbou krajiny.", "telegram": "Potrebujeme meno v tvare @name alebo telefónne číslo.", "phone": "Skontrolujte číslo aj s predvoľbou krajiny.", "email": "Skontrolujte e-mailovú adresu." },
+    "ph": "+421 900 000 000", "name": "Ako vás máme osloviť?", "msg": "Úloha v pár slovách", "opt": "nepovinné", "send": "Odoslať", "sending": "Odosielame…",
+    "fine": "S dopytom uvidíme, ktoré stránky a ukážky ste dnes otvorili.", "policy": "Ako uchovávame údaje", "ok": "Dopyt máme",
+    "okText": { "whatsapp": "Napíšeme vám na WhatsApp: {c}", "telegram": "Napíšeme vám na Telegram: {c}", "phone": "Zavoláme vám: {c}", "email": "Odpovieme na {c}" },
+    "now": "Rozhovor môžete začať hneď:", "fail": "Neodoslalo sa. Skúste to znova alebo nám napíšte priamo.", "rate": "Príliš veľa dopytov za sebou. Napíšte nám priamo.",
+    "close": "Zavrieť", "mail": "Alebo e-mailom:", "hi": "Dobrý deň! Píšem z webu Mirelli Studio.", "hiNeed": "Potrebujem: {x}.", "hiBrand": "Firma: {x}.", "bar": "Ukážka. Mená a čísla sú vymyslené"
+  },
+  "cs": {
+    "sub": "Napište nám nebo nechte kontakt a ozveme se vám.", "or": "Nebo nechte kontakt", "need": "Co potřebujete?",
+    "needs": { "site": "Web", "bot": "Telegram bot", "booking": "Rezervace a objednávky", "system": "Systém pro firmu", "integration": "Propojit programy", "unsure": "Ještě nevím" },
+    "est": "Obvykle {price}, trvání {time}. Přesnou částku dostanete písemně před začátkem práce.", "unsure": "Řekněte nám, co vám bere čas. Navrhneme řešení a spočítáme cenu.",
+    "way": "Kam vám odpovíme?", "ways": { "whatsapp": "WhatsApp", "telegram": "Telegram", "phone": "Hovor", "email": "E-mail" },
+    "lab": { "whatsapp": "Číslo na WhatsApp", "telegram": "Jméno nebo číslo na Telegramu", "phone": "Telefonní číslo", "email": "E-mailová adresa" },
+    "bad": { "whatsapp": "Zkontrolujte číslo i s předvolbou země.", "telegram": "Potřebujeme jméno ve tvaru @name nebo telefonní číslo.", "phone": "Zkontrolujte číslo i s předvolbou země.", "email": "Zkontrolujte e-mailovou adresu." },
+    "ph": "+420 700 000 000", "name": "Jak vás máme oslovit?", "msg": "Úkol v pár slovech", "opt": "nepovinné", "send": "Odeslat", "sending": "Odesíláme…",
+    "fine": "S poptávkou uvidíme, které stránky a ukázky jste dnes otevřeli.", "policy": "Jak uchováváme údaje", "ok": "Poptávku máme",
+    "okText": { "whatsapp": "Napíšeme vám na WhatsApp: {c}", "telegram": "Napíšeme vám na Telegram: {c}", "phone": "Zavoláme vám: {c}", "email": "Odpovíme na {c}" },
+    "now": "Rozhovor můžete začít hned:", "fail": "Neodeslalo se. Zkuste to znovu nebo nám napište přímo.", "rate": "Příliš mnoho poptávek za sebou. Napište nám přímo.",
+    "close": "Zavřít", "mail": "Nebo e-mailem:", "hi": "Dobrý den! Píšu z webu Mirelli Studio.", "hiNeed": "Potřebuji: {x}.", "hiBrand": "Firma: {x}.", "bar": "Ukázka. Jména a čísla jsou vymyšlená"
+  }
+}

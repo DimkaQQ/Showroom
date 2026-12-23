@@ -37,11 +37,20 @@ var plural = function (n, a, b, c) { // ru: 1 заказ, 2 заказа, 5 за
 };
 
 var KIT = {
-  ru: { sub: "Демо. Имена и цифры придуманы", cta: "Обсудить проект", h: "Представьте, что это ваш бизнес", p: "Впишите название. Дальше пройдите путь клиента и увидьте, что происходит у вас.", name: "Название", color: "Фирменный цвет", go: "Начать", value: "Выгода", look: "Посмотреть", result: "Дополнительная выручка в месяц", hours: "Освободится времени в месяц", h_: "ч", want: "Обсудить для", fine: "Это расчёт по цифрам, которые вы задали сами, а не обещание. Точную картину считаем после разбора вашего процесса.", calc: "Сколько это даст вам", done: "Вы прошли весь путь. Теперь посчитайте на своих цифрах" },
-  kk: { sub: "Демо. Есімдер мен сандар ойдан алынған", cta: "Жобаны талқылау", h: "Бұл сіздің бизнесіңіз деп елестетіңіз", p: "Атауын жазыңыз. Содан кейін клиенттің жолынан өтіп, өзіңізде не болатынын көріңіз.", name: "Атауы", color: "Фирмалық түс", go: "Бастау", value: "Пайда", look: "Көру", result: "Айына қосымша түсім", hours: "Айына босайтын уақыт", h_: "сағ", want: "Талқылау:", fine: "Бұл сіз енгізген сандар бойынша есеп, уәде емес. Нақты көріністі процесіңізді талдағаннан кейін есептейміз.", calc: "Бұл сізге қанша береді", done: "Бүкіл жолдан өттіңіз. Енді өз сандарыңызбен есептеңіз" },
-  en: { sub: "Demo. Names and figures are made up", cta: "Discuss a project", h: "Imagine this is your business", p: "Type its name. Then walk the customer's path and watch what happens on your side.", name: "Name", color: "Brand colour", go: "Start", value: "Value", look: "Show me", result: "Extra revenue per month", hours: "Time freed up per month", h_: "h", want: "Discuss it for", fine: "This is a calculation from the figures you set, not a promise. We work out the exact picture after studying your process.", calc: "What it would bring you", done: "You have walked the whole path. Now try your own figures" },
+  ru: { sub: "Демо. Имена и цифры придуманы", cta: "Обсудить проект", h: "Представьте, что это ваш бизнес", p: "Впишите название. Дальше пройдите путь клиента и увидьте, что происходит у вас.", name: "Название", color: "Фирменный цвет", go: "Начать", value: "Выгода", look: "Посмотреть", talk: "Обсудить", cost: "Сколько стоит такая система", more: "Посмотрите ещё", result: "Дополнительная выручка в месяц", hours: "Освободится времени в месяц", h_: "ч", want: "Обсудить для", fine: "Это расчёт по цифрам, которые вы задали сами, а не обещание. Точную картину считаем после разбора вашего процесса.", calc: "Сколько это даст вам", done: "Вы прошли весь путь. Теперь посчитайте на своих цифрах" },
+  kk: { sub: "Демо. Есімдер мен сандар ойдан алынған", cta: "Жобаны талқылау", h: "Бұл сіздің бизнесіңіз деп елестетіңіз", p: "Атауын жазыңыз. Содан кейін клиенттің жолынан өтіп, өзіңізде не болатынын көріңіз.", name: "Атауы", color: "Фирмалық түс", go: "Бастау", value: "Пайда", look: "Көру", talk: "Талқылау", cost: "Мұндай жүйе қанша тұрады", more: "Тағы көріңіз", result: "Айына қосымша түсім", hours: "Айына босайтын уақыт", h_: "сағ", want: "Талқылау:", fine: "Бұл сіз енгізген сандар бойынша есеп, уәде емес. Нақты көріністі процесіңізді талдағаннан кейін есептейміз.", calc: "Бұл сізге қанша береді", done: "Бүкіл жолдан өттіңіз. Енді өз сандарыңызбен есептеңіз" },
+  en: { sub: "Demo. Names and figures are made up", cta: "Discuss a project", h: "Imagine this is your business", p: "Type its name. Then walk the customer's path and watch what happens on your side.", name: "Name", color: "Brand colour", go: "Start", value: "Value", look: "Show me", talk: "Discuss", cost: "What a system like this costs", more: "See also", result: "Extra revenue per month", hours: "Time freed up per month", h_: "h", want: "Discuss it for", fine: "This is a calculation from the figures you set, not a promise. We work out the exact picture after studying your process.", calc: "What it would bring you", done: "You have walked the whole path. Now try your own figures" },
 };
 var k = function (x) { return KIT[lang][x]; };
+var DEMOS = { restaurant: { ru: "Ресторан", kk: "Мейрамхана", en: "Restaurant" }, garage: { ru: "Запись", kk: "Жазылу", en: "Booking" }, botfactory: { ru: "Telegram", kk: "Telegram", en: "Telegram" } };
+// The contact form and the visit statistics (/lead.js, see widget/): the demo works the same without them.
+var trk = function (n, x) { if (window.MQ) window.MQ.track(n, x); };
+var calcUsed = false;
+window.MQ_CTX = function () {
+  var x = CONF.extra ? CONF.extra() : "";
+  if (calcUsed) x += (x ? ". " : "") + "Посчитал выгоду: " + $("#r0").textContent + " и " + $("#r1").textContent + " в месяц"; // read by the studio, always in Russian
+  return { brand: bizName.trim(), extra: x };
+};
 var t = function (x) { var v = L[lang][x]; return v === undefined ? L.en[x] : v; };
 var BRANDS = [["#1e5b4f", "#e6f0ed"], ["#2b4fd0", "#e9edfb"], ["#b3372b", "#fbeae8"], ["#9a5500", "#fbf0e1"], ["#1b1e22", "#e9ebed"]];
 
@@ -66,7 +75,7 @@ function shell() {
     '<main class="stage" id="stage"><section class="side" data-side="client"><h2 class="cap">' + t("capClient") + '</h2><div class="phone"><div class="scr" data-panel="client"></div></div></section>' +
     '<section class="side" data-side="desk"><h2 class="cap">' + t("capDesk") + '</h2><div class="desk" data-panel="desk"></div></section></main>' +
     '<section class="calc" id="calc"></section>' +
-    '<nav class="mtabs" id="mtabs">' + [["client", t("tabClient")], ["desk", t("tabDesk")], ["calc", k("value")]].map(function (x) { return '<button data-a="side" data-v="' + x[0] + '">' + x[1] + "</button>"; }).join("") + "</nav>" +
+    '<nav class="mtabs" id="mtabs">' + [["client", t("tabClient")], ["desk", t("tabDesk")], ["calc", k("value")]].map(function (x) { return '<button data-a="side" data-v="' + x[0] + '">' + x[1] + "</button>"; }).join("") + '<a class="talk" href="' + url + '">' + k("talk") + "</a></nav>" +
     '<div class="toast" id="toast" role="status"><span></span><button data-a="toastgo">' + k("look") + "</button></div>" +
     '<div class="intro" id="intro" hidden></div>';
   cache = {};
@@ -85,10 +94,12 @@ function showSide(s) {
   if (s === "desk") reveal();
 }
 // Something happened on the other side: a toast, and on phones a dot on that tab and a button that opens it.
-function tell(text, where) {
+// `tab` is the tab of the business screen to open there.
+function tell(text, where, tab) {
   var el = $("#toast");
   el.firstChild.textContent = text;
   el.lastChild.dataset.v = where || "";
+  el.lastChild.dataset.tab = tab || "";
   el.lastChild.style.display = where && where !== side ? "" : "none";
   el.classList.add("on");
   if (where && where !== side) { var b = $('#mtabs [data-v="' + where + '"]'); if (b) b.classList.add("dot"); }
@@ -98,7 +109,8 @@ function tell(text, where) {
 function done(i) {
   if (doneTasks[i]) return;
   doneTasks[i] = 1;
-  if (CONF.tasks().every(function (_, j) { return doneTasks[j]; })) setTimeout(function () { tell(k("done"), "calc"); }, 900);
+  trk("demo_step", i + 1);
+  if (CONF.tasks().every(function (_, j) { return doneTasks[j]; })) { trk("demo_done"); setTimeout(function () { tell(k("done"), "calc"); }, 900); }
 }
 function drawTasks() {
   var cur = -1, list = CONF.tasks();
@@ -146,7 +158,8 @@ function calc(url) {
   if (!calcVals) calcVals = c.rows.map(function (r) { return r.v; });
   $("#calc").innerHTML = '<div class="calc-in"><div><h2>' + k("calc") + '</h2><div class="rows">' + c.rows.map(function (r, i) {
     return '<div class="row"><label for="c' + i + '"><span>' + r.t + '</span><output class="num" id="o' + i + '"></output></label><input type="range" id="c' + i + '" data-c="' + i + '" min="' + r.min + '" max="' + r.max + '" step="' + r.step + '" value="' + calcVals[i] + '"></div>';
-  }).join("") + '</div></div><div class="res"><p>' + (c.label || k("result")) + '</p><p class="big num" id="r0"></p><p>' + k("hours") + '</p><p class="mid num" id="r1"></p><a class="btn" id="wantbtn" href="' + url + '"></a><p class="fine">' + k("fine") + "</p></div></div>";
+  }).join("") + '</div></div><div class="res"><p>' + (c.label || k("result")) + '</p><p class="big num" id="r0"></p><p>' + k("hours") + '</p><p class="mid num" id="r1"></p><a class="btn" id="wantbtn" href="' + url + '"></a><p class="cost"><b>' + k("cost") + '</b><span id="cost"></span></p><p class="fine">' + k("fine") + "</p></div></div>" +
+    '<p class="more">' + k("more") + ":" + Object.keys(DEMOS).filter(function (d) { return d !== CONF.id; }).map(function (d) { return ' <a href="https://' + d + '.mirelli.eu/" data-go="' + d + '">' + DEMOS[d][lang] + "</a>"; }).join("") + "</p>";
   calcDraw();
 }
 function calcDraw() {
@@ -155,6 +168,10 @@ function calcDraw() {
   var r = c.sum(calcVals);
   $("#r0").textContent = money(Math.round(r[0] / 500) * 500);
   $("#r1").textContent = group(r[1]) + " " + k("h_");
+  $("#cost").innerHTML = window.MQ ? window.MQ.price("", lang) : "";
+  $(".cost").style.display = window.MQ ? "" : "none";
+  // the other two demos open with the same name and colour
+  $$("[data-go]").forEach(function (a) { a.href = "https://" + a.dataset.go + ".mirelli.eu/?lang=" + lang + "&brand=" + brand + (bizName.trim() ? "&name=" + encodeURIComponent(bizName.trim()) : ""); });
   $("#wantbtn").textContent = bizName.trim() ? k("want") + " " + (bizName.trim().length > 22 ? bizName.trim().slice(0, 21) + "…" : bizName.trim()) : k("cta");
 }
 
@@ -165,17 +182,17 @@ function intro() {
     (CONF.kinds ? '<div class="kinds">' + CONF.kinds().map(function (x) { return '<button data-a="kind" data-v="' + x[0] + '" aria-pressed="' + (S.kind === x[0]) + '">' + x[1] + "</button>"; }).join("") + "</div>" : "") +
     '<div class="f"><label class="lab" for="iname">' + k("name") + '</label><input class="in" id="iname" data-i="bizname" data-enter="begin" maxlength="28" autocomplete="off" placeholder="' + esc(CONF.name()) + '" value="' + esc(bizName) + '"></div>' +
     '<p class="lab" style="color:inherit;margin:0 0 8px">' + k("color") + '</p><div class="sw">' + BRANDS.map(function (b, i) { return '<button data-a="brand" data-v="' + i + '" aria-pressed="' + (i === brand) + '" aria-label="' + k("color") + " " + (i + 1) + '" style="background:' + b[0] + '"></button>'; }).join("") + "</div>" +
-    '<button class="btn w dark" data-a="begin">' + k("go") + "</button></div>";
+    '<button class="btn w dark" data-a="begin">' + k("go") + '</button><p class="nt">' + k("sub") + "</p></div>";
 }
 function introOpen() { return !$("#intro").hidden; }
 
 ACT.lang = function (v) { lang = v; shell(); if (introWas) intro(); };
 ACT.side = function (v) { showSide(v); };
-ACT.toastgo = function (v) { $("#toast").classList.remove("on"); if (v) showSide(v); };
+ACT.toastgo = function (v, el) { $("#toast").classList.remove("on"); if (el.dataset.tab) ACT.tab(el.dataset.tab); if (v) showSide(v); };
 ACT.brand = function (v) { setBrand(+v); intro(); };
 ACT.kind = function (v) { CONF.setKind(v); intro(); };
 ACT.bizname = function (v) { bizName = v; calcDraw(); };
-ACT.begin = function () { $("#intro").hidden = true; $("#intro").innerHTML = ""; if (CONF.begin) CONF.begin(); };
+ACT.begin = function () { trk("demo_start", S.kind || ""); $("#intro").hidden = true; $("#intro").innerHTML = ""; if (CONF.begin) CONF.begin(); };
 var introWas = false;
 
 function run(name, v, el) { if (!ACT[name]) return; introWas = introOpen(); ACT[name](v, el); paint(); }
@@ -185,7 +202,7 @@ document.addEventListener("click", function (e) {
 });
 document.addEventListener("input", function (e) {
   var n = e.target;
-  if (n.dataset.c !== undefined) { calcVals[+n.dataset.c] = +n.value; calcDraw(); return; }
+  if (n.dataset.c !== undefined) { if (!calcUsed) { calcUsed = true; trk("calc"); } calcVals[+n.dataset.c] = +n.value; calcDraw(); return; }
   if (n.dataset.i) INP[n.dataset.i] = n.value;
   if (n.dataset.i && ACT[n.dataset.i]) run(n.dataset.i, n.value, n);
 });
@@ -193,6 +210,7 @@ document.addEventListener("keydown", function (e) {
   if (e.key === "Enter" && e.target.dataset && e.target.dataset.enter && !e.shiftKey) { e.preventDefault(); run(e.target.dataset.enter, e.target.dataset.v, e.target); }
   if (e.key === "Escape" && introOpen()) run("begin");
 });
+document.addEventListener("mq", function () { calcDraw(); });
 function start() {
   setBrand(Q.get("brand") ? Math.min(4, Math.max(0, +Q.get("brand") || 0)) : CONF.brand);
   bizName = (Q.get("name") || "").slice(0, 28);

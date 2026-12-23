@@ -171,27 +171,6 @@ export const sk: Translations = {
     description:
       "Opíšte, čo chcete vytvoriť, prepojiť alebo nahradiť. Každá správa dostane osobnú odpoveď s konkrétnymi ďalšími krokmi.",
     email: "E-mail",
-    form: {
-      name: "Vaše meno",
-      email: "E-mail",
-      topic: "Čo potrebujete?",
-      message: "Opíšte svoj projekt",
-      send: "Odoslať správu",
-      sending: "Odosiela sa …",
-      ok: "Ďakujeme. Vaša správa je na ceste a dostanete osobnú odpoveď.",
-      invalid: "Zadajte prosím meno, platnú e-mailovú adresu a krátku správu.",
-      fail: "Nepodarilo sa to. Napíšte nám prosím priamo na:",
-      consent: "Tieto údaje sa použijú iba na odpoveď vám.",
-      privacy: "Ochrana osobných údajov",
-      topics: [
-        "Nová webová platforma alebo SaaS",
-        "Interný nástroj alebo ERP",
-        "Marketplace",
-        "Telegram bot alebo Mini App",
-        "Prepojenie alebo nahradenie existujúceho systému",
-        "Niečo iné",
-      ],
-    },
   },
   footer: {
     privacy: "Ochrana údajov a právne informácie",
@@ -211,35 +190,42 @@ export const sk: Translations = {
     who: "Pre koho",
     builtWith: "Technológie",
     tryDemo: "Otvoriť živú ukážku",
-    contactCta: "Prebrať podobný projekt",
     other: "Ďalšie projekty",
     sample: "Ukážka beží na vzorových dátach.",
   },
   privacy: {
-    metaTitle: "Ochrana osobných údajov – Mirelli Studio",
-    metaDescription: "Čo táto stránka a jej ukážky robia s vašimi údajmi: žiadne cookies, žiadna analytika, žiadne požiadavky na tretie strany.",
+    metaTitle: "Ochrana osobných údajov | Mirelli Studio",
+    metaDescription: "Čo táto stránka a jej ukážky robia s vašimi údajmi: žiadne cookies, žiadne služby tretích strán, vlastná štatistika návštev bez mien a adries.",
     title: "Ochrana osobných údajov",
     back: "Späť na úvodnú stránku",
-    updated: "Stav: november 2026",
+    updated: "Stav: december 2026",
     legalTitle: "Poskytovateľ",
     legalPrefix: "Služby poskytuje:",
     sections: [
       {
         title: "Stručne",
         body: [
-          "Táto stránka a živé ukážky nenastavujú cookies, nepoužívajú analytické nástroje a nič nenačítavajú zo serverov tretích strán. Písma a obrázky sa poskytujú z tejto stránky.",
+          "Táto stránka a ukážky nenastavujú cookies a nič nenačítavajú zo serverov tretích strán. Vedieme vlastnú štatistiku návštev bez mien a IP adries. Ak nám necháte kontakt, uloží sa do nášho zoznamu dopytov.",
         ],
       },
       {
         title: "Čo stránka robí",
         body: [
-          "Ide o statickú stránku. Stránky sa poskytujú ako súbory a server nevedie prístupové záznamy. Ukážky bežia vo vašom prehliadači na vzorových dátach. Nič neukladajú vo vašom zariadení a nič nikam neposielajú.",
+          "Stránky sa poskytujú ako súbory a server nevedie záznamy s adresami návštevníkov. Ukážky bežia vo vašom prehliadači na vymyslených dátach. To, čo do nich zadáte, sa nikam neodošle, kým sami nepošlete dopyt: vtedy s ním príde názov firmy a vaše voľby v ukážke.",
+        ],
+      },
+      {
+        title: "Štatistika návštev",
+        body: [
+          "Aby sme vedeli, čo je užitočné, náš server zaznamenáva, ktorá stránka alebo ukážka sa otvorila, ako dlho, ktoré tlačidlá sa stlačili, z akého webu návštevník prišiel, jazyk, časové pásmo a typ zariadenia.",
+          "IP adresu nezaznamenávame. Z nej, z údajov prehliadača a z náhodného čísla, ktoré sa mení každý deň, vznikne číslo návštevníka platné jeden deň. Záznamy sa po roku mažú. Právnym základom je náš oprávnený záujem zlepšovať stránku. Ak váš prehliadač odmieta sledovanie (Do Not Track alebo Global Privacy Control), štatistika sa nevedie.",
         ],
       },
       {
         title: "Keď nás kontaktujete",
         body: [
-          "Ak píšete e-mailom, cez Telegram alebo cez kontaktný formulár, Mirelli Studio dostane vašu správu, vašu adresu alebo používateľské meno a všetko, čo sa rozhodnete uviesť. Formulár odošle vašu správu z vlastného servera tejto stránky na Telegram štúdia (cez Bot API Telegramu); server ju neukladá. Údaje sa použijú na odpoveď a na realizáciu projektu, o ktorom sa rozprávame, a uchovávajú sa len tak dlho, ako je to potrebné alebo ako to vyžaduje zákon pre zmluvy a faktúry. Neposkytujú sa ďalej ani nepredávajú.",
+          "Ak necháte dopyt vo formulári alebo v bote, alebo napíšete cez WhatsApp, Telegram či e-mail, Mirelli Studio dostane váš kontakt, správu a všetko, čo sa rozhodnete uviesť. Dopyty z formulára a bota sú uložené na našom vlastnom serveri a oznámenie príde na Telegram štúdia (cez Bot API Telegramu).",
+          "Pri dopyte z formulára vidíme, ktoré stránky a ukážky ste v ten deň otvorili, aby sme odpovedali k veci. Údaje slúžia na odpoveď a na projekt, o ktorom sa rozprávame, a uchovávajú sa len tak dlho, ako je to potrebné alebo ako to vyžaduje zákon pre zmluvy a faktúry. Nepredávame ich ani neposkytujeme iným firmám. Na požiadanie dopyt vymažeme aj s históriou návštev.",
         ],
       },
       {

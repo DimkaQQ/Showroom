@@ -18,7 +18,11 @@ export function RootShell({ lang, children }: { lang: Lang; children: React.Reac
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* the contact form and the visit statistics: widget/, built by tools/build-widget.mjs */}
+        <script defer src="/lead.js" />
+      </body>
     </html>
   );
 }

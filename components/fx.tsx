@@ -17,6 +17,20 @@ export function Fx() {
     document.addEventListener("click", closeMenus);
     document.addEventListener("keydown", closeMenus);
 
+    // A link from another page (/#work) has to land on its section: once everything is loaded the page is lined up again,
+    // and only then do links inside the page scroll smoothly.
+    let lineUp = 0;
+    const settle = () => {
+      lineUp = window.setTimeout(() => {
+        const id = location.hash.slice(1);
+        const el = id && id !== "contact" ? document.getElementById(id) : null;
+        const off = el ? Math.abs(el.getBoundingClientRect().top) : 0;
+        if (el && off > 4 && off < innerHeight * 3) el.scrollIntoView();
+        window.setTimeout(() => document.documentElement.classList.add("smooth"), 60);
+      }, 120);
+    };
+    if (document.readyState === "complete") settle(); else window.addEventListener("load", settle);
+
     let disposed = false;
     let cleanup = () => {};
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -72,6 +86,8 @@ export function Fx() {
 
     return () => {
       disposed = true;
+      window.clearTimeout(lineUp);
+      window.removeEventListener("load", settle);
       document.removeEventListener("click", closeMenus);
       document.removeEventListener("keydown", closeMenus);
       cleanup();

@@ -1,7 +1,8 @@
 import { Logo } from "@/components/logo";
 import { LangMenu } from "@/components/lang-menu";
 import { siteConfig } from "@/lib/data";
-import { demoUrl } from "@/lib/demo-url";
+import { demoUrl, needOf } from "@/lib/demo-url";
+import { homeText } from "@/lib/home-text";
 import { niches, nicheUi, nicheSlugs } from "@/lib/niches";
 import { pathFor, type Lang } from "@/lib/i18n";
 import { nicheJsonLd } from "@/lib/seo";
@@ -9,7 +10,7 @@ import { nicheJsonLd } from "@/lib/seo";
 export function NichePage({ lang, slug }: { lang: Lang; slug: string }) {
   const n = niches[slug][lang];
   const ui = nicheUi[lang];
-  const demo = demoUrl(niches[slug].demo, lang);
+  const demo = demoUrl(niches[slug].demo, lang, niches[slug].kind);
   const others = nicheSlugs.filter((s) => s !== slug);
 
   return (
@@ -30,8 +31,8 @@ export function NichePage({ lang, slug }: { lang: Lang; slug: string }) {
         ))}
       </ul>
       <p className="case-cta">
-        <a className="btn" href={`${pathFor(lang)}#contact`}>{ui.cta}</a>{" "}
-        <a className="btn btn-light" href={demo} target="_blank" rel="nofollow noopener noreferrer">{ui.demo}</a>
+        <a className="btn btn-primary" href={`${pathFor(lang)}#contact`} data-need={needOf[niches[slug].demo]} data-from={slug}>{homeText[lang].cta}</a>{" "}
+        <a className="btn" href={demo} target="_blank" rel="nofollow noopener noreferrer">{ui.demo}</a>
       </p>
       <p className="doc-date">{ui.from_}</p>
 

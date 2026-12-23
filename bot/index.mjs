@@ -3,6 +3,8 @@
 // collects a request (name, contact, task) and forwards it to the owner. Anything it cannot answer is forwarded too,
 // and the owner can reply by replying to the forwarded message in Telegram.
 // It does not use AI and never promises prices or dates beyond what is on the site.
+// Every request and question is also written to the CRM (server/contact on the same machine). The link from the site
+// may say where the person came from: /start <language>, <language>_<demo> or <language>_L<request id>.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -27,7 +29,7 @@ let langs = {};
 try { langs = JSON.parse(readFileSync(LANGFILE, "utf8")); } catch { /* first run */ }
 const saveLangs = () => { try { writeFileSync(LANGFILE, JSON.stringify(langs)); } catch (e) { console.error("lang save:", e.message); } };
 const LANGS = ["ru", "en", "kk", "de", "fr", "sk", "cs"];
-const SITE_LANG = Object.fromEntries(LANGS.map((x) => [x, x])); // /start <site language> -> bot language
+const CRM = process.env.CRM_INTERNAL || "http://127.0.0.1:8787/internal/lead";
 const FLAGS = { ru: "🇷🇺 Русский", en: "🇬🇧 English", kk: "🇰🇿 Қазақша", de: "🇩🇪 Deutsch", fr: "🇫🇷 Français", sk: "🇸🇰 Slovenčina", cs: "🇨🇿 Čeština" };
 const esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const IMG = `${SITE}/brand/bot-welcome-1280x720.png`;
@@ -117,6 +119,15 @@ const T = Object.fromEntries(Object.entries(L).map(([l, o]) => [l, { ...o, servi
 
 const state = new Map(); // chat id -> { step, name, contact }
 const forwarded = new Map(); // owner message id -> user chat id (kept for this process lifetime)
+const cameFrom = new Map(); // chat id -> demo the person opened the bot from
+
+// Write to the CRM. Never breaks the conversation: without the CRM the owner still has the Telegram message.
+async function toCrm(m, x) {
+  try {
+    const r = await fetch(CRM, { method: "POST", headers: { "content-type": "application/json" }, signal: AbortSignal.timeout(5000), body: JSON.stringify({ chat: String(m.chat.id), username: m.from?.username || "", name: [m.from?.first_name, m.from?.last_name].filter(Boolean).join(" "), lang: langOf(m), demo: cameFrom.get(String(m.chat.id)) || "", ...x }) });
+    if (!r.ok) console.error("crm:", r.status);
+  } catch (e) { console.error("crm:", e.message); }
+}
 
 async function tg(method, body) {
   const r = await fetch(`${API}/${method}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(40_000) });
@@ -164,7 +175,7 @@ async function action(chat, l, key, m) {
   if (key === "cases") return say(chat, t.cases, back(l, [[{ text: t.btn.cases, url: url(l, "#work") }]]));
   if (key === "lead") { state.set(chat, { step: "name" }); return say(chat, t.askName, { inline_keyboard: [[{ text: t.btn.cancel, callback_data: "m:cancel" }]] }); }
   if (key === "cancel") { state.delete(chat); return say(chat, t.cancelled, menu(l)); }
-  if (key === "human") { await toOwner("💬 <b>Клиент просит связаться</b>", m); return say(chat, t.human, back(l)); }
+  if (key === "human") { await toOwner("💬 <b>Клиент просит связаться</b>", m); toCrm(m, { text: "Просит связаться" }); return say(chat, t.human, back(l)); }
   if (key === "lang") { const bs = LANGS.map((x) => ({ text: FLAGS[x], callback_data: "l:" + x })); return say(chat, "🌍 Language / Язык", { inline_keyboard: [bs.slice(0, 2), bs.slice(2, 4), bs.slice(4)] }); }
 }
 
@@ -192,9 +203,12 @@ async function onMessage(m) {
     return;
   }
 
-  // /start may carry the website language: https://t.me/<bot>?start=ru
-  const st = text.match(/^\/start(?:@\w+)?(?:\s+(\w+))?$/);
-  if (st && st[1] && SITE_LANG[st[1]]) { langs[chat] = SITE_LANG[st[1]]; saveLangs(); }
+  // /start may carry the website language and the source: https://t.me/<bot>?start=ru_garage
+  const st = text.match(/^\/start(?:@\w+)?(?:\s+([\w-]+))?$/);
+  const [, from, source] = (st && st[1] && /^([a-z]{2})(?:_(.+))?$/.exec(st[1])) || [];
+  if (LANGS.includes(from)) { langs[chat] = from; saveLangs(); }
+  if (source && /^L[\w-]{6,}$/.test(source)) toCrm(m, { lead: source.slice(1) });
+  else if (source) cameFrom.set(chat, source.slice(0, 30));
 
   const l = langOf(m), t = T[l], s = state.get(chat);
   if (st) { state.delete(chat); return hello(chat, l); }
@@ -208,6 +222,7 @@ async function onMessage(m) {
     if (s.step === "task") {
       state.delete(chat);
       await toOwner(`📩 <b>Новая заявка из бота</b>\n\n👤 ${esc(s.name)}\n📞 ${esc(s.contact)}\n📝 ${esc(text)}`, m);
+      toCrm(m, { name: s.name, contact: s.contact, text });
       return say(chat, t.done, menu(l));
     }
   }
@@ -219,6 +234,7 @@ async function onMessage(m) {
 
   // Anything else goes to a person.
   await toOwner(`❓ <b>Вопрос из бота</b>\n\n${esc(text || "(не текст)")}`, m);
+  if (text) toCrm(m, { text });
   return say(chat, t.fallback, menu(l));
 }
 
