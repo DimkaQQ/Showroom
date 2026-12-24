@@ -51,7 +51,7 @@ export function NichePage({ lang, slug }: { lang: Lang; slug: string }) {
         <p className="pr-price">{priceRange(lang, need)}</p>
         <p className="pr-time">{p.timeLabel}: {time}</p>
         <ul className="checks">
-          {[o.low, slug === "online-school" ? o.highSchool : o.high, o.fixed, o.month.replace("{price}", priceRange(lang, "support")), o.pay].map((x) => <li key={x}>{x}</li>)}
+          {[o.low, slug === "online-school" ? o.highSchool : o.high, o.fixed, o.month.replace("{price}", priceRange(lang, "support")), o.pay, o.refund].map((x) => <li key={x}>{x}</li>)}
         </ul>
         <div className="pr-start">
           <h3>{o.smallT}</h3>
@@ -89,6 +89,10 @@ export function NichePage({ lang, slug }: { lang: Lang; slug: string }) {
             <p>{f.a}</p>
           </div>
         ))}
+        <div>
+          <h3>{o.ownQ}</h3>
+          <p>{o.ownA}</p>
+        </div>
       </section>
       <p className="areas">{ui.areas}</p>
       <section>

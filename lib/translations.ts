@@ -174,7 +174,7 @@ const en = {
   contact: {
     title: "Have a project in mind?",
     description:
-      "Describe what you want to build, connect or replace. Every message gets a personal reply with concrete next steps.",
+      "Describe what you want to build, connect or replace. You get a personal reply with concrete next steps within 24 hours.",
     email: "Email",
   },
   footer: {
@@ -236,7 +236,7 @@ const en = {
       {
         title: "Who is responsible",
         body: [
-          "Mirelli Studio, operated by Dinmukhammed Altynbek, sole proprietor (ИП ADM), BIN/IIN 040721551748, Kazakhstan. Contact: info@mirelli.eu.",
+          "Mirelli Studio, operated by Dinmukhammed Altynbek, sole proprietor (ИП ADM), BIN/IIN 040721551748, Kazakhstan. Contact: info@mirelli.eu.", "Contracts with international clients: MoraAgency OÜ, Estonia.",
         ],
       },
       {
@@ -420,7 +420,7 @@ const ru: Translations = {
   contact: {
     title: "Есть проект на примете?",
     description:
-      "Расскажите, что вы хотите создать, подключить или заменить. На каждое сообщение приходит личный ответ с конкретными следующими шагами.",
+      "Расскажите, что вы хотите создать, подключить или заменить. В течение 24 часов придёт личный ответ с конкретными следующими шагами.",
     email: "Почта",
   },
   footer: {
@@ -482,7 +482,7 @@ const ru: Translations = {
       {
         title: "Кто отвечает",
         body: [
-          "Mirelli Studio, Динмухаммед Алтынбек, ИП ADM, БИН/ИИН 040721551748, Казахстан. Контакт: info@mirelli.eu.",
+          "Mirelli Studio, Динмухаммед Алтынбек, ИП ADM, БИН/ИИН 040721551748, Казахстан. Контакт: info@mirelli.eu.", "Договоры с международными клиентами: MoraAgency OÜ, Эстония.",
         ],
       },
       {
