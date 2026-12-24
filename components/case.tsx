@@ -2,7 +2,7 @@ import { Logo } from "@/components/logo";
 import { LangMenu } from "@/components/lang-menu";
 import { projects, siteConfig } from "@/lib/data";
 import { results } from "@/lib/results";
-import { clients } from "@/lib/clients";
+import { clientLine, clientsUi } from "@/lib/clients";
 import { demoUrl, demoLang, shotOf, needOf } from "@/lib/demo-url";
 import { offerText } from "@/lib/offer-text";
 import { cases } from "@/lib/cases";
@@ -18,7 +18,7 @@ export function CasePage({ lang, slug }: { lang: Lang; slug: string }) {
   const c = cases[slug][lang];
   const demo = demoUrl(p.id, lang);
   const result = results[slug]?.[lang] ?? results[slug]?.en;
-  const client = clients[slug]?.[lang];
+  const client = clientLine(slug, lang);
   const others = projects.filter((x) => x.id !== slug);
 
   return (
@@ -35,7 +35,7 @@ export function CasePage({ lang, slug }: { lang: Lang; slug: string }) {
       <p className="case-lead">{c.lead}</p>
       {(client || result) && (
         <div className="case-result">
-          {client && <p><small>{client.label}</small>{client.who}</p>}
+          {client && <p><small>{clientsUi[lang].label}</small>{client}</p>}
           {result && <p><small>{offerText[lang].result}</small>{result}</p>}
         </div>
       )}

@@ -11,7 +11,7 @@ import { Eggs } from "@/components/eggs";
 import { Logo } from "@/components/logo";
 import { LangMenu } from "@/components/lang-menu";
 import { LeadForm } from "@/components/lead-form";
-import { clients } from "@/lib/clients";
+import { clients, clientsUi } from "@/lib/clients";
 import { Palette } from "@/components/palette";
 import { pricingText } from "@/lib/pricing-text";
 import { offerText, smallStep } from "@/lib/offer-text";
@@ -156,7 +156,7 @@ function Work({ lang, t }: { lang: Lang; t: T }) {
 }
 
 function Custom({ lang, t }: { lang: Lang; t: T }) {
-  const c = homeText[lang].custom, client = clients.dizeltrade[lang];
+  const c = homeText[lang].custom;
   return (
     <section className="sec custom" id="services" aria-labelledby="custom-h">
       <div className="wrap">
@@ -179,7 +179,6 @@ function Custom({ lang, t }: { lang: Lang; t: T }) {
             <div>
               <h3>{c.caseTitle}</h3>
               <p>{c.caseText}</p>
-              {client && <p>{client.label}: {client.who}</p>}
               <a className="textlink" href={`${pathFor(lang)}work/dizeltrade/`}>{t.showroom.caseStudy}<span className="sr-only">: DizelTrade</span></a>
             </div>
             <dl>
@@ -188,6 +187,21 @@ function Custom({ lang, t }: { lang: Lang; t: T }) {
             </dl>
           </div>
         </article>
+        <div className="clients">
+          <h3>{clientsUi[lang].title}</h3>
+          <ul>
+            {Object.keys(clients).map((id) => {
+              const x = clients[id][lang];
+              return (
+                <li key={id}>
+                  <h4>{x.name}</h4>
+                  <p>{x.text.charAt(0).toUpperCase() + x.text.slice(1)}</p>
+                  <a className="textlink" href={`${pathFor(lang)}work/${id}/`}>{t.showroom.caseStudy}<span className="sr-only">: {x.name}</span></a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
     </section>
   );
