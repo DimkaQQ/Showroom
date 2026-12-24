@@ -31,7 +31,7 @@ export const de: Translations = {
     subtitle:
       "Das sind funktionierende Systeme mit Beispieldaten, keine Bilder. Öffnen Sie eines und klicken Sie sich durch, um zu sehen, wie ein System für Ihr Geschäft aussehen könnte. Jede davon wurde für einen echten Kunden gebaut.",
     explore: "Demo öffnen",
-    caseStudy: "Fallstudie lesen",
+    caseStudy: "Mehr erfahren",
     tryOff: "Demo ausprobieren",
     tryOn: "Zurück zum Scrollen",
     projects: [
@@ -235,7 +235,7 @@ export const de: Translations = {
       {
         title: "Ihre Rechte",
         body: [
-          "Sie können Auskunft über die zu Ihrer Person gespeicherten Daten sowie deren Berichtigung oder Löschung verlangen und sich bei der Datenschutzaufsichtsbehörde Ihres Landes beschweren. Schreiben Sie dazu an die oben genannte Adresse.",
+          "Sie können Auskunft über die zu Ihrer Person gespeicherten Daten sowie deren Berichtigung oder Löschung verlangen und sich bei der Datenschutzaufsichtsbehörde Ihres Landes beschweren. Schreiben Sie dazu an die oben genannte E-Mail-Adresse.",
         ],
       },
     ],

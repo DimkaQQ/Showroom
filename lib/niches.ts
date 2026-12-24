@@ -2,133 +2,126 @@
 import type { Lang } from "./i18n";
 
 export type NicheText = { name: string; title: string; description: string; h1: string; lead: string; checks: string[]; features: string[]; example: string; faq: { q: string; a: string }[] };
-export type NicheUi = { feat: string; how: string; steps: string[]; example: string; from_: string; demo: string; faq: string; others: string; back: string; areas: string; label: string };
+export type NicheUi = { feat: string; how: string; steps: string[]; example: string; demo: string; faq: string; others: string; back: string; areas: string; label: string };
 
 export const nicheUi: Record<Lang, NicheUi> = {
   "en": {
     "feat": "What it includes",
-    "how": "How it works",
+    "how": "How we work",
     "steps": [
-      "Tell us about your business and how bookings work today",
-      "We show a clickable prototype and a fixed estimate",
-      "We build it, connect it to your site and train your team",
+      "Tell us about your business and how it works today",
+      "We build a trial version you can open on your phone and name the exact price",
+      "We build it, launch it and train your team. You do not need a website for this",
       "We host it, fix issues and add what you need next"
     ],
     "example": "See how it works",
-    "from_": "A written estimate before we start",
     "demo": "Open the demo",
     "faq": "Questions",
     "others": "Other business types",
     "back": "Back to home",
-    "areas": "We work with businesses all over the world, remotely.",
+    "areas": "We work remotely and train your team at launch, wherever you are.",
     "label": "Industries"
   },
   "ru": {
     "feat": "Что входит",
-    "how": "Как это работает",
+    "how": "Как мы работаем",
     "steps": [
-      "Расскажите о бизнесе и о том, как сейчас устроены записи",
-      "Мы показываем кликабельный прототип и фиксированную оценку",
-      "Делаем, подключаем к сайту и обучаем вашу команду",
+      "Расскажите о бизнесе и о том, как всё устроено сейчас",
+      "Собираем пробную версию, которую можно открыть на телефоне, и называем точную цену",
+      "Делаем, запускаем и обучаем вашу команду. Свой сайт для этого не нужен",
       "Размещаем, исправляем и добавляем то, что понадобится дальше"
     ],
     "example": "Посмотреть, как это работает",
-    "from_": "Письменная оценка до начала работы",
     "demo": "Открыть демо",
     "faq": "Вопросы",
     "others": "Другие виды бизнеса",
     "back": "На главную",
-    "areas": "Работаем с бизнесом по всему миру, удалённо.",
+    "areas": "Работаем удалённо, в любом городе, и при запуске обучаем вашу команду.",
     "label": "Отрасли"
   },
   "de": {
     "feat": "Was enthalten ist",
-    "how": "So funktioniert es",
+    "how": "So arbeiten wir",
     "steps": [
-      "Sie erzählen uns von Ihrem Betrieb und wie Termine heute laufen",
-      "Wir zeigen einen klickbaren Prototyp und eine Festpreis-Schätzung",
-      "Wir bauen es, binden es an Ihre Website an und schulen Ihr Team",
+      "Sie erzählen uns, wie Ihr Betrieb heute arbeitet",
+      "Wir bauen eine Testversion zum Ausprobieren und nennen den genauen Preis",
+      "Wir bauen es, starten es und schulen Ihr Team. Eine eigene Website brauchen Sie dafür nicht",
       "Wir hosten es, beheben Fehler und ergänzen, was als Nächstes nötig ist"
     ],
     "example": "So funktioniert es",
-    "from_": "Mit schriftlichem Angebot vor Projektstart",
     "demo": "Demo öffnen",
     "faq": "Fragen",
     "others": "Weitere Branchen",
     "back": "Zur Startseite",
-    "areas": "Wir arbeiten mit Unternehmen auf der ganzen Welt, remote.",
+    "areas": "Wir arbeiten remote, egal wo Sie sind, und schulen Ihr Team zum Start.",
     "label": "Branchen"
   },
   "fr": {
     "feat": "Ce qui est inclus",
-    "how": "Comment ça marche",
+    "how": "Comment nous travaillons",
     "steps": [
-      "Vous nous parlez de votre activité et de vos réservations actuelles",
-      "Nous montrons un prototype cliquable et une estimation ferme",
-      "Nous le construisons, le relions à votre site et formons votre équipe",
+      "Vous nous expliquez votre activité et son fonctionnement actuel",
+      "Nous construisons une version d'essai à ouvrir sur votre téléphone et donnons le prix exact",
+      "Nous le construisons, le lançons et formons votre équipe. Aucun site n'est nécessaire",
       "Nous l'hébergeons, corrigeons les problèmes et ajoutons la suite"
     ],
     "example": "Voir comment ça marche",
-    "from_": "Avec une estimation écrite avant de commencer",
     "demo": "Ouvrir la démo",
     "faq": "Questions",
     "others": "Autres types d'activité",
     "back": "Retour à l'accueil",
-    "areas": "Nous travaillons avec des entreprises du monde entier, à distance.",
+    "areas": "Nous travaillons à distance, où que vous soyez, et formons votre équipe au lancement.",
     "label": "Secteurs"
   },
   "sk": {
     "feat": "Čo obsahuje",
-    "how": "Ako to funguje",
+    "how": "Ako pracujeme",
     "steps": [
-      "Poviete nám o firme a o tom, ako sa dnes riešia objednávky",
-      "Ukážeme klikateľný prototyp a pevný odhad ceny",
-      "Postavíme to, prepojíme s webom a zaškolíme váš tím",
+      "Poviete nám o firme a o tom, ako to funguje dnes",
+      "Pripravíme skúšobnú verziu, ktorú si otvoríte v telefóne, a povieme presnú cenu",
+      "Postavíme to, spustíme a zaškolíme váš tím. Vlastný web na to nepotrebujete",
       "Hostujeme, opravujeme a pridávame, čo bude treba ďalej"
     ],
     "example": "Pozrite si, ako to funguje",
-    "from_": "S písomným odhadom pred začiatkom práce",
     "demo": "Otvoriť ukážku",
     "faq": "Otázky",
     "others": "Ďalšie druhy podnikania",
     "back": "Späť na úvod",
-    "areas": "Pracujeme s firmami po celom svete, na diaľku.",
+    "areas": "Pracujeme na diaľku, nech ste kdekoľvek, a pri spustení zaškolíme váš tím.",
     "label": "Odvetvia"
   },
   "cs": {
     "feat": "Co obsahuje",
-    "how": "Jak to funguje",
+    "how": "Jak pracujeme",
     "steps": [
-      "Řeknete nám o firmě a o tom, jak se dnes řeší objednávky",
-      "Ukážeme klikací prototyp a pevný odhad ceny",
-      "Postavíme to, propojíme s webem a zaškolíme váš tým",
+      "Řeknete nám o firmě a o tom, jak to funguje dnes",
+      "Připravíme zkušební verzi, kterou si otevřete v telefonu, a řekneme přesnou cenu",
+      "Postavíme to, spustíme a zaškolíme váš tým. Vlastní web k tomu nepotřebujete",
       "Hostujeme, opravujeme a přidáváme, co bude potřeba dál"
     ],
     "example": "Podívejte se, jak to funguje",
-    "from_": "S písemným odhadem před zahájením práce",
     "demo": "Otevřít ukázku",
     "faq": "Otázky",
     "others": "Další druhy podnikání",
     "back": "Zpět na úvod",
-    "areas": "Pracujeme s firmami po celém světě, na dálku.",
+    "areas": "Pracujeme na dálku, ať jste kdekoli, a při spuštění zaškolíme váš tým.",
     "label": "Obory"
   },
   "kk": {
     "feat": "Не кіреді",
-    "how": "Бұл қалай жұмыс істейді",
+    "how": "Қалай жұмыс істейміз",
     "steps": [
-      "Бизнесіңіз және жазылулар қазір қалай жүретіні туралы айтасыз",
-      "Басып көруге болатын прототипті және бекітілген бағаны көрсетеміз",
-      "Жасаймыз, сайтыңызға қосамыз және командаңызды оқытамыз",
+      "Бизнесіңіз және қазір бәрі қалай жүретіні туралы айтасыз",
+      "Телефоннан ашуға болатын сынақ нұсқасын жасап, нақты бағасын айтамыз",
+      "Жасаймыз, іске қосамыз және командаңызды үйретеміз. Ол үшін сайт қажет емес",
       "Орналастырамыз, қателерді түзетеміз және келесі қажетті нәрсені қосамыз"
     ],
     "example": "Қалай жұмыс істейтінін қараңыз",
-    "from_": "Жұмыс басталмай тұрып — жазбаша баға",
     "demo": "Демо нұсқаны ашу",
     "faq": "Сұрақтар",
     "others": "Бизнестің басқа түрлері",
     "back": "Басты бетке",
-    "areas": "Біз бүкіл әлемде бизнеспен қашықтан жұмыс істейміз.",
+    "areas": "Қай қалада болсаңыз да қашықтан жұмыс істейміз, іске қосқанда командаңызды үйретеміз.",
     "label": "Салалар"
   }
 };
@@ -349,7 +342,7 @@ export const niches: Record<string, { demo: string; kind?: string } & Record<Lan
         },
         {
           "q": "Клиентке аккаунт керек пе?",
-          "a": "Жоқ. Клиент атын, телефонын және көлік деректерін көрсетіп жаза алады. Аккаунт — қалауы бойынша."
+          "a": "Жоқ. Клиент атын, телефонын және көлік деректерін көрсетіп жаза алады. Аккаунт ашу міндетті емес."
         }
       ]
     }
@@ -581,8 +574,8 @@ export const niches: Record<string, { demo: string; kind?: string } & Record<Lan
       "name": "Restaurants and cafés",
       "title": "Table Reservations and Online Ordering for Restaurants",
       "description": "Online table reservations and ordering for restaurants and cafés: a live order board, menu with stop list and clear daily numbers.",
-      "h1": "Table reservations and online ordering for restaurants and cafés",
-      "lead": "Guests reserve a table or order online, and the kitchen sees every order on one screen. We build it around your menu and the way your place runs, without a heavy till system.",
+      "h1": "Orders, kitchen and takings of your restaurant in one system",
+      "lead": "Guests order from their phone or from the waiter, the kitchen sees the order at once, and you see the day's takings. We set it up around your menu and the way you work. Table reservations are added if you need them.",
       "checks": [
         "Guests reserve and order without calling",
         "A live order board for the kitchen",
@@ -594,10 +587,22 @@ export const niches: Record<string, { demo: string; kind?: string } & Record<Lan
         "A live order board: new, cooking, served",
         "A stop list that warns before an unavailable dish is ordered",
         "Daily takings, average bill and best-selling dishes",
-        "Several locations in one system"
+        "Several locations in one system, if you have them"
       ],
       "example": "Our RestOS demo shows it working on sample data: ordering and payment on the phone, the kitchen screen, the menu with sold-out dishes and revenue by hour. Your version is shaped around your menu and your team.",
       "faq": [
+        {
+          "q": "How do guests pay, and where does the money go?",
+          "a": "By card on the phone, or in cash to the waiter. We connect the payment service you already use, so the money goes to your account. Connecting payments is included in the price of the system."
+        },
+        {
+          "q": "What do we need to buy?",
+          "a": "A tablet or an old laptop with a browser for the kitchen and printed QR codes for the tables. Guests use their own phones."
+        },
+        {
+          "q": "What if a guest does not want to order by phone?",
+          "a": "The waiter takes the order as usual and enters it on their own phone. The kitchen sees it in the same list."
+        },
         {
           "q": "Do we have to replace our till?",
           "a": "No. We can start with reservations and online orders next to your current till, and connect them later if you want."
@@ -612,8 +617,8 @@ export const niches: Record<string, { demo: string; kind?: string } & Record<Lan
       "name": "Рестораны и кафе",
       "title": "Бронирование столов и онлайн-заказы для ресторанов",
       "description": "Онлайн-бронирование столов и заказы для ресторанов и кафе: живая доска заказов, меню со стоп-листом и понятные цифры за день.",
-      "h1": "Бронирование столов и онлайн-заказы для ресторанов и кафе",
-      "lead": "Гости бронируют стол или заказывают онлайн, а кухня видит каждый заказ на одном экране. Мы строим систему под ваше меню и порядок работы, без тяжёлой кассовой системы.",
+      "h1": "Заказы, кухня и выручка ресторана в одной системе",
+      "lead": "Гость заказывает с телефона или у официанта, кухня сразу видит заказ, а вы видите выручку за день. Настраиваем под ваше меню и порядок работы. Бронь столов добавим, если она вам нужна.",
       "checks": [
         "Гости бронируют и заказывают без звонка",
         "Живая доска заказов для кухни",
@@ -625,10 +630,22 @@ export const niches: Record<string, { demo: string; kind?: string } & Record<Lan
         "Живая доска заказов: новый, готовится, подан",
         "Стоп-лист, который предупреждает до заказа недоступного блюда",
         "Выручка за день, средний чек и самые продаваемые блюда",
-        "Несколько заведений в одной системе"
+        "Несколько заведений в одной системе, если они у вас есть"
       ],
       "example": "Наше демо RestOS показывает это на тестовых данных: заказ и оплата с телефона, экран кухни, меню со стоп-листом и выручка по часам. Ваша версия строится под ваше меню и вашу команду.",
       "faq": [
+        {
+          "q": "Как гость платит и куда приходят деньги?",
+          "a": "Через Kaspi, картой с телефона или наличными официанту. Подключаем ту оплату, которой вы уже пользуетесь, поэтому деньги приходят на ваш счёт. Подключение оплаты входит в цену системы."
+        },
+        {
+          "q": "Что нужно докупить?",
+          "a": "На кухню подойдёт планшет или старый ноутбук с браузером, на столы нужны распечатанные QR-коды. У гостей свои телефоны."
+        },
+        {
+          "q": "А если гость не хочет заказывать с телефона?",
+          "a": "Официант принимает заказ как обычно и вносит его со своего телефона. Кухня видит его в том же списке."
+        },
         {
           "q": "Нужно ли менять нашу кассу?",
           "a": "Нет. Можно начать с бронирования и онлайн-заказов рядом с текущей кассой и при желании подключить их позже."
@@ -643,8 +660,8 @@ export const niches: Record<string, { demo: string; kind?: string } & Record<Lan
       "name": "Restaurants und Cafés",
       "title": "Tischreservierung und Online-Bestellung für Restaurants",
       "description": "Online-Tischreservierung und Bestellung für Restaurants und Cafés: Live-Bestelltafel, Speisekarte mit Stopp-Liste und klare Tageszahlen.",
-      "h1": "Tischreservierung und Online-Bestellung für Restaurants und Cafés",
-      "lead": "Gäste reservieren einen Tisch oder bestellen online, und die Küche sieht jede Bestellung auf einem Bildschirm. Wir bauen das System passend zu Ihrer Speisekarte und Ihren Abläufen, ohne schwerfälliges Kassensystem.",
+      "h1": "Bestellungen, Küche und Umsatz Ihres Restaurants in einem System",
+      "lead": "Gäste bestellen am Handy oder beim Personal, die Küche sieht die Bestellung sofort, und Sie sehen den Tagesumsatz. Wir richten es nach Ihrer Speisekarte und Ihren Abläufen ein. Tischreservierung ergänzen wir, wenn Sie sie brauchen.",
       "checks": [
         "Gäste reservieren und bestellen ohne Anruf",
         "Eine Live-Bestelltafel für die Küche",
@@ -656,10 +673,22 @@ export const niches: Record<string, { demo: string; kind?: string } & Record<Lan
         "Eine Live-Bestelltafel: neu, in Zubereitung, serviert",
         "Eine Stopp-Liste, die warnt, bevor ein nicht verfügbares Gericht bestellt wird",
         "Tagesumsatz, durchschnittliche Rechnung und beliebteste Gerichte",
-        "Mehrere Standorte in einem System"
+        "Mehrere Standorte in einem System, falls vorhanden"
       ],
       "example": "Unsere RestOS-Demo zeigt es mit Beispieldaten: Bestellung und Zahlung am Handy, Küchenbildschirm, Karte mit ausverkauften Gerichten und Umsatz pro Stunde. Ihre Version richtet sich nach Ihrer Speisekarte und Ihrem Team.",
       "faq": [
+        {
+          "q": "Wie zahlen die Gäste, und wohin geht das Geld?",
+          "a": "Per Karte am Handy oder bar beim Personal. Wir binden den Zahlungsdienst an, den Sie schon nutzen, das Geld geht auf Ihr Konto. Die Anbindung der Zahlung ist im Preis des Systems enthalten."
+        },
+        {
+          "q": "Was müssen wir kaufen?",
+          "a": "Ein Tablet oder ein alter Laptop mit Browser für die Küche und gedruckte QR-Codes für die Tische. Die Gäste nutzen ihr eigenes Handy."
+        },
+        {
+          "q": "Und wenn ein Gast nicht am Handy bestellen will?",
+          "a": "Das Personal nimmt die Bestellung wie gewohnt auf und gibt sie am eigenen Handy ein. Die Küche sieht sie in derselben Liste."
+        },
         {
           "q": "Müssen wir unsere Kasse ersetzen?",
           "a": "Nein. Wir können mit Reservierungen und Online-Bestellungen neben Ihrer bisherigen Kasse beginnen und sie später auf Wunsch anbinden."
@@ -674,8 +703,8 @@ export const niches: Record<string, { demo: string; kind?: string } & Record<Lan
       "name": "Restaurants et cafés",
       "title": "Réservation de tables et commande en ligne pour restaurants",
       "description": "Réservation de tables et commande en ligne pour restaurants et cafés : tableau de commandes en direct, carte avec liste d'indisponibilités et chiffres du jour.",
-      "h1": "Réservation de tables et commande en ligne pour restaurants et cafés",
-      "lead": "Les clients réservent une table ou commandent en ligne, et la cuisine voit chaque commande sur un seul écran. Nous le construisons autour de votre carte et de votre organisation, sans caisse lourde.",
+      "h1": "Commandes, cuisine et recettes de votre restaurant dans un seul système",
+      "lead": "Le client commande sur son téléphone ou auprès du serveur, la cuisine voit la commande aussitôt et vous voyez la recette du jour. Nous l'adaptons à votre carte et à votre organisation. La réservation de tables s'ajoute si besoin.",
       "checks": [
         "Réservation et commande sans appeler",
         "Un tableau de commandes en direct pour la cuisine",
@@ -687,10 +716,22 @@ export const niches: Record<string, { demo: string; kind?: string } & Record<Lan
         "Un tableau de commandes en direct : nouvelle, en préparation, servie",
         "Une liste d'indisponibilités qui prévient avant la commande d'un plat épuisé",
         "Recette du jour, ticket moyen et plats les plus vendus",
-        "Plusieurs établissements dans un seul système"
+        "Plusieurs établissements dans un seul système, si vous en avez"
       ],
       "example": "Notre démo RestOS le montre avec des données d'exemple : commande et paiement sur téléphone, écran de cuisine, carte avec plats épuisés et recette par heure. Votre version est conçue autour de votre carte et de votre équipe.",
       "faq": [
+        {
+          "q": "Comment paient les clients, et où va l'argent ?",
+          "a": "Par carte sur le téléphone ou en espèces au serveur. Nous relions le service de paiement que vous utilisez déjà, l'argent arrive sur votre compte. La mise en place du paiement est comprise dans le prix du système."
+        },
+        {
+          "q": "Que faut-il acheter ?",
+          "a": "Une tablette ou un vieil ordinateur avec navigateur pour la cuisine et des QR codes imprimés pour les tables. Les clients utilisent leur téléphone."
+        },
+        {
+          "q": "Et si un client ne veut pas commander par téléphone ?",
+          "a": "Le serveur prend la commande comme d'habitude et la saisit sur son téléphone. La cuisine la voit dans la même liste."
+        },
         {
           "q": "Faut-il remplacer notre caisse ?",
           "a": "Non. Nous pouvons commencer par les réservations et les commandes en ligne à côté de votre caisse actuelle, et les relier plus tard si vous le souhaitez."
@@ -705,8 +746,8 @@ export const niches: Record<string, { demo: string; kind?: string } & Record<Lan
       "name": "Reštaurácie a kaviarne",
       "title": "Rezervácia stolov a online objednávky pre reštaurácie",
       "description": "Online rezervácia stolov a objednávky pre reštaurácie a kaviarne: živá tabuľa objednávok, menu so stop zoznamom a prehľadné čísla za deň.",
-      "h1": "Rezervácia stolov a online objednávky pre reštaurácie a kaviarne",
-      "lead": "Hostia si rezervujú stôl alebo objednávajú online a kuchyňa vidí každú objednávku na jednej obrazovke. Postavíme to podľa vášho menu a spôsobu práce, bez ťažkopádneho pokladničného systému. Pracujeme s firmami na Slovensku, v Česku, Rakúsku a Nemecku.",
+      "h1": "Objednávky, kuchyňa a tržby reštaurácie v jednom systéme",
+      "lead": "Hosť si objedná cez telefón alebo u obsluhy, kuchyňa objednávku hneď vidí a vy vidíte denné tržby. Nastavíme to podľa vášho menu a spôsobu práce. Rezervácie stolov doplníme, ak ich potrebujete.",
       "checks": [
         "Hostia rezervujú a objednávajú bez telefonátu",
         "Živá tabuľa objednávok pre kuchyňu",
@@ -718,10 +759,22 @@ export const niches: Record<string, { demo: string; kind?: string } & Record<Lan
         "Živá tabuľa objednávok: nová, pripravuje sa, podaná",
         "Stop zoznam, ktorý upozorní pred objednaním nedostupného jedla",
         "Denné tržby, priemerný účet a najpredávanejšie jedlá",
-        "Viac prevádzok v jednom systéme"
+        "Viac prevádzok v jednom systéme, ak ich máte"
       ],
       "example": "Naša ukážka RestOS to ukazuje na vzorových dátach: objednávka a platba v telefóne, obrazovka kuchyne, menu s vypredanými jedlami a tržby po hodinách. Vaša verzia sa robí podľa vášho menu a tímu.",
       "faq": [
+        {
+          "q": "Ako hostia platia a kam idú peniaze?",
+          "a": "Kartou v telefóne alebo v hotovosti obsluhe. Pripojíme platobnú službu, ktorú už používate, peniaze idú na váš účet. Pripojenie platieb je v cene systému."
+        },
+        {
+          "q": "Čo treba dokúpiť?",
+          "a": "Do kuchyne tablet alebo starší notebook s prehliadačom a na stoly vytlačené QR kódy. Hostia používajú vlastné telefóny."
+        },
+        {
+          "q": "A ak hosť nechce objednávať cez telefón?",
+          "a": "Obsluha prijme objednávku ako zvyčajne a zadá ju vo svojom telefóne. Kuchyňa ju vidí v tom istom zozname."
+        },
         {
           "q": "Musíme meniť našu pokladňu?",
           "a": "Nie. Môžeme začať rezerváciami a online objednávkami popri vašej terajšej pokladni a prípadne ich prepojiť neskôr."
@@ -736,8 +789,8 @@ export const niches: Record<string, { demo: string; kind?: string } & Record<Lan
       "name": "Restaurace a kavárny",
       "title": "Rezervace stolů a online objednávky pro restaurace",
       "description": "Online rezervace stolů a objednávky pro restaurace a kavárny: živá tabule objednávek, menu se stop seznamem a přehledná čísla za den. Na míru.",
-      "h1": "Rezervace stolů a online objednávky pro restaurace a kavárny",
-      "lead": "Hosté si rezervují stůl nebo objednávají online a kuchyně vidí každou objednávku na jedné obrazovce. Postavíme to podle vašeho menu a způsobu práce, bez těžkopádného pokladního systému. Pracujeme s firmami v Česku, na Slovensku, v Rakousku a v Německu.",
+      "h1": "Objednávky, kuchyně a tržby restaurace v jednom systému",
+      "lead": "Host si objedná přes telefon nebo u obsluhy, kuchyně objednávku hned vidí a vy vidíte denní tržby. Nastavíme to podle vašeho menu a způsobu práce. Rezervace stolů doplníme, pokud je potřebujete.",
       "checks": [
         "Hosté rezervují a objednávají bez telefonátu",
         "Živá tabule objednávek pro kuchyni",
@@ -749,10 +802,22 @@ export const niches: Record<string, { demo: string; kind?: string } & Record<Lan
         "Živá tabule objednávek: nová, připravuje se, podaná",
         "Stop seznam, který upozorní před objednáním nedostupného jídla",
         "Denní tržby, průměrný účet a nejprodávanější jídla",
-        "Více provozoven v jednom systému"
+        "Více provozoven v jednom systému, pokud je máte"
       ],
       "example": "Naše ukázka RestOS to ukazuje na vzorových datech: objednávka a platba v telefonu, obrazovka kuchyně, menu s vyprodanými jídly a tržby po hodinách. Vaše verze se dělá podle vašeho menu a týmu.",
       "faq": [
+        {
+          "q": "Jak hosté platí a kam jdou peníze?",
+          "a": "Kartou v telefonu nebo v hotovosti obsluze. Připojíme platební službu, kterou už používáte, peníze jdou na váš účet. Připojení plateb je v ceně systému."
+        },
+        {
+          "q": "Co je potřeba dokoupit?",
+          "a": "Do kuchyně tablet nebo starší notebook s prohlížečem a na stoly vytištěné QR kódy. Hosté používají vlastní telefony."
+        },
+        {
+          "q": "A když host nechce objednávat přes telefon?",
+          "a": "Obsluha přijme objednávku jako obvykle a zadá ji ve svém telefonu. Kuchyně ji vidí ve stejném seznamu."
+        },
         {
           "q": "Musíme měnit naši pokladnu?",
           "a": "Ne. Můžeme začít rezervacemi a online objednávkami vedle vaší stávající pokladny a případně je propojit později."
@@ -767,8 +832,8 @@ export const niches: Record<string, { demo: string; kind?: string } & Record<Lan
       "name": "Мейрамханалар мен кафелер",
       "title": "Мейрамханаларға арналған үстел брондау және онлайн тапсырыс",
       "description": "Мейрамхана мен кафеге арналған үстел брондау және онлайн тапсырыс: тапсырыстардың тірі тақтасы, стоп-тізімі бар мәзір және күннің түсінікті сандары.",
-      "h1": "Мейрамхана мен кафеге арналған үстел брондау және онлайн тапсырыс",
-      "lead": "Қонақтар үстел брондайды немесе онлайн тапсырыс береді, ал асхана әр тапсырысты бір экраннан көреді. Жүйені мәзіріңіз бен жұмыс тәртібіңізге бейімдеп жасаймыз, ауыр касса жүйесінсіз.",
+      "h1": "Мейрамхананың тапсырысы, асүйі және түсімі бір жүйеде",
+      "lead": "Қонақ телефоннан немесе даяшы арқылы тапсырыс береді, асүй оны бірден көреді, ал сіз күндік түсімді көресіз. Мәзіріңіз бен жұмыс тәртібіңізге бейімдейміз. Үстел брондау керек болса, қосамыз.",
       "checks": [
         "Қонақтар қоңырау шалмай-ақ брондайды және тапсырыс береді",
         "Асханаға арналған тапсырыстардың тірі тақтасы",
@@ -780,10 +845,22 @@ export const niches: Record<string, { demo: string; kind?: string } & Record<Lan
         "Тапсырыстардың тірі тақтасы: жаңа, дайындалуда, берілді",
         "Қолжетімсіз тағамға тапсырыс беру алдында ескертетін стоп-тізім",
         "Күн түсімі, орташа чек және ең көп сатылатын тағамдар",
-        "Бір жүйеде бірнеше нүкте"
+        "Бірнеше мейрамханаңыз болса, бәрі бір жүйеде"
       ],
       "example": "Біздің RestOS демосы мұны мысал деректермен көрсетеді: телефоннан тапсырыс пен төлем, ас үй экраны, стоп-листі бар мәзір және сағат бойынша түсім. Сіздің нұсқаңыз мәзіріңіз бен командаңызға бейімделеді.",
       "faq": [
+        {
+          "q": "Қонақ қалай төлейді, ақша қайда түседі?",
+          "a": "Kaspi арқылы, телефоннан картамен немесе даяшыға қолма-қол. Қазір қолданып жүрген төлеміңізді қосамыз, сондықтан ақша сіздің шотыңызға түседі. Төлемді қосу жүйенің бағасына кіреді."
+        },
+        {
+          "q": "Не сатып алу керек?",
+          "a": "Асүйге планшет немесе браузері бар ескі ноутбук жетеді, үстелдерге басып шығарылған QR-код керек. Қонақтың өз телефоны бар."
+        },
+        {
+          "q": "Қонақ телефоннан тапсырыс бергісі келмесе ше?",
+          "a": "Даяшы тапсырысты әдеттегідей қабылдап, өз телефонынан енгізеді. Асүй оны сол тізімнен көреді."
+        },
         {
           "q": "Кассамызды ауыстыру керек пе?",
           "a": "Жоқ. Қазіргі кассаңызбен қатар брондау мен онлайн тапсырыстардан бастауға болады, ал қаласаңыз, кейін біріктіреміз."
@@ -1235,7 +1312,504 @@ export const niches: Record<string, { demo: string; kind?: string } & Record<Lan
         }
       ]
     }
+  },
+  "online-school": {
+    "demo": "botfactory",
+    "kind": "learn",
+    "en": {
+      "name": "Online schools and courses",
+      "title": "Platform for an Online School and Courses | Mirelli Studio",
+      "description": "Enrolment, payment, lessons and student access in one place, in Telegram or on your website. Every student's payment and progress is visible.",
+      "h1": "A system for online schools and courses",
+      "lead": "Students enrol, pay and get access to lessons by themselves. You see who has paid, who is studying and who has gone quiet, without spreadsheets and chats.",
+      "checks": [
+        "Access opens as soon as the payment arrives",
+        "The list shows who has paid and who owes",
+        "Lessons in Telegram or on your website"
+      ],
+      "features": [
+        "A course page with a free first lesson and a pay button",
+        "Payment in full or in parts, access for the paid period",
+        "Lessons with video, text and tests that open one after another",
+        "A list of students: paid, owes, on which lesson",
+        "Reminders about lessons and payments sent automatically",
+        "Requests from the website and chats in one list, so none is lost"
+      ],
+      "example": "Our demo shows it working: open the course as a student, take the first lesson, pay, and watch the sale appear in the school's own screen. Yours will have your courses, prices and rules.",
+      "faq": [
+        {
+          "q": "Can you move our students from spreadsheets?",
+          "a": "Yes. We load the list of students and payments from Excel or Google Sheets at launch, so nobody has to register again."
+        },
+        {
+          "q": "Which payment methods work?",
+          "a": "We connect the one you already use: cards, bank transfer, Kaspi. We check exactly how before you sign the contract. Connecting payments is included in the price."
+        },
+        {
+          "q": "Does it have to be in Telegram?",
+          "a": "No. Lessons can open in Telegram, on your website or in both. We choose what your students already use."
+        }
+      ]
+    },
+    "ru": {
+      "name": "Онлайн-школы и курсы",
+      "title": "Платформа для онлайн-школы и курсов | Mirelli Studio",
+      "description": "Запись, оплата, уроки и доступ учеников в одном месте, в Telegram или на вашем сайте. Видно, кто оплатил и на каком уроке каждый ученик.",
+      "h1": "Система для онлайн-школы и курсов",
+      "lead": "Ученик сам записывается, платит и получает доступ к урокам. Вы видите, кто оплатил, кто учится и кто пропал, без таблиц и переписок.",
+      "checks": [
+        "Доступ открывается сразу после оплаты",
+        "В списке видно, кто оплатил и кто должен",
+        "Уроки в Telegram или на вашем сайте"
+      ],
+      "features": [
+        "Страница курса с бесплатным первым уроком и кнопкой оплаты",
+        "Оплата целиком или частями, доступ на оплаченный срок",
+        "Уроки с видео, текстом и тестами, которые открываются по порядку",
+        "Список учеников: оплатил, должен, на каком уроке",
+        "Напоминания об уроках и оплате уходят сами",
+        "Заявки с сайта и из чатов в одном списке, ни одна не теряется"
+      ],
+      "example": "В демо это уже работает: откройте курс как ученик, пройдите первый урок, оплатите и посмотрите, как продажа появляется в кабинете школы. У вас будут ваши курсы, цены и правила.",
+      "faq": [
+        {
+          "q": "Перенесёте учеников из таблиц?",
+          "a": "Да. При запуске загружаем список учеников и оплат из Excel или Google Таблиц, заново никому регистрироваться не нужно."
+        },
+        {
+          "q": "Какую оплату можно подключить?",
+          "a": "Ту, которой вы уже пользуетесь: Kaspi, карты, счёт. Как именно, проверяем до договора. Подключение оплаты входит в цену."
+        },
+        {
+          "q": "Это обязательно в Telegram?",
+          "a": "Нет. Уроки могут открываться в Telegram, на вашем сайте или и там и там. Выбираем то, чем уже пользуются ваши ученики."
+        }
+      ]
+    },
+    "de": {
+      "name": "Online-Schulen und Kurse",
+      "title": "Plattform für Online-Schule und Kurse | Mirelli Studio",
+      "description": "Anmeldung, Zahlung, Lektionen und Zugang an einem Ort, in Telegram oder auf Ihrer Website. Sie sehen Zahlung und Fortschritt jedes Teilnehmers.",
+      "h1": "Ein System für Online-Schulen und Kurse",
+      "lead": "Teilnehmer melden sich an, zahlen und erhalten Zugang zu den Lektionen, ganz ohne Ihr Zutun. Sie sehen, wer bezahlt hat, wer lernt und wer verschwunden ist.",
+      "checks": [
+        "Der Zugang öffnet sich sofort nach der Zahlung",
+        "Die Liste zeigt, wer bezahlt hat und wer nicht",
+        "Lektionen in Telegram oder auf Ihrer Website"
+      ],
+      "features": [
+        "Kursseite mit kostenloser erster Lektion und Zahlungsknopf",
+        "Zahlung komplett oder in Raten, Zugang für die bezahlte Zeit",
+        "Lektionen mit Video, Text und Tests, die sich nacheinander öffnen",
+        "Teilnehmerliste: bezahlt, offen, aktuelle Lektion",
+        "Erinnerungen an Lektionen und Zahlungen gehen automatisch raus",
+        "Anfragen von Website und Chats in einer Liste, keine geht verloren"
+      ],
+      "example": "Die Demo zeigt es in Betrieb: Öffnen Sie den Kurs als Teilnehmer, machen Sie die erste Lektion, zahlen Sie und sehen Sie den Verkauf in der Ansicht der Schule. Ihre Version bekommt Ihre Kurse, Preise und Regeln.",
+      "faq": [
+        {
+          "q": "Übernehmen Sie unsere Teilnehmer aus Tabellen?",
+          "a": "Ja. Zum Start laden wir Teilnehmer und Zahlungen aus Excel oder Google Sheets, niemand muss sich neu anmelden."
+        },
+        {
+          "q": "Welche Zahlungsarten sind möglich?",
+          "a": "Wir binden die an, die Sie schon nutzen: Karte, Überweisung, Zahlungsdienst. Wie genau, prüfen wir vor Vertragsabschluss. Die Anbindung der Zahlung ist im Preis enthalten."
+        },
+        {
+          "q": "Muss es Telegram sein?",
+          "a": "Nein. Die Lektionen können in Telegram, auf Ihrer Website oder an beiden Orten laufen."
+        }
+      ]
+    },
+    "fr": {
+      "name": "Écoles en ligne et cours",
+      "title": "Plateforme pour école en ligne et cours | Mirelli Studio",
+      "description": "Inscription, paiement, leçons et accès des élèves au même endroit, dans Telegram ou sur votre site. Vous voyez les paiements et la progression de chacun.",
+      "h1": "Un système pour écoles en ligne et cours",
+      "lead": "L'élève s'inscrit, paie et accède aux leçons tout seul. Vous voyez qui a payé, qui étudie et qui a disparu, sans tableaux ni messageries.",
+      "checks": [
+        "L'accès s'ouvre dès le paiement",
+        "La liste montre qui a payé et qui doit encore",
+        "Leçons dans Telegram ou sur votre site"
+      ],
+      "features": [
+        "Page du cours avec première leçon gratuite et bouton de paiement",
+        "Paiement en une ou plusieurs fois, accès pour la période payée",
+        "Leçons avec vidéo, texte et tests qui s'ouvrent dans l'ordre",
+        "Liste des élèves : payé, en attente, leçon en cours",
+        "Rappels de leçons et de paiement envoyés automatiquement",
+        "Demandes du site et des messageries dans une seule liste"
+      ],
+      "example": "La démo le montre en marche : ouvrez le cours comme un élève, suivez la première leçon, payez et voyez la vente apparaître côté école. Votre version aura vos cours, vos prix et vos règles.",
+      "faq": [
+        {
+          "q": "Transférez-vous nos élèves depuis des tableaux ?",
+          "a": "Oui. Au lancement, nous chargeons la liste des élèves et des paiements depuis Excel ou Google Sheets, personne ne se réinscrit."
+        },
+        {
+          "q": "Quels moyens de paiement ?",
+          "a": "Ceux que vous utilisez déjà : carte, virement, service de paiement. Nous vérifions comment avant le contrat. La mise en place du paiement est comprise dans le prix."
+        },
+        {
+          "q": "Faut-il passer par Telegram ?",
+          "a": "Non. Les leçons peuvent s'ouvrir dans Telegram, sur votre site ou aux deux endroits."
+        }
+      ]
+    },
+    "sk": {
+      "name": "Online školy a kurzy",
+      "title": "Platforma pre online školu a kurzy | Mirelli Studio",
+      "description": "Prihlásenie, platba, lekcie a prístup študentov na jednom mieste, v Telegrame alebo na vašom webe. Vidíte platby aj postup každého študenta.",
+      "h1": "Systém pre online školy a kurzy",
+      "lead": "Študent sa sám prihlási, zaplatí a dostane prístup k lekciám. Vidíte, kto zaplatil, kto sa učí a kto sa odmlčal, bez tabuliek a chatov.",
+      "checks": [
+        "Prístup sa otvorí hneď po platbe",
+        "V zozname vidno, kto zaplatil a kto dlhuje",
+        "Lekcie v Telegrame alebo na vašom webe"
+      ],
+      "features": [
+        "Stránka kurzu s prvou lekciou zadarmo a tlačidlom platby",
+        "Platba naraz alebo na splátky, prístup na zaplatené obdobie",
+        "Lekcie s videom, textom a testami, ktoré sa otvárajú postupne",
+        "Zoznam študentov: zaplatené, dlh, aktuálna lekcia",
+        "Pripomienky lekcií a platieb odchádzajú samy",
+        "Dopyty z webu a chatov v jednom zozname"
+      ],
+      "example": "Ukážka to predvedie naživo: otvorte kurz ako študent, prejdite prvú lekciu, zaplaťte a pozrite sa, ako sa predaj objaví na strane školy. Vaša verzia bude mať vaše kurzy, ceny a pravidlá.",
+      "faq": [
+        {
+          "q": "Prenesiete študentov z tabuliek?",
+          "a": "Áno. Pri spustení nahráme zoznam študentov a platieb z Excelu alebo Google Tabuliek, nikto sa nemusí registrovať znova."
+        },
+        {
+          "q": "Aké platby sa dajú pripojiť?",
+          "a": "Tie, ktoré už používate: karta, prevod, platobná služba. Ako presne, overíme pred zmluvou. Pripojenie platieb je v cene."
+        },
+        {
+          "q": "Musí to byť v Telegrame?",
+          "a": "Nie. Lekcie môžu bežať v Telegrame, na vašom webe alebo na oboch miestach."
+        }
+      ]
+    },
+    "cs": {
+      "name": "Online školy a kurzy",
+      "title": "Platforma pro online školu a kurzy | Mirelli Studio",
+      "description": "Přihlášení, platba, lekce a přístup studentů na jednom místě, v Telegramu nebo na vašem webu. Vidíte platby i postup každého studenta.",
+      "h1": "Systém pro online školy a kurzy",
+      "lead": "Student se sám přihlásí, zaplatí a získá přístup k lekcím. Vidíte, kdo zaplatil, kdo se učí a kdo se odmlčel, bez tabulek a chatů.",
+      "checks": [
+        "Přístup se otevře hned po platbě",
+        "V seznamu je vidět, kdo zaplatil a kdo dluží",
+        "Lekce v Telegramu nebo na vašem webu"
+      ],
+      "features": [
+        "Stránka kurzu s první lekcí zdarma a tlačítkem platby",
+        "Platba najednou nebo na splátky, přístup na zaplacené období",
+        "Lekce s videem, textem a testy, které se otevírají postupně",
+        "Seznam studentů: zaplaceno, dluh, aktuální lekce",
+        "Připomínky lekcí a plateb odcházejí samy",
+        "Poptávky z webu a chatů v jednom seznamu"
+      ],
+      "example": "Ukázka to předvede naživo: otevřete kurz jako student, projděte první lekci, zaplaťte a podívejte se, jak se prodej objeví na straně školy. Vaše verze bude mít vaše kurzy, ceny a pravidla.",
+      "faq": [
+        {
+          "q": "Převedete studenty z tabulek?",
+          "a": "Ano. Při spuštění nahrajeme seznam studentů a plateb z Excelu nebo Google Tabulek, nikdo se nemusí registrovat znovu."
+        },
+        {
+          "q": "Jaké platby lze připojit?",
+          "a": "Ty, které už používáte: karta, převod, platební služba. Jak přesně, ověříme před smlouvou. Připojení plateb je v ceně."
+        },
+        {
+          "q": "Musí to být v Telegramu?",
+          "a": "Ne. Lekce mohou běžet v Telegramu, na vašem webu nebo na obou místech."
+        }
+      ]
+    },
+    "kk": {
+      "name": "Онлайн мектептер мен курстар",
+      "title": "Онлайн мектеп пен курстарға арналған платформа | Mirelli Studio",
+      "description": "Жазылу, төлем, сабақ және оқушы қолжетімділігі бір жерде, Telegram ішінде немесе сайтыңызда. Кім төлегені және қай сабақта екені көрініп тұрады.",
+      "h1": "Онлайн мектеп пен курстарға арналған жүйе",
+      "lead": "Оқушы өзі жазылады, төлейді және сабаққа кіреді. Кім төлегенін, кім оқып жүргенін, кім жоғалып кеткенін кестесіз әрі хат алмасусыз көресіз.",
+      "checks": [
+        "Төлемнен кейін сабақ бірден ашылады",
+        "Тізімде кім төлегені, кім қарыз екені көрінеді",
+        "Сабақтар Telegram ішінде немесе сайтыңызда"
+      ],
+      "features": [
+        "Алғашқы сабағы тегін, төлеу батырмасы бар курс беті",
+        "Толық немесе бөліп төлеу, төленген мерзімге қолжетімділік",
+        "Видео, мәтін және тесті бар, ретімен ашылатын сабақтар",
+        "Оқушылар тізімі: төледі, қарыз, қай сабақта",
+        "Сабақ пен төлем туралы еске салу өзі жіберіледі",
+        "Сайт пен чаттан келген өтінімдер бір тізімде, ешқайсысы жоғалмайды"
+      ],
+      "example": "Демода бұл жұмыс істеп тұр: курсты оқушы ретінде ашыңыз, алғашқы сабақтан өтіңіз, төлеңіз де, сатылымның мектеп кабинетінде пайда болғанын көріңіз. Сізде өз курстарыңыз, бағаңыз және ережеңіз болады.",
+      "faq": [
+        {
+          "q": "Оқушыларды кестеден көшіресіз бе?",
+          "a": "Иә. Іске қосқанда оқушылар мен төлемдер тізімін Excel немесе Google Кестеден жүктейміз, ешкім қайта тіркелмейді."
+        },
+        {
+          "q": "Қандай төлемді қосуға болады?",
+          "a": "Қазір қолданып жүргеніңізді: Kaspi, карта, шот. Қалай қосылатынын келісімшартқа дейін тексереміз. Төлемді қосу бағаға кіреді."
+        },
+        {
+          "q": "Міндетті түрде Telegram керек пе?",
+          "a": "Жоқ. Сабақтар Telegram ішінде, сайтыңызда немесе екеуінде де ашыла алады."
+        }
+      ]
+    }
+  },
+  "wholesale": {
+    "demo": "dizeltrade",
+    "en": {
+      "name": "Wholesale, warehouse and delivery",
+      "title": "System for Wholesale, Warehouse and Delivery | Mirelli Studio",
+      "description": "Orders, stock, trucks, delivery notes and customer debts in one system instead of Excel, email and phone calls.",
+      "h1": "A system for wholesale, warehouse and delivery",
+      "lead": "Orders, stock, deliveries and debts live in one place instead of Excel, email and people's heads. Each role sees its own part, the manager sees everything.",
+      "checks": [
+        "One order goes from request to invoice without retyping",
+        "Stock and debts are up to date at any moment",
+        "Every change shows who made it and when"
+      ],
+      "features": [
+        "Orders with prices, terms and a credit limit for each customer",
+        "Stock: receipts, reservations, issues, stocktaking",
+        "Deliveries: truck, driver, route and proof of delivery",
+        "Delivery notes and invoices filled in from the order",
+        "Customer debts, due dates and reminders",
+        "Roles and rights, a log of changes, export to Excel for accounting"
+      ],
+      "example": "The DizelTrade demo shows it on a fuel supplier: create an order, check the customer's credit limit, assign a truck and a driver, follow the delivery to the invoice. The same base is shaped around building materials, food or spare parts.",
+      "faq": [
+        {
+          "q": "Can our data be moved from Excel?",
+          "a": "Yes. We load products, customers, stock and open orders at launch, and check the totals together with you."
+        },
+        {
+          "q": "Will it connect to our accounting software?",
+          "a": "If your software can exchange data or import files, yes. We check it before you sign the contract."
+        },
+        {
+          "q": "Do we have to switch everything at once?",
+          "a": "No. We can start with one part, for example orders and deliveries, and add the warehouse later."
+        }
+      ]
+    },
+    "ru": {
+      "name": "Опт, склад и доставка",
+      "title": "Система для опта, склада и доставки | Mirelli Studio",
+      "description": "Заказы, остатки, машины, накладные и долги клиентов в одной системе вместо Excel, почты и звонков.",
+      "h1": "Система для опта, склада и доставки",
+      "lead": "Заказы, остатки, доставки и долги живут в одном месте, а не в Excel, почте и головах людей. Каждый видит свою часть, руководитель видит всё.",
+      "checks": [
+        "Заказ проходит от заявки до счёта без перепечатывания",
+        "Остатки и долги актуальны в любую минуту",
+        "По каждому изменению видно, кто и когда его сделал"
+      ],
+      "features": [
+        "Заказы с ценами, условиями и кредитным лимитом для каждого клиента",
+        "Склад: приход, резерв, отгрузка, инвентаризация",
+        "Доставка: машина, водитель, маршрут и подтверждение",
+        "Накладные и счета заполняются из заказа",
+        "Долги клиентов, сроки оплаты и напоминания",
+        "Роли и права, журнал изменений, выгрузка в Excel для бухгалтерии"
+      ],
+      "example": "Демо DizelTrade показывает это на поставщике топлива: создайте заказ, проверьте кредитный лимит клиента, назначьте машину и водителя, доведите доставку до счёта. Та же основа настраивается под стройматериалы, продукты или запчасти.",
+      "faq": [
+        {
+          "q": "Перенесёте данные из Excel?",
+          "a": "Да. При запуске загружаем товары, клиентов, остатки и открытые заказы и вместе с вами сверяем итоги."
+        },
+        {
+          "q": "Подключите к нашей бухгалтерской программе?",
+          "a": "Да, если программа умеет обмениваться данными или загружать файлы. Проверяем это до договора."
+        },
+        {
+          "q": "Нужно переводить всё сразу?",
+          "a": "Нет. Можно начать с одной части, например с заказов и доставки, а склад добавить позже."
+        }
+      ]
+    },
+    "de": {
+      "name": "Großhandel, Lager und Lieferung",
+      "title": "System für Großhandel, Lager und Lieferung | Mirelli Studio",
+      "description": "Aufträge, Bestand, Fahrzeuge, Lieferscheine und offene Posten in einem System statt in Excel, E-Mail und Telefon.",
+      "h1": "Ein System für Großhandel, Lager und Lieferung",
+      "lead": "Aufträge, Bestand, Lieferungen und offene Posten liegen an einem Ort statt in Excel, im Postfach und in den Köpfen. Jede Rolle sieht ihren Teil, die Leitung sieht alles.",
+      "checks": [
+        "Ein Auftrag läuft von der Anfrage bis zur Rechnung ohne Abtippen",
+        "Bestand und offene Posten sind jederzeit aktuell",
+        "Bei jeder Änderung ist sichtbar, wer sie wann gemacht hat"
+      ],
+      "features": [
+        "Aufträge mit Preisen, Konditionen und Kreditlimit je Kunde",
+        "Lager: Wareneingang, Reservierung, Ausgang, Inventur",
+        "Lieferung: Fahrzeug, Fahrer, Route und Liefernachweis",
+        "Lieferscheine und Rechnungen entstehen aus dem Auftrag",
+        "Offene Posten, Fälligkeiten und Erinnerungen",
+        "Rollen und Rechte, Änderungsprotokoll, Excel-Export für die Buchhaltung"
+      ],
+      "example": "Die Demo DizelTrade zeigt es am Beispiel eines Kraftstoffhändlers: Auftrag anlegen, Kreditlimit prüfen, Fahrzeug und Fahrer zuweisen, Lieferung bis zur Rechnung begleiten. Dieselbe Basis richten wir für Baustoffe, Lebensmittel oder Ersatzteile ein. Die Demo ist auf Englisch, Ihr System wäre auf Deutsch.",
+      "faq": [
+        {
+          "q": "Übernehmen Sie unsere Daten aus Excel?",
+          "a": "Ja. Zum Start übernehmen wir Artikel, Kunden, Bestände und offene Aufträge und gleichen die Summen gemeinsam mit Ihnen ab."
+        },
+        {
+          "q": "Lässt sich unsere Buchhaltungssoftware anbinden?",
+          "a": "Ja, wenn sie Daten austauschen oder Dateien einlesen kann. Das prüfen wir vor Vertragsabschluss. DATEV-Export und E-Rechnung besprechen wir ebenfalls vorab, damit sie im Angebot stehen."
+        },
+        {
+          "q": "Müssen wir alles auf einmal umstellen?",
+          "a": "Nein. Sie können mit einem Teil beginnen, zum Beispiel mit Aufträgen und Lieferungen, und das Lager später ergänzen."
+        }
+      ]
+    },
+    "fr": {
+      "name": "Grossistes, entrepôt et livraison",
+      "title": "Système pour grossistes, entrepôt et livraison | Mirelli Studio",
+      "description": "Commandes, stock, camions, bons de livraison et créances clients dans un seul système au lieu d'Excel, des e-mails et du téléphone.",
+      "h1": "Un système pour grossistes, entrepôt et livraison",
+      "lead": "Commandes, stock, livraisons et créances sont au même endroit, plus dans Excel, les e-mails et les têtes. Chaque rôle voit sa partie, la direction voit tout.",
+      "checks": [
+        "Une commande va de la demande à la facture sans ressaisie",
+        "Stock et créances à jour à tout moment",
+        "Pour chaque modification, on voit qui et quand"
+      ],
+      "features": [
+        "Commandes avec prix, conditions et plafond de crédit par client",
+        "Stock : entrées, réservations, sorties, inventaire",
+        "Livraison : camion, chauffeur, trajet et preuve de livraison",
+        "Bons de livraison et factures remplis depuis la commande",
+        "Créances, échéances et rappels",
+        "Rôles et droits, journal des modifications, export Excel pour la comptabilité"
+      ],
+      "example": "La démo DizelTrade le montre chez un fournisseur de carburant : créez une commande, vérifiez le plafond de crédit, affectez un camion et un chauffeur, suivez la livraison jusqu'à la facture. La même base s'adapte aux matériaux, à l'alimentaire ou aux pièces.",
+      "faq": [
+        {
+          "q": "Reprenez-vous nos données d'Excel ?",
+          "a": "Oui. Au lancement, nous chargeons articles, clients, stock et commandes en cours, et vérifions les totaux avec vous."
+        },
+        {
+          "q": "Est-ce compatible avec notre logiciel comptable ?",
+          "a": "Oui, s'il peut échanger des données ou importer des fichiers. Nous le vérifions avant le contrat."
+        },
+        {
+          "q": "Faut-il tout basculer d'un coup ?",
+          "a": "Non. On peut commencer par une partie, par exemple commandes et livraisons, et ajouter l'entrepôt ensuite."
+        }
+      ]
+    },
+    "sk": {
+      "name": "Veľkoobchod, sklad a rozvoz",
+      "title": "Systém pre veľkoobchod, sklad a rozvoz | Mirelli Studio",
+      "description": "Objednávky, zásoby, autá, dodacie listy a pohľadávky v jednom systéme namiesto Excelu, e-mailu a telefónov.",
+      "h1": "Systém pre veľkoobchod, sklad a rozvoz",
+      "lead": "Objednávky, zásoby, rozvozy a pohľadávky sú na jednom mieste, nie v Exceli, e-maile a hlavách ľudí. Každý vidí svoju časť, vedúci vidí všetko.",
+      "checks": [
+        "Objednávka prejde od dopytu po faktúru bez prepisovania",
+        "Zásoby a pohľadávky sú vždy aktuálne",
+        "Pri každej zmene vidno, kto a kedy ju urobil"
+      ],
+      "features": [
+        "Objednávky s cenami, podmienkami a kreditným limitom pre každého klienta",
+        "Sklad: príjem, rezervácia, výdaj, inventúra",
+        "Rozvoz: auto, vodič, trasa a potvrdenie doručenia",
+        "Dodacie listy a faktúry sa vyplnia z objednávky",
+        "Pohľadávky, splatnosti a pripomienky",
+        "Roly a práva, denník zmien, export do Excelu pre účtovníctvo"
+      ],
+      "example": "Ukážka DizelTrade to predvádza na dodávateľovi paliva: vytvorte objednávku, skontrolujte kreditný limit, priraďte auto a vodiča a doveďte dodávku po faktúru. Rovnaký základ prispôsobíme stavebninám, potravinám aj náhradným dielom.",
+      "faq": [
+        {
+          "q": "Prenesiete naše údaje z Excelu?",
+          "a": "Áno. Pri spustení nahráme tovar, klientov, zásoby a otvorené objednávky a súčty skontrolujeme spolu s vami."
+        },
+        {
+          "q": "Prepojíte to s naším účtovným programom?",
+          "a": "Áno, ak vie vymieňať údaje alebo načítať súbory. Overíme to pred zmluvou."
+        },
+        {
+          "q": "Musíme prejsť na všetko naraz?",
+          "a": "Nie. Dá sa začať jednou časťou, napríklad objednávkami a rozvozom, a sklad pridať neskôr."
+        }
+      ]
+    },
+    "cs": {
+      "name": "Velkoobchod, sklad a rozvoz",
+      "title": "Systém pro velkoobchod, sklad a rozvoz | Mirelli Studio",
+      "description": "Objednávky, zásoby, auta, dodací listy a pohledávky v jednom systému místo Excelu, e-mailu a telefonů.",
+      "h1": "Systém pro velkoobchod, sklad a rozvoz",
+      "lead": "Objednávky, zásoby, rozvozy a pohledávky jsou na jednom místě, ne v Excelu, e-mailu a hlavách lidí. Každý vidí svou část, vedoucí vidí všechno.",
+      "checks": [
+        "Objednávka projde od poptávky po fakturu bez přepisování",
+        "Zásoby a pohledávky jsou vždy aktuální",
+        "U každé změny je vidět, kdo a kdy ji udělal"
+      ],
+      "features": [
+        "Objednávky s cenami, podmínkami a kreditním limitem pro každého klienta",
+        "Sklad: příjem, rezervace, výdej, inventura",
+        "Rozvoz: auto, řidič, trasa a potvrzení doručení",
+        "Dodací listy a faktury se vyplní z objednávky",
+        "Pohledávky, splatnosti a připomínky",
+        "Role a práva, deník změn, export do Excelu pro účetnictví"
+      ],
+      "example": "Ukázka DizelTrade to předvádí na dodavateli paliva: vytvořte objednávku, zkontrolujte kreditní limit, přiřaďte auto a řidiče a doveďte dodávku po fakturu. Stejný základ přizpůsobíme stavebninám, potravinám i náhradním dílům.",
+      "faq": [
+        {
+          "q": "Převedete naše data z Excelu?",
+          "a": "Ano. Při spuštění nahrajeme zboží, klienty, zásoby a otevřené objednávky a součty zkontrolujeme spolu s vámi."
+        },
+        {
+          "q": "Propojíte to s naším účetním programem?",
+          "a": "Ano, pokud umí vyměňovat data nebo načíst soubory. Ověříme to před smlouvou."
+        },
+        {
+          "q": "Musíme přejít na všechno najednou?",
+          "a": "Ne. Dá se začít jednou částí, například objednávkami a rozvozem, a sklad přidat později."
+        }
+      ]
+    },
+    "kk": {
+      "name": "Көтерме сауда, қойма және жеткізу",
+      "title": "Көтерме сауда, қойма және жеткізуге арналған жүйе | Mirelli Studio",
+      "description": "Тапсырыс, қалдық, көлік, жүкқұжат және клиент қарызы Excel, пошта мен қоңыраудың орнына бір жүйеде.",
+      "h1": "Көтерме сауда, қойма және жеткізуге арналған жүйе",
+      "lead": "Тапсырыс, қалдық, жеткізу және қарыз Excel мен поштада емес, бір жерде тұрады. Әркім өз бөлігін көреді, басшы бәрін көреді.",
+      "checks": [
+        "Тапсырыс өтінімнен шотқа дейін қайта терілмей өтеді",
+        "Қалдық пен қарыз кез келген сәтте дәл",
+        "Әр өзгерісті кім және қашан жасағаны көрінеді"
+      ],
+      "features": [
+        "Әр клиентке бағасы, шарты және несие лимиті бар тапсырыстар",
+        "Қойма: кіріс, резерв, шығыс, түгендеу",
+        "Жеткізу: көлік, жүргізуші, бағыт және растау",
+        "Жүкқұжат пен шот тапсырыстан толтырылады",
+        "Клиент қарызы, төлем мерзімі және еске салу",
+        "Рөлдер мен құқықтар, өзгеріс журналы, бухгалтерияға Excel файлы"
+      ],
+      "example": "DizelTrade демосы мұны жанармай жеткізушісінің мысалында көрсетеді: тапсырыс жасаңыз, клиенттің несие лимитін тексеріңіз, көлік пен жүргізушіні тағайындаңыз, жеткізуді шотқа дейін жүргізіңіз. Осы негіз құрылыс материалына, азық-түлікке немесе қосалқы бөлшекке бейімделеді. Демо ағылшынша, сіздің жүйеңіз қазақша болады.",
+      "faq": [
+        {
+          "q": "Деректі Excel-ден көшіресіз бе?",
+          "a": "Иә. Іске қосқанда тауар, клиент, қалдық және ашық тапсырыстарды жүктейміз, қорытындысын сізбен бірге тексереміз."
+        },
+        {
+          "q": "Бухгалтерлік бағдарламамызға қосасыз ба?",
+          "a": "Иә, егер ол дерек алмаса алса немесе файл жүктей алса. Мұны келісімшартқа дейін тексереміз."
+        },
+        {
+          "q": "Бәрін бірден ауыстыру керек пе?",
+          "a": "Жоқ. Бір бөліктен, мысалы тапсырыс пен жеткізуден бастап, қойманы кейін қосуға болады."
+        }
+      ]
+    }
   }
 };
 
-export const nicheSlugs = Object.keys(niches);
+export const nicheSlugs = ["restaurant", "salon", "car-service", "clinic", "online-school", "wholesale", "spaces"];

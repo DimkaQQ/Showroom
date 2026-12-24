@@ -2,7 +2,8 @@ import { Logo } from "@/components/logo";
 import { LangMenu } from "@/components/lang-menu";
 import { projects, siteConfig } from "@/lib/data";
 import { results } from "@/lib/results";
-import { demoUrl, shotOf, needOf } from "@/lib/demo-url";
+import { demoUrl, demoLang, shotOf, needOf } from "@/lib/demo-url";
+import { offerText } from "@/lib/offer-text";
 import { cases } from "@/lib/cases";
 import { homeText } from "@/lib/home-text";
 import { translations } from "@/lib/translations";
@@ -23,14 +24,14 @@ export function CasePage({ lang, slug }: { lang: Lang; slug: string }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(caseJsonLd(lang, slug)) }} />
       <nav className="doc-bar" aria-label="Primary">
         <a className="brand" href={pathFor(lang)} aria-label="Mirelli Studio"><Logo size={40} /></a>
-        <a href={`${pathFor(lang)}#work`}>← {t.case.back}</a>
+        <a href={`${pathFor(lang)}#projects`}>← {t.case.back}</a>
         <LangMenu lang={lang} suffix={`work/${slug}/`} />
       </nav>
 
       <p className="case-meta">{t.showroom.projects[i].tagline}, {p.year}</p>
       <h1>{p.name}</h1>
       <p className="case-lead">{c.lead}</p>
-      {result && <p className="case-result">{result}</p>}
+      {result && <p className="case-result"><small>{offerText[lang].result}</small>{result}</p>}
 
       <div className="case-shot">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -50,14 +51,10 @@ export function CasePage({ lang, slug }: { lang: Lang; slug: string }) {
         <h2>{t.case.who}</h2>
         <p>{c.audience}</p>
       </section>
-      <section>
-        <h2>{t.case.builtWith}</h2>
-        <p>{p.tags.join(", ")}</p>
-      </section>
 
       <p className="case-cta">
         <a className="btn btn-primary" href={`${pathFor(lang)}#contact`} data-need={needOf[slug]} data-from={slug}>{homeText[lang].cta}</a>{" "}
-        <a className="btn" href={demo} target="_blank" rel="nofollow noopener noreferrer">{t.case.tryDemo}</a>
+        <a className="btn" href={demo} target="_blank" rel="nofollow noopener noreferrer">{t.case.tryDemo}{lang !== "en" && demoLang(lang, slug) === "en" ? ` (${offerText[lang].demoEn})` : ""}</a>
       </p>
 
       <section>

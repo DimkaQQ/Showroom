@@ -13,6 +13,7 @@ import { LangMenu } from "@/components/lang-menu";
 import { LeadForm } from "@/components/lead-form";
 import { Palette } from "@/components/palette";
 import { pricingText } from "@/lib/pricing-text";
+import { offerText, smallStep } from "@/lib/offer-text";
 import { testimonials } from "@/lib/testimonials";
 import { jsonLdFor } from "@/lib/seo";
 import { niches, nicheUi, nicheSlugs } from "@/lib/niches";
@@ -116,6 +117,10 @@ function Work({ lang, t }: { lang: Lang; t: T }) {
         <div className="head">
           <h2 id="work-h">{w.title}</h2>
           <p className="sub">{w.sub}</p>
+          <ul className="pick" aria-label={offerText[lang].pick}>
+            {nicheSlugs.map((s) => <li key={s}><a className="chip" href={`${pathFor(lang)}for/${s}/`}>{niches[s][lang].name}</a></li>)}
+            <li><a className="chip" href="#services">{offerText[lang].other}</a></li>
+          </ul>
         </div>
         <div className="dirs">
           <article className="dir dir-wide" id="restaurant">
@@ -215,6 +220,10 @@ function Process({ lang }: { lang: Lang }) {
               <p>{s.d}</p>
             </li>
           ))}
+          <li className="small">
+            <h3>{offerText[lang].smallT}</h3>
+            <p>{smallStep(lang)}</p>
+          </li>
         </ol>
       </div>
     </section>
@@ -250,6 +259,8 @@ const Ico = ({ d }: { d: string }) => <svg className="ico-fill" viewBox="0 0 256
 
 // WhatsApp opens with a greeting already typed, as from the form.
 const waLink = (lang: Lang) => `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(formText[lang].hi)}`;
+// 77073636369 -> +7 707 363 63 69
+const phoneOf = (n: string) => "+" + n.replace(/^(7)(\d{3})(\d{3})(\d{2})(\d{2})$/, "$1 $2 $3 $4 $5");
 const tgLink = (lang: Lang) => `${siteConfig.telegramBot}?start=${lang}`;
 
 function Contact({ lang, t }: { lang: Lang; t: T }) {
@@ -264,8 +275,10 @@ function Contact({ lang, t }: { lang: Lang; t: T }) {
               {siteConfig.whatsapp && <a className="btn btn-inv" href={waLink(lang)} target="_blank" rel="noopener noreferrer"><Ico d={icons.whatsapp} />WhatsApp</a>}
               <a className={siteConfig.whatsapp ? "btn" : "btn btn-inv"} href={tgLink(lang)} target="_blank" rel="me noopener noreferrer"><Ico d={icons.telegram} />Telegram</a>
             </div>
+            {siteConfig.whatsapp && <p className="support">WhatsApp: <a href={waLink(lang)} target="_blank" rel="noopener noreferrer">{phoneOf(siteConfig.whatsapp)}</a></p>}
             <p className="support"><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></p>
             <p className="support">{supportLine[lang]} <a href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a></p>
+            <p className="support"><a href={`${pathFor(lang)}privacy/#legal`}>{offerText[lang].legal}</a></p>
           </div>
           <LeadForm />
         </div>
@@ -287,11 +300,11 @@ function Footer({ lang, t }: { lang: Lang; t: T }) {
               ))}
             </ul>
           </nav>
-          <nav aria-label={homeText[lang].projects}>
+          <nav id="projects" aria-label={homeText[lang].projects}>
             <p className="for-label">{homeText[lang].projects}</p>
             <ul className="two">
-              {projects.map((p) => (
-                <li key={p.id}><a href={`${pathFor(lang)}work/${p.id}/`}>{p.name}</a></li>
+              {projects.map((p, i) => (
+                <li key={p.id}><a href={`${pathFor(lang)}work/${p.id}/`}>{p.name}<small>{t.showroom.projects[i].tagline}</small></a></li>
               ))}
             </ul>
           </nav>

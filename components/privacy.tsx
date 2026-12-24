@@ -17,7 +17,7 @@ export function Privacy({ lang }: { lang: Lang }) {
       <h1>{t.title}</h1>
       <p className="doc-date">{t.updated}</p>
       {t.sections.map((s) => (
-        <section key={s.title}>
+        <section key={s.title} id={s.body.some((p) => p.includes("BIN/IIN") || p.includes("ИИН") || p.includes("ЖСН")) ? "legal" : undefined}>
           <h2>{s.title}</h2>
           {s.body.map((p) => (
             <p key={p}>{p}</p>

@@ -106,11 +106,9 @@ p { text-wrap: pretty; }
 .pr-meta { text-align: right; }
 .pr-price { font-family: var(--display); font-weight: 500; font-size: clamp(18px, 1.8vw, 24px); letter-spacing: -0.02em; margin-top: 0 !important; color: var(--fg) !important; }
 .pr-time { margin-top: 6px !important; font-size: 14px; color: var(--mute) !important; font-family: var(--text); font-weight: 400; letter-spacing: 0; }
-.pr-start { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); align-items: start; margin-top: 28px; padding: 26px; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: var(--r); background: color-mix(in srgb, var(--accent) 6%, transparent); }
-.pr-start h3 { font-size: clamp(18px, 1.8vw, 24px); letter-spacing: -0.02em; }
-.pr-start p { margin-top: 8px; color: var(--soft); }
-.pr-start .pr-price { text-align: right; }
-.pr-foot { margin-top: 28px; color: var(--mute); font-size: 15px; }
+.pr-start { margin-top: 28px; padding: 26px; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: var(--r); background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.pricing .pr-start h2, .pr-start h3 { margin: 0; font-weight: 500; font-size: clamp(18px, 1.8vw, 24px); letter-spacing: -0.02em; }
+.pr-start p { margin-top: 8px; color: var(--soft); max-width: 68ch; }
 .pr-cta { margin-top: 24px; }
 .calc { margin-top: clamp(56px, 9vh, 96px); padding: clamp(20px, 3vw, 36px); background: var(--panel); border: 1px solid var(--line-2); border-radius: var(--r); }
 .calc h3 { font-size: clamp(22px, 2.4vw, 32px); letter-spacing: -0.03em; }
@@ -136,8 +134,8 @@ p { text-wrap: pretty; }
 .calc-note.calc-empty { margin-top: 24px; }
 .calc-note { margin-top: 20px; color: var(--mute); font-size: 14px; max-width: 70ch; }
 @media (max-width: 960px) {
-  .pr-row, .pr-start { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .pr-meta, .pr-start .pr-price { text-align: left; }
+  .pr-row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .pr-meta { text-align: left; }
 }
 
 /* FAQ */
@@ -356,6 +354,22 @@ html:not(.js) .lead-form { display: none; }
 .faq-item p a { color: var(--fg); text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--line-2); }
 .case-note { margin-top: 14px; color: var(--mute); font-size: 15px; }
 
+.pricing .pr-start { margin-bottom: 28px; }
+.pr-start h2::after { display: none !important; }
+.doc.niche .case-cta { margin-bottom: 44px; }
+/* "What do you do?": links to the industry pages */
+.pick { display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 28px -10px 0 0; }
+.pick li { margin: 0 10px 10px 0; }
+.pick .chip { color: var(--fg); }
+.how li.small { padding: 26px; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: var(--r); }
+.calc-hint { margin-top: 6px; color: var(--mute); font-size: 14px; }
+.doc .cost .pr-price { font-size: 30px; font-size: clamp(26px, 3.4vw, 40px); }
+.doc.niche .pr-start h3 { margin: 0; }
+.checks.pr-why { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-gap: 12px; color: var(--soft); max-width: 72ch; }
+.pr-why li { padding-left: 2em; position: relative; }
+.pr-why li::before { content: ""; position: absolute; left: 0; top: 0.85em; width: 1.1em; height: 1px; background: var(--accent); }
+.case-result small { display: block; margin-bottom: 4px; color: var(--mute); font-size: 14px; font-weight: 400; }
+
 /* Safari learned flex gap and inset in the same release: without one there is no other */
 @supports not (inset: 0) {
   .top .wrap > * + * { margin-left: 16px; }
@@ -367,3 +381,15 @@ html:not(.js) .lead-form { display: none; }
   .seg > * { margin: 0 8px 8px 0; }
   .pal { top: 0; right: 0; bottom: 0; left: 0; }
 }
+
+/* After the second visit of the three test visitors */
+#projects { scroll-margin-top: 120px; }
+.calc-grid label { align-content: start; }
+@media (min-width: 760px) { .calc-grid label > span { min-height: 3em; display: flex; align-items: flex-end; } }
+.foot-cols .two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 600px; }
+.foot-cols .two small { display: block; color: var(--mute); font-size: 13px; line-height: 1.35; }
+.doc section a.btn { text-decoration: none; }
+.doc section p + p { margin-top: 18px; }
+.doc.niche .areas { padding: 0 0 40px; color: var(--soft); }
+.lead-form.mq-done, .lead-form .mq-done { min-height: 0; padding-top: 30px; }
+@media (min-width: 760px) { .doc h1 { hyphens: none; -webkit-hyphens: none; } }

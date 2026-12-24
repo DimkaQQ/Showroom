@@ -222,8 +222,8 @@ CONF = {
   calc: function () {
     var pc = function (v) { return v + "%"; };
     return { rows: [
-      { t: t("c1"), min: 5, max: 100, step: 1, v: 20, f: group }, { t: t("c2"), min: 3000, max: 100000, step: 1000, v: 15000, f: money },
-      { t: t("c3"), min: 0, max: 40, step: 1, v: 12, f: pc }, { t: t("c4"), min: 0, max: 80, step: 5, v: 30, f: pc }, { t: t("c5"), min: 0, max: 15, step: 1, v: 5, f: function (v) { return v + " " + t("min"); } }],
+      { t: t("c1"), min: 5, max: 100, step: 1, v: 10, f: group }, { t: t("c2"), min: 3000, max: 100000, step: 1000, v: 12000, f: money },
+      { t: t("c3"), min: 0, max: 40, step: 1, v: 10, f: pc }, { t: t("c4"), min: 0, max: 80, step: 5, v: 30, f: pc }, { t: t("c5"), min: 0, max: 15, step: 1, v: 5, f: function (v) { return v + " " + t("min"); } }],
       sum: function (v) { return [v[0] * v[1] * 26 * v[2] / 100 * v[3] / 100, v[0] * 26 * v[4] / 60]; } };
   }
 };

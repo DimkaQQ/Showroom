@@ -36,7 +36,7 @@ const en = {
     subtitle:
       "These are working systems running on sample data, not screenshots. Open one and explore it to see how a system for your business could look. Each one was built for a real client.",
     explore: "Open the demo",
-    caseStudy: "Read the case study",
+    caseStudy: "More details",
     tryOff: "Try the demo",
     tryOn: "Back to scrolling",
     projects: [
@@ -242,7 +242,7 @@ const en = {
       {
         title: "Your rights",
         body: [
-          "You can ask to see, correct or delete what is held about you, and you can complain to the data protection authority in your country. Write to the address above.",
+          "You can ask to see, correct or delete what is held about you, and you can complain to the data protection authority in your country. Write to the email address above.",
         ],
       },
     ],
@@ -282,7 +282,7 @@ const ru: Translations = {
     subtitle:
       "Это рабочие системы на тестовых данных, а не картинки. Откройте любую и пощёлкайте, чтобы увидеть, как может выглядеть система для вашего бизнеса. Каждая из них построена для реального клиента.",
     explore: "Открыть демо",
-    caseStudy: "Читать кейс",
+    caseStudy: "Подробнее",
     tryOff: "Потрогать демо",
     tryOn: "Вернуть прокрутку",
     projects: [
@@ -488,7 +488,7 @@ const ru: Translations = {
       {
         title: "Ваши права",
         body: [
-          "Вы можете попросить показать, исправить или удалить данные о вас и пожаловаться в орган по защите данных вашей страны. Напишите на адрес выше.",
+          "Вы можете попросить показать, исправить или удалить данные о вас и пожаловаться в орган по защите данных вашей страны. Напишите на почту, указанную выше.",
         ],
       },
     ],

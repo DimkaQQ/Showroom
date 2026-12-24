@@ -46,7 +46,7 @@ export const caseDe: Record<string, CaseText> = {
   dizeltrade: {
     title: "ERP-Software für den Kraftstoffvertrieb | DizelTrade Fallstudie",
     description: "Individuelle ERP für den Dieselvertrieb: Depotbestand, Fahrten, Kundenschulden, Fuhrpark und Analysen mit Rollenrechten. Mit Live-Demo.",
-    lead: "DizelTrade ist eine interne Plattform für einen Dieselkraftstoff-Distributor. Sie erfasst, was im Depot ankommt, was auf welchem Lkw das Depot verlässt, wer bezahlt hat und wer noch offene Beträge schuldet und was jeder Monat eingebracht hat.",
+    lead: "DizelTrade ist eine interne Plattform für einen Dieselkraftstoff-Distributor. Sie erfasst, was im Depot ankommt, was auf welchem Lkw das Depot verlässt, wer bezahlt hat und wer noch offene Beträge schuldet und wie viel jeder Monat eingebracht hat.",
     features: [
       "Depotbestand mit Wareneingängen, Auslieferungen und laufendem Saldo",
       "Fahrten mit Zuordnung von Lkw und Fahrer sowie Lieferbestätigung",
