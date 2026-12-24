@@ -169,7 +169,7 @@ export const fr: Translations = {
   contact: {
     title: "Un projet en tête ?",
     description:
-      "Décrivez ce que vous souhaitez créer, relier ou remplacer. Chaque message reçoit une réponse personnelle avec des prochaines étapes concrètes.",
+      "Décrivez ce que vous souhaitez créer, relier ou remplacer. Sous 24 heures, vous recevez une réponse personnelle avec des étapes concrètes.",
     email: "E-mail",
   },
   footer: {
@@ -230,7 +230,7 @@ export const fr: Translations = {
       },
       {
         title: "Responsable",
-        body: ["Mirelli Studio, exploité par Dinmukhammed Altynbek, entrepreneur individuel (ИП ADM), BIN/IIN 040721551748, Kazakhstan. Contact : info@mirelli.eu."],
+        body: ["Mirelli Studio, exploité par Dinmukhammed Altynbek, entrepreneur individuel (ИП ADM), BIN/IIN 040721551748, Kazakhstan. Contact : info@mirelli.eu.", "Contrats avec les clients internationaux : MoraAgency OÜ, Estonie."],
       },
       {
         title: "Vos droits",

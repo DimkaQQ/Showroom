@@ -87,7 +87,7 @@ export function Pricing({ lang }: { lang: Lang }) {
         </ul>
 
         <ul className="checks pr-why">
-          {[offerText[lang].low, offerText[lang].high, t.note, offerText[lang].pay].map((x) => <li key={x}>{x}</li>)}
+          {[offerText[lang].low, offerText[lang].high, t.note, offerText[lang].pay, offerText[lang].refund].map((x) => <li key={x}>{x}</li>)}
         </ul>
         <p className="pr-cta"><a className="btn btn-primary" href={`${pathFor(lang)}#contact`} data-from="price">{homeText[lang].cta}</a></p>
 
