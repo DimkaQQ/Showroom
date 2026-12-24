@@ -321,7 +321,7 @@ h1, h2, h3, .brand { font-weight: 600; letter-spacing: -0.03em; }
   .dir-wide .dir-vis, .dir-a .dir-vis { height: 340px; height: clamp(250px, 66vw, 520px); }
   .dir-wide .dir-vis img, .dir-a .dir-vis img { left: 22px; top: 0; width: 135%; }
   .dir-b .dir-vis { height: 440px; }
-  .proof-in { grid-template-columns: minmax(0, 1fr); padding: 28px 24px; }
+  .proof-in { grid-template-columns: minmax(0, 1fr); padding: 28px 24px; background: linear-gradient(to bottom, rgba(7, 11, 20, 0.35), rgba(7, 11, 20, 0.78) 45%, rgba(7, 11, 20, 0.92)); }
 }
 @media (max-width: 640px) {
   .hero h1 span { display: inline; }
@@ -368,6 +368,7 @@ html:not(.js) .lead-form { display: none; }
 .checks.pr-why { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-gap: 12px; color: var(--soft); max-width: 72ch; }
 .pr-why li { padding-left: 2em; position: relative; }
 .pr-why li::before { content: ""; position: absolute; left: 0; top: 0.85em; width: 1.1em; height: 1px; background: var(--accent); }
+.case-result p + p { margin-top: 16px; }
 .case-result small { display: block; margin-bottom: 4px; color: var(--mute); font-size: 14px; font-weight: 400; }
 
 /* Safari learned flex gap and inset in the same release: without one there is no other */

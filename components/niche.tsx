@@ -6,6 +6,7 @@ import { homeText } from "@/lib/home-text";
 import { niches, nicheUi, nicheSlugs } from "@/lib/niches";
 import { pathFor, type Lang } from "@/lib/i18n";
 import { nicheJsonLd } from "@/lib/seo";
+import { clients } from "@/lib/clients";
 import { offerText, priceRange, smallStep } from "@/lib/offer-text";
 import { pricingText } from "@/lib/pricing-text";
 import pricing from "@/lib/pricing.json";
@@ -18,6 +19,7 @@ export function NichePage({ lang, slug }: { lang: Lang; slug: string }) {
   const time = p.times[pricing.items.find((x) => x.id === need)!.time];
   const inEnglish = demoLang(lang, niches[slug].demo) === "en" && lang !== "en";
   const demoLabel = `${ui.demo}${inEnglish ? ` (${o.demoEn})` : ""}`;
+  const client = clients[niches[slug].demo]?.[lang];
   const others = nicheSlugs.filter((s) => s !== slug);
 
   return (
@@ -76,6 +78,7 @@ export function NichePage({ lang, slug }: { lang: Lang; slug: string }) {
       <section>
         <h2>{ui.example}</h2>
         <p>{n.example}</p>
+        {client && <p>{client.label}: {client.who}</p>}
         <p><a className="btn btn-light" href={demo} target="_blank" rel="nofollow noopener noreferrer">{demoLabel}</a></p>
       </section>
       <section>
