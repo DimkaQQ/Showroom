@@ -2,6 +2,7 @@ import { Logo } from "@/components/logo";
 import { LangMenu } from "@/components/lang-menu";
 import { projects, siteConfig } from "@/lib/data";
 import { results } from "@/lib/results";
+import { clients } from "@/lib/clients";
 import { demoUrl, demoLang, shotOf, needOf } from "@/lib/demo-url";
 import { offerText } from "@/lib/offer-text";
 import { cases } from "@/lib/cases";
@@ -17,6 +18,7 @@ export function CasePage({ lang, slug }: { lang: Lang; slug: string }) {
   const c = cases[slug][lang];
   const demo = demoUrl(p.id, lang);
   const result = results[slug]?.[lang] ?? results[slug]?.en;
+  const client = clients[slug]?.[lang];
   const others = projects.filter((x) => x.id !== slug);
 
   return (
@@ -31,7 +33,12 @@ export function CasePage({ lang, slug }: { lang: Lang; slug: string }) {
       <p className="case-meta">{t.showroom.projects[i].tagline}, {p.year}</p>
       <h1>{p.name}</h1>
       <p className="case-lead">{c.lead}</p>
-      {result && <p className="case-result"><small>{offerText[lang].result}</small>{result}</p>}
+      {(client || result) && (
+        <div className="case-result">
+          {client && <p><small>{client.label}</small>{client.who}</p>}
+          {result && <p><small>{offerText[lang].result}</small>{result}</p>}
+        </div>
+      )}
 
       <div className="case-shot">
         {/* eslint-disable-next-line @next/next/no-img-element */}
