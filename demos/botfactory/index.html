@@ -117,7 +117,13 @@ a { color: inherit; }
 .sw button { width: 46px; height: 46px; margin: 0 5px; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 0 0 1px var(--line); }
 .sw button[aria-pressed=true] { box-shadow: 0 0 0 2.5px var(--ink); }
 .intro .f { margin-bottom: 20px; }
-.kinds { display: grid; grid-template-columns: repeat(3, 1fr); grid-gap: 8px; margin-bottom: 20px; }
+/* payment step */
+.payb p { display: flex; justify-content: space-between; font-size: 17px; font-weight: 600; margin-bottom: 12px; }
+.payb small { display: block; margin-top: 12px; font-size: 13px; line-height: 1.35; color: var(--mut); }
+.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); grid-gap: 8px; }
+.ways button { min-height: 52px; padding: 6px 8px; border-radius: 15px; text-align: center; background: var(--b); color: #fff; font-weight: 600; }
+.calc .hint { margin-top: 10px; opacity: .72; }
+.kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); grid-gap: 8px; margin-bottom: 20px; }
 .kinds button { min-height: 48px; padding: 6px 8px; border-radius: 13px; text-align: center; background: var(--soft); font-size: 14.5px; line-height: 1.25; }
 .kinds button[aria-pressed=true] { background: var(--ink); color: #fff; font-weight: 600; }
 
@@ -193,6 +199,11 @@ a { color: inherit; }
 .say .in { min-height: 44px; border-radius: 22px; padding: 8px 16px; min-width: 0; }
 .say .snd { flex: none; width: 44px; height: 44px; display: grid; place-items: center; font-size: 22px; color: var(--b); }
 /* mini app */
+.part { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 12px; padding: 4px; border-radius: 15px; background: #eef1f4; }
+.part button { min-height: 44px; border-radius: 12px; text-align: center; font-weight: 600; font-size: 15px; color: var(--mut); }
+.part button[aria-pressed=true] { background: #fff; color: var(--ink); }
+.allr { display: flex; align-items: center; min-height: 48px; padding: 0 16px; font-weight: 600; border-bottom: 1px solid var(--line); }
+.allr svg { margin-right: 8px; }
 .sheet { position: absolute; left: 0; right: 0; top: 44px; bottom: 0; background: #fff; border-radius: 22px 22px 0 0; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 0 0 100px rgba(21,24,28,.4); }
 .sheet.go { animation: sheet .4s cubic-bezier(.16,1,.3,1); }
 .sh-h { display: flex; align-items: center; min-height: 54px; padding: 4px 6px; }
@@ -329,9 +340,9 @@ var plural = function (n, a, b, c) { // ru: 1 заказ, 2 заказа, 5 за
 };
 
 var KIT = {
-  ru: { sub: "Демо. Имена и цифры придуманы", cta: "Обсудить проект", h: "Представьте, что это ваш бизнес", p: "Впишите название. Дальше пройдите путь клиента и увидьте, что происходит у вас.", name: "Название", color: "Фирменный цвет", go: "Начать", value: "Выгода", look: "Посмотреть", talk: "Обсудить", cost: "Сколько стоит такая система", more: "Посмотрите ещё", result: "Дополнительная выручка в месяц", hours: "Освободится времени в месяц", h_: "ч", want: "Обсудить для", fine: "Это расчёт по цифрам, которые вы задали сами, а не обещание. Точную картину считаем после разбора вашего процесса.", calc: "Сколько это даст вам", done: "Вы прошли весь путь. Теперь посчитайте на своих цифрах" },
-  kk: { sub: "Демо. Есімдер мен сандар ойдан алынған", cta: "Жобаны талқылау", h: "Бұл сіздің бизнесіңіз деп елестетіңіз", p: "Атауын жазыңыз. Содан кейін клиенттің жолынан өтіп, өзіңізде не болатынын көріңіз.", name: "Атауы", color: "Фирмалық түс", go: "Бастау", value: "Пайда", look: "Көру", talk: "Талқылау", cost: "Мұндай жүйе қанша тұрады", more: "Тағы көріңіз", result: "Айына қосымша түсім", hours: "Айына босайтын уақыт", h_: "сағ", want: "Талқылау:", fine: "Бұл сіз енгізген сандар бойынша есеп, уәде емес. Нақты көріністі процесіңізді талдағаннан кейін есептейміз.", calc: "Бұл сізге қанша береді", done: "Бүкіл жолдан өттіңіз. Енді өз сандарыңызбен есептеңіз" },
-  en: { sub: "Demo. Names and figures are made up", cta: "Discuss a project", h: "Imagine this is your business", p: "Type its name. Then walk the customer's path and watch what happens on your side.", name: "Name", color: "Brand colour", go: "Start", value: "Value", look: "Show me", talk: "Discuss", cost: "What a system like this costs", more: "See also", result: "Extra revenue per month", hours: "Time freed up per month", h_: "h", want: "Discuss it for", fine: "This is a calculation from the figures you set, not a promise. We work out the exact picture after studying your process.", calc: "What it would bring you", done: "You have walked the whole path. Now try your own figures" },
+  ru: { sub: "Демо. Имена и цифры придуманы", cta: "Обсудить проект", h: "Представьте, что это ваш бизнес", p: "Впишите название. Дальше пройдите путь клиента и увидьте, что происходит у вас.", name: "Название", color: "Фирменный цвет", go: "Начать", value: "Выгода", look: "Посмотреть", talk: "Обсудить", cost: "Сколько стоит такая система", more: "Посмотрите ещё", result: "Дополнительная выручка в месяц", hours: "Освободится времени в месяц", h_: "ч", want: "Обсудить для", fine: "Это прикидка по цифрам на ползунках, а не обещание. Здесь выручка, а не прибыль. Точную картину считаем вместе, когда узнаем, как у вас всё устроено.", calc: "Сколько это даст вам", hint: "Здесь стоят цифры для примера. Подвиньте ползунки под свой бизнес.", payT: "Как оплатите?", ways: [["kaspi", "Kaspi"], ["card", "Картой"], ["cash", "Наличными"]], payN: "Это демо, деньги не списываются. Подключаем ту оплату, которой вы уже пользуетесь.", payW: "Оплата", done: "Вы прошли весь путь. Теперь посчитайте на своих цифрах" },
+  kk: { sub: "Демо. Есімдер мен сандар ойдан алынған", cta: "Жобаны талқылау", h: "Бұл сіздің бизнесіңіз деп елестетіңіз", p: "Атауын жазыңыз. Содан кейін клиенттің жолынан өтіп, өзіңізде не болатынын көріңіз.", name: "Атауы", color: "Фирмалық түс", go: "Бастау", value: "Пайда", look: "Көру", talk: "Талқылау", cost: "Мұндай жүйе қанша тұрады", more: "Тағы көріңіз", result: "Айына қосымша түсім", hours: "Айына босайтын уақыт", h_: "сағ", want: "Талқылау:", fine: "Бұл жүгірткілердегі сандар бойынша шамамен есеп, уәде емес. Мұнда пайда емес, түсім көрсетілген. Нақты көріністі жұмысыңыз қалай жүретінін білгеннен кейін бірге есептейміз.", calc: "Бұл сізге қанша береді", hint: "Мұнда мысал сандар тұр. Жүгірткілерді өз бизнесіңізге қарай жылжытыңыз.", payT: "Қалай төлейсіз?", ways: [["kaspi", "Kaspi"], ["card", "Картамен"], ["cash", "Қолма-қол"]], payN: "Бұл демо, ақша алынбайды. Қазір қолданып жүрген төлеміңізді қосамыз.", payW: "Төлем", done: "Бүкіл жолдан өттіңіз. Енді өз сандарыңызбен есептеңіз" },
+  en: { sub: "Demo. Names and figures are made up", cta: "Discuss a project", h: "Imagine this is your business", p: "Type its name. Then walk the customer's path and watch what happens on your side.", name: "Name", color: "Brand colour", go: "Start", value: "Value", look: "Show me", talk: "Discuss", cost: "What a system like this costs", more: "See also", result: "Extra revenue per month", hours: "Time freed up per month", h_: "h", want: "Discuss it for", fine: "This is a rough estimate from the figures on the sliders, not a promise. It shows revenue, not profit. We work out the exact picture together once we know how you work.", calc: "What it would bring you", hint: "These are example figures. Move the sliders to match your business.", payT: "How will you pay?", ways: [["card", "Card"], ["apay", "Apple Pay"], ["cash", "Cash"]], payN: "This is a demo, no money is taken. We connect the payment service you already use.", payW: "Payment", done: "You have walked the whole path. Now try your own figures" },
 };
 var k = function (x) { return KIT[lang][x]; };
 var DEMOS = { restaurant: { ru: "Ресторан", kk: "Мейрамхана", en: "Restaurant" }, garage: { ru: "Запись", kk: "Жазылу", en: "Booking" }, botfactory: { ru: "Telegram", kk: "Telegram", en: "Telegram" } };
@@ -448,7 +459,7 @@ var calcVals = null;
 function calc(url) {
   var c = CONF.calc();
   if (!calcVals) calcVals = c.rows.map(function (r) { return r.v; });
-  $("#calc").innerHTML = '<div class="calc-in"><div><h2>' + k("calc") + '</h2><div class="rows">' + c.rows.map(function (r, i) {
+  $("#calc").innerHTML = '<div class="calc-in"><div><h2>' + k("calc") + '</h2><p class="hint">' + k("hint") + '</p><div class="rows">' + c.rows.map(function (r, i) {
     return '<div class="row"><label for="c' + i + '"><span>' + r.t + '</span><output class="num" id="o' + i + '"></output></label><input type="range" id="c' + i + '" data-c="' + i + '" min="' + r.min + '" max="' + r.max + '" step="' + r.step + '" value="' + calcVals[i] + '"></div>';
   }).join("") + '</div></div><div class="res"><p>' + (c.label || k("result")) + '</p><p class="big num" id="r0"></p><p>' + k("hours") + '</p><p class="mid num" id="r1"></p><a class="btn" id="wantbtn" href="' + url + '"></a><p class="cost"><b>' + k("cost") + '</b><span id="cost"></span></p><p class="fine">' + k("fine") + "</p></div></div>" +
     '<p class="more">' + k("more") + ":" + Object.keys(DEMOS).filter(function (d) { return d !== CONF.id; }).map(function (d) { return ' <a href="https://' + d + '.mirelli.eu/" data-go="' + d + '">' + DEMOS[d][lang] + "</a>"; }).join("") + "</p>";
@@ -487,7 +498,15 @@ ACT.bizname = function (v) { bizName = v; calcDraw(); };
 ACT.begin = function () { trk("demo_start", S.kind || ""); $("#intro").hidden = true; $("#intro").innerHTML = ""; if (CONF.begin) CONF.begin(); };
 var introWas = false;
 
-function run(name, v, el) { if (!ACT[name]) return; introWas = introOpen(); ACT[name](v, el); paint(); }
+// Payment step: a button with data-a="askpay" data-v="<action>" shows payBox(); the chosen way then runs that action.
+function payBox(m) {
+  return '<div class="payb up"><p><span>' + k("payT") + '</span><b class="num">' + money(m) + '</b></p><div class="ways">' + k("ways").filter(function (w) { return w[0] !== "cash" || !CONF.noCash; }).map(function (w) { return '<button data-a="payby" data-v="' + w[0] + '">' + w[1] + "</button>"; }).join("") + "</div><small>" + k("payN") + "</small></div>";
+}
+var wayName = function (w) { var f = k("ways").filter(function (x) { return x[0] === w; })[0]; return f ? f[1] : w; };
+ACT.askpay = function (v) { S.ask = v; };
+ACT.payby = function (v) { var a = S.ask; S.ask = null; S.way = v; if (a) ACT[a](); };
+
+function run(name, v, el) { if (!ACT[name]) return; if (name !== "payby") S.ask = null; introWas = introOpen(); ACT[name](v, el); paint(); }
 document.addEventListener("click", function (e) {
   var b = e.target.closest ? e.target.closest("[data-a]") : null;
   if (b && !b.disabled) run(b.dataset.a, b.dataset.v, b);
@@ -514,6 +533,12 @@ function start() {
 
 var L = {
 ru: {
+  inboxL: "Заявки", reqs: [["Айгерим", "с сайта", "Курс подойдёт, если я только начинаю?", 12], ["Олжас", "из Telegram", "Можно оплатить со счёта компании?", 38], ["Марина", "с сайта", "Сколько времени открыты уроки?", 54]], ans: "Ответить", ansd: "Ответили", nReq: "Готовый ответ ушёл клиенту", allreq: "Все заявки", fromT: "из Telegram", all: "Сразу всё", half: "Половину сейчас", okHalf: "Первая половина оплачена, все уроки открыты. О второй половине напомним заранее.",
+  kinds: ["Магазин и клуб", "Школа и курсы"], nameL: "Ваша школа", capClientL: "Telegram вашего ученика", t1L: "Пройдите урок и оплатите курс", t2L: "Откройте список учеников", t3L: "Отправьте рассылку ученикам",
+  hiL: function (n) { return "Здравствуйте! Это " + n + ".\nПервый урок бесплатный. Оплата, весь курс и сертификат тоже здесь, внутри Telegram."; }, cSubL: "Пример курса: 4 урока, первый бесплатно. У вас будут свои предметы.",
+  segsL: ["Всем ученикам и подписчикам", "Кто оплатил курс", "Кто ещё не оплатил"], tplL: "Открыт новый урок. Продолжим сегодня?", quickL: ["Здравствуйте! Да, запись открыта.", "Урок можно пройти в любое время.", "Сейчас уточню и вернусь к вам."],
+  perksL: [["Живая встреча раз в неделю", "Ссылка приходит сюда сама"], ["Закрытый канал с разборами", "Доступ открывается сразу после оплаты"], ["Скидка 10% на новые курсы", "Применяется сама"]], chnPL: "Новая запись: разбор домашних заданий",
+  studs: "Ученики", lesN: function (n) { return "Пройдено уроков: " + n + " из 4"; }, sPaid: "Оплачен", sOwes: "Остаток", sFree: "Не оплачен", quiet: "9 дней не заходит", rem: "Напомнить", remd: "Напомнили", nRem: "Напоминание ушло ученику в Telegram",
   title: "BotFactory, магазин, обучение и клуб в Telegram", name: "Ваш бренд", capClient: "Telegram вашего клиента", capDesk: "Ваш кабинет", tabClient: "Telegram", tabDesk: "Кабинет", it: "Представьте, что это ваш Telegram",
   t1: "Купите что-нибудь в Telegram", t2: "Обновите статус покупки", t3: "Отправьте рассылку клиентам", t4: "Напишите в чат и ответьте",
   bot: "бот", hi: function (n) { return "Здравствуйте! Это " + n + ".\nЗдесь можно купить кофе, пройти курс и вступить в клуб. Всё внутри Telegram."; },
@@ -533,6 +558,12 @@ ru: {
   c1: "Подписчиков", c2: "Покупают в месяц", c3: "Средний чек", c4: "Сообщений в день", c5: "Минут на один ответ", c6: "На сколько из них ответит бот", min: "мин", res: "Продажи через Telegram при этих цифрах, в месяц"
 },
 kk: {
+  inboxL: "Өтінімдер", reqs: [["Айгерім", "сайттан", "Енді ғана бастап жүрсем, курс сай келе ме?", 12], ["Олжас", "Telegram-нан", "Компания шотынан төлеуге бола ма?", 38], ["Марина", "сайттан", "Сабақтар қанша уақыт ашық тұрады?", 54]], ans: "Жауап беру", ansd: "Жауап берілді", nReq: "Дайын жауап клиентке жіберілді", allreq: "Барлық өтінім", fromT: "Telegram-нан", all: "Бірден бәрін", half: "Қазір жартысын", okHalf: "Бірінші жартысы төленді, барлық сабақ ашық. Екінші жартысын алдын ала еске саламыз.",
+  kinds: ["Дүкен және клуб", "Мектеп және курстар"], nameL: "Сіздің мектеп", capClientL: "Оқушыңыздың Telegram-ы", t1L: "Сабақтан өтіп, курсты төлеңіз", t2L: "Оқушылар тізімін ашыңыз", t3L: "Оқушыларға хабарлама таратыңыз",
+  hiL: function (n) { return "Сәлеметсіз бе! Бұл " + n + ".\nАлғашқы сабақ тегін. Төлем, бүкіл курс және сертификат та осында, Telegram ішінде."; }, cSubL: "Курс мысалы: 4 сабақ, біріншісі тегін. Сізде өз пәндеріңіз болады.",
+  segsL: ["Барлық оқушы мен жазылушыға", "Курсты төлегендерге", "Әлі төлемегендерге"], tplL: "Жаңа сабақ ашылды. Бүгін жалғастырамыз ба?", quickL: ["Сәлеметсіз бе! Иә, жазылу ашық.", "Сабақты кез келген уақытта өтуге болады.", "Қазір нақтылап, жауап беремін."],
+  perksL: [["Аптасына бір рет тікелей кездесу", "Сілтемесі осында өзі келеді"], ["Талдаулары бар жабық арна", "Төлемнен кейін бірден ашылады"], ["Жаңа курстарға 10% жеңілдік", "Өзі қолданылады"]], chnPL: "Жаңа жазба: үй тапсырмаларын талдау",
+  studs: "Оқушылар", lesN: function (n) { return "Өтілген сабақ: " + n + " / 4"; }, sPaid: "Төленген", sOwes: "Қалдығы", sFree: "Төленбеген", quiet: "9 күн кірген жоқ", rem: "Еске салу", remd: "Еске салынды", nRem: "Еске салу оқушыға Telegram-да жіберілді",
   title: "BotFactory, Telegram ішіндегі дүкен, оқу және клуб", name: "Сіздің бренд", capClient: "Клиентіңіздің Telegram-ы", capDesk: "Сіздің кабинет", tabClient: "Telegram", tabDesk: "Кабинет", it: "Бұл сіздің Telegram деп елестетіңіз",
   t1: "Telegram ішінен бірдеңе сатып алыңыз", t2: "Сатып алу күйін жаңартыңыз", t3: "Клиенттерге хабарлама таратыңыз", t4: "Чатқа жазып, жауап беріңіз",
   bot: "бот", hi: function (n) { return "Сәлеметсіз бе! Бұл " + n + ".\nМұнда кофе сатып алып, курстан өтіп, клубқа кіруге болады. Барлығы Telegram ішінде."; },
@@ -552,6 +583,12 @@ kk: {
   c1: "Жазылушылар", c2: "Айына сатып алады", c3: "Орташа чек", c4: "Күніне хабарлама", c5: "Бір жауапқа минут", c6: "Олардың қаншасына бот жауап береді", min: "мин", res: "Осы сандармен Telegram арқылы айлық сатылым"
 },
 en: {
+  inboxL: "Requests", reqs: [["Aigerim", "from the site", "Is the course right for a beginner?", 12], ["Olzhas", "from Telegram", "Can my company pay by invoice?", 38], ["Marina", "from the site", "How long do the lessons stay open?", 54]], ans: "Reply", ansd: "Replied", nReq: "The ready answer went to the client", allreq: "All requests", fromT: "from Telegram", all: "All at once", half: "Half now", okHalf: "The first half is paid and all lessons are open. We will remind you about the second half in advance.",
+  kinds: ["Shop and club", "School and courses"], nameL: "Your school", capClientL: "Your student's Telegram", t1L: "Take a lesson and pay for the course", t2L: "Open the list of students", t3L: "Send a broadcast to students",
+  hiL: function (n) { return "Hello! This is " + n + ".\nThe first lesson is free. Payment, the full course and the certificate are here too, inside Telegram."; }, cSubL: "An example course: 4 lessons, the first is free. Yours will have your own subjects.",
+  segsL: ["All students and subscribers", "Those who paid for the course", "Those who haven't paid yet"], tplL: "A new lesson is open. Shall we continue today?", quickL: ["Hello! Yes, enrolment is open.", "You can take the lesson at any time.", "Let me check and get back to you."],
+  perksL: [["A live meeting once a week", "The link arrives here by itself"], ["Private channel with reviews", "Access opens right after payment"], ["10% off new courses", "Applied automatically"]], chnPL: "New post: homework review",
+  studs: "Students", lesN: function (n) { return "Lessons completed: " + n + " of 4"; }, sPaid: "Paid", sOwes: "Still to pay", sFree: "Not paid", quiet: "Not seen for 9 days", rem: "Remind", remd: "Reminded", nRem: "The reminder went to the student in Telegram",
   title: "BotFactory, a shop, a course and a club in Telegram", name: "Your brand", capClient: "Your client's Telegram", capDesk: "Your workspace", tabClient: "Telegram", tabDesk: "Workspace", it: "Imagine this is your Telegram",
   t1: "Buy something in Telegram", t2: "Update the order status", t3: "Send a broadcast", t4: "Write in the chat and reply",
   bot: "bot", hi: function (n) { return "Hello! This is " + n + ".\nBuy coffee, take the course or join the club here. All inside Telegram."; },
@@ -573,34 +610,48 @@ en: {
 
 var G = [["beans1", 5500], ["beans2", 5000], ["dripper", 14500], ["cup", 7500]];
 var COURSE = 15000, CLUB = 4500;
-var P = { ru: ["Асем", "Кирилл", "Жанель", "Тимур"], kk: ["Әсем", "Кирилл", "Жанель", "Тимур"], en: ["Assem", "Kirill", "Zhanel", "Timur"] };
-var S = {
+var P = { ru: ["Асем", "Кирилл", "Жанель", "Тимур", "Дархан"], kk: ["Әсем", "Кирилл", "Жанель", "Тимур", "Дархан"], en: ["Assem", "Kirill", "Zhanel", "Timur", "Darkhan"] };
+// `kind`: a shop with a club, or a school (its own texts end with L, and it has a list of students instead of a shop)
+var SECS = { shop: ["shop", "learn", "club"], learn: ["learn", "club"] };
+var fresh = function (kind) { var x = {
+  kind: kind, rem: {}, req: {}, talk: false, half: false, ask: null,
   app: false, sec: "shop", cart: {}, paidC: false, les: null, ok: [], wrong: null, clubOn: false, seq: 1041, slide: false,
   chat: [{ k: "hi" }], inb: [], tab: "sales",
   sum: { shop: 96500, learn: 105000, club: 31500 }, cnt: 27,
   ev: [{ who: 0, kind: "shop", good: 0, m: 5500, ago: 6 }, { who: 1, kind: "club", m: CLUB, ago: 11 }, { who: 2, kind: "learn", m: COURSE, ago: 24 }, { who: 3, kind: "shop", good: 2, m: 14500, ago: 31 }],
   seg: 0, link: "shop", sent: [{ old: true, d: 1248, o: 861, b: 34 }], unread: 0, fromCast: null
-};
+}; if (kind === "learn") {
+  x.sec = x.link = "learn"; x.unread = 3; x.sum = { shop: 0, learn: 165000, club: 31500 }; x.cnt = 18;
+  x.ev = [{ who: 0, kind: "learn", m: COURSE, ago: 6 }, { who: 1, kind: "club", m: CLUB, ago: 11 }, { who: 4, kind: "learn", m: COURSE, ago: 24 }, { who: 2, kind: "learn", m: COURSE / 2, ago: 31 }];
+} return x; };
+var S = fresh(Q.get("kind") === "learn" ? "learn" : "shop");
+var STUD = [[0, 1, 0], [4, 1, 0], [2, 1, COURSE / 2], [3, 2, 0, true], [1, 4, 0]]; // who, lessons done, still to pay, gone quiet
+var base = t;
+t = function (x) { return S.kind === "learn" && L[lang][x + "L"] !== undefined ? L[lang][x + "L"] : base(x); };
 var SEG = [1284, 412, 872];
 
 CONF = {
-  id: "botfactory", brand: 4, name: function () { return t("name"); }, title: function () { return t("title"); }, introTitle: function () { return t("it"); },
+  id: "botfactory", brand: 4, noCash: true, name: function () { return t("name"); }, title: function () { return t("title"); }, introTitle: function () { return t("it"); },
+  kinds: function () { return [["shop", t("kinds")[0]], ["learn", t("kinds")[1]]]; },
+  extra: function () { return L.ru.kinds[S.kind === "learn" ? 1 : 0]; },
+  setKind: function (v) { S = fresh(v); INP.txt = undefined; doneTasks = {}; },
   tasks: function () { return [t("t1"), t("t2"), t("t3"), t("t4")]; },
   calc: function () {
     return { label: t("res"), rows: [
-      { t: t("c1"), min: 100, max: 20000, step: 100, v: 1500, f: group }, { t: t("c2"), min: 0, max: 15, step: .5, v: 3, f: function (v) { return String(v).replace(".", lang === "en" ? "." : ",") + "%"; } }, { t: t("c3"), min: 1000, max: 100000, step: 1000, v: 12000, f: money },
-      { t: t("c4"), min: 0, max: 200, step: 5, v: 30, f: group }, { t: t("c5"), min: 0, max: 10, step: 1, v: 3, f: function (v) { return v + " " + t("min"); } },
+      { t: t("c1"), min: 100, max: 20000, step: 100, v: 500, f: group }, { t: t("c2"), min: 0, max: 15, step: .5, v: 3, f: function (v) { return String(v).replace(".", lang === "en" ? "." : ",") + "%"; } }, { t: t("c3"), min: 1000, max: 100000, step: 1000, v: 10000, f: money },
+      { t: t("c4"), min: 0, max: 200, step: 5, v: 20, f: group }, { t: t("c5"), min: 0, max: 10, step: 1, v: 3, f: function (v) { return v + " " + t("min"); } },
       { t: t("c6"), min: 0, max: 90, step: 5, v: 50, f: function (v) { return v + "%"; } }],
       sum: function (v) { return [v[0] * v[1] / 100 * v[2], v[3] * 30 * v[4] / 60 * v[5] / 100]; } };
   }
 };
 
+var courseNow = function () { return S.half ? COURSE / 2 : COURSE; };
 var cartSum = function () { var s = Object.keys(S.cart).reduce(function (a, i) { return a + G[i][1] * S.cart[i]; }, 0); return S.clubOn ? Math.round(s * .9 / 50) * 50 : s; };
 var img = function (n) { return '<img src="img/' + n + '.jpg" alt="">'; };
 
 function msg(m, own) {
   var x = "", im = "", kb = "";
-  if (m.k === "hi") { im = "lesson1"; x = t("hi")(biz()); kb = [["shop", "oshop"], ["learn", "olearn"], ["club", "oclub"]].map(function (b) { return '<button class="kb" data-a="open" data-v="' + b[0] + '">' + t(b[1]) + "</button>"; }).join(""); }
+  if (m.k === "hi") { im = "lesson1"; x = t("hi")(biz()); kb = SECS[S.kind].map(function (b) { return '<button class="kb" data-a="open" data-v="' + b + '">' + t("o" + b) + "</button>"; }).join(""); }
   else if (m.k === "ok") x = m.f();
   else x = m.x;
   if (m.link) kb = '<button class="kb" data-a="fromcast" data-v="' + m.link + '">' + t("open") + ": " + t(m.link).toLowerCase() + "</button>";
@@ -615,28 +666,28 @@ function mini() {
   var body = "", main = "", n = Object.keys(S.cart).length;
   if (S.sec === "shop") {
     body = '<div class="goods">' + G.map(function (g, i) { return '<article><div class="im">' + img(g[0]) + "</div><h4>" + t("goods")[i] + '</h4><div class="r"><span class="num">' + money(g[1]) + '</span><button class="add num" data-a="buy" data-v="' + i + '" aria-label="' + t("add") + ": " + t("goods")[i] + '">' + (S.cart[i] || ic("plus")) + "</button></div></article>"; }).join("") + "</div>";
-    if (n) main = '<button class="btn w" data-a="payshop">' + t("pay") + " " + money(cartSum()) + "</button>";
+    if (n) main = '<button class="btn w" data-a="askpay" data-v="payshop">' + t("pay") + " " + money(cartSum()) + "</button>";
   } else if (S.sec === "learn") {
     if (S.les !== null) {
       var q = t("qz")[S.les], ok = S.ok.indexOf(S.les) >= 0;
       body = '<div class="cover">' + img(S.les % 2 ? "lesson2" : "lesson1") + "</div><h2>" + t("ls")[S.les] + '</h2><p class="txt">' + t("lt")[S.les] + '</p><div class="qz"><p>' + q[0] + "</p>" + q[1].map(function (a, i) { return '<button data-a="ans" data-v="' + i + '" class="' + (ok && i === q[2] ? "yes" : S.wrong === i ? "no" : "") + '">' + a + "</button>"; }).join("") + (S.wrong !== null && !ok ? '<p style="margin:12px 0 0;font-weight:400">' + t("wrong") + "</p>" : "") + "</div>";
-      if (ok) main = S.les < 3 && !S.paidC ? '<button class="btn w" data-a="payc">' + t("buyc") + ", " + money(COURSE) + "</button>" : '<button class="btn w" data-a="nextl">' + (S.les < 3 ? t("nextl") : t("cert")) + "</button>";
+      if (ok) main = S.les < 3 && !S.paidC ? '<button class="btn w" data-a="askpay" data-v="payc">' + t("buyc") + ", " + money(COURSE) + "</button>" : '<button class="btn w" data-a="nextl">' + (S.les < 3 ? t("nextl") : t("cert")) + "</button>";
     } else {
       body = (S.ok.length === 4 ? '<div class="cert up"><p>' + esc(biz()) + "</p><h2>" + t("cert") + "</h2><p>" + t("course") + ". " + t("certP") + "</p></div>" : '<div class="cover">' + img("lesson1") + "</div><h2>" + t("course") + '</h2><p class="sub">' + t("cSub") + "</p>") +
         t("ls").map(function (l, i) { var ok = S.ok.indexOf(i) >= 0, op = !i || S.paidC; return '<button class="les' + (ok ? " ok" : "") + '" data-a="les" data-v="' + i + '"' + (op ? "" : " disabled") + "><b>" + (ok ? ic("check") : i + 1) + "</b><span>" + l + "<small>" + (ok ? t("pass") : !op ? t("lock") : S.paidC ? t("go") : t("free")) + "</small></span>" + (op ? "" : ic("lock-simple")) + "</button>"; }).join("");
-      if (!S.paidC) main = '<button class="btn w" data-a="payc">' + t("buyc") + ", " + money(COURSE) + "</button>";
+      if (!S.paidC) main = '<button class="btn w" data-a="askpay" data-v="payc">' + t("buyc") + ", " + money(COURSE) + "</button>";
     }
   } else if (S.clubOn) {
     body = '<div class="pass up"><div><p>' + esc(biz()) + '</p></div><p class="n num">№ 413</p><p>' + t("member") + '</p></div><div class="perk"><b style="font-weight:600">' + t("chn") + "</b><small>" + t("chnP") + '</small></div><div class="perk">' + t("nextp") + '<small class="num">' + money(CLUB) + '</small></div><button class="btn line w" style="margin-top:12px" data-a="leave">' + t("leave") + "</button>";
   } else {
     body = '<div class="cover">' + img("dripper") + "</div><h2>" + t("clubT") + '</h2><p class="sub">' + t("clubP") + "</p>" + t("perks").map(function (p) { return '<div class="perk"><b style="font-weight:600">' + p[0] + "</b><small>" + p[1] + "</small></div>"; }).join("");
-    main = '<button class="btn w" data-a="payclub">' + t("join") + " " + money(CLUB) + " " + t("mo") + "</button>";
+    main = '<button class="btn w" data-a="askpay" data-v="payclub">' + t("join") + " " + money(CLUB) + " " + t("mo") + "</button>";
   }
-  return '<div class="sheet' + (S.slide ? " go" : "") + '"><div class="sh-h"><button data-a="aback" aria-label="' + t(S.les !== null && S.sec === "learn" ? "back" : "close") + '">' + ic(S.les !== null && S.sec === "learn" ? "arrow-left" : "x") + "</button><h3>" + esc(biz()) + '</h3><span style="width:44px"></span></div><div class="nav3" role="tablist">' + ["shop", "learn", "club"].map(function (s) { return '<button role="tab" data-a="sec" data-v="' + s + '" aria-selected="' + (S.sec === s) + '">' + t(s) + "</button>"; }).join("") + '</div><div class="scroll" data-keep="app-' + S.sec + S.les + '"><div class="ap">' + body + "</div></div>" + (main ? '<div class="mainb">' + main + "</div>" : "") + "</div>";
+  return '<div class="sheet' + (S.slide ? " go" : "") + '"><div class="sh-h"><button data-a="aback" aria-label="' + t(S.les !== null && S.sec === "learn" ? "back" : "close") + '">' + ic(S.les !== null && S.sec === "learn" ? "arrow-left" : "x") + "</button><h3>" + esc(biz()) + '</h3><span style="width:44px"></span></div><div class="nav3" role="tablist" style="grid-template-columns:repeat(' + SECS[S.kind].length + ',1fr)">' + SECS[S.kind].map(function (s) { return '<button role="tab" data-a="sec" data-v="' + s + '" aria-selected="' + (S.sec === s) + '">' + t(s) + "</button>"; }).join("") + '</div><div class="scroll" data-keep="app-' + S.sec + S.les + '"><div class="ap">' + body + "</div></div>" + (main ? '<div class="mainb">' + (S.ask ? (S.ask === "payc" && S.kind === "learn" ? '<div class="part">' + [["", "all"], ["1", "half"]].map(function (x) { return '<button data-a="half" data-v="' + x[0] + '" aria-pressed="' + (S.half === !!x[0]) + '">' + t(x[1]) + "</button>"; }).join("") + "</div>" : "") + payBox({ payshop: cartSum(), payc: courseNow(), payclub: CLUB }[S.ask]) : main) + "</div>" : "") + "</div>";
 }
 
 VIEWS.desk = function () {
-  return '<div class="desk-top"><h3>' + esc(biz()) + '</h3><div class="tabs" role="tablist">' + [["sales", t("sales")], ["cast", t("cast")], ["inbox", t("inbox")]].map(function (x) { return '<button role="tab" data-a="tab" data-v="' + x[0] + '" aria-selected="' + (S.tab === x[0]) + '">' + x[1] + (x[0] === "inbox" && S.unread && S.tab !== "inbox" ? "<i>" + S.unread + "</i>" : "") + "</button>"; }).join("") + "</div></div>" + ({ sales: sales, cast: cast, inbox: inbox })[S.tab]();
+  return '<div class="desk-top"><h3>' + esc(biz()) + '</h3><div class="tabs" role="tablist">' + [["sales", t("sales")]].concat(S.kind === "learn" ? [["studs", t("studs")]] : [], [["cast", t("cast")], ["inbox", t("inbox")]]).map(function (x) { return '<button role="tab" data-a="tab" data-v="' + x[0] + '" aria-selected="' + (S.tab === x[0]) + '">' + x[1] + (x[0] === "inbox" && S.unread && S.tab !== "inbox" ? "<i>" + S.unread + "</i>" : "") + "</button>"; }).join("") + "</div></div>" + ({ sales: sales, studs: studs, cast: cast, inbox: inbox })[S.tab]();
 };
 function evText(e) {
   if (e.kind === "learn") return t("course");
@@ -645,19 +696,37 @@ function evText(e) {
   return t("goods")[e.good];
 }
 function sales() {
-  return '<div class="scroll" data-keep="sales"><div class="ow"><p class="cap2">' + t("today") + '</p><p class="huge num">' + money(S.sum.shop + S.sum.learn + S.sum.club) + '</p><p class="cap2 num">' + t("buyers")(S.cnt) + '</p><div class="srcs">' + ["shop", "learn", "club"].map(function (x) { return "<div><p>" + t(x) + '</p><b class="num">' + money(S.sum[x]) + "</b></div>"; }).join("") + "</div><h4>" + t("feed") + "</h4>" +
+  return '<div class="scroll" data-keep="sales"><div class="ow"><p class="cap2">' + t("today") + '</p><p class="huge num">' + money(S.sum.shop + S.sum.learn + S.sum.club) + '</p><p class="cap2 num">' + t("buyers")(S.cnt) + '</p><div class="srcs">' + SECS[S.kind].map(function (x) { return "<div><p>" + t(x) + '</p><b class="num">' + money(S.sum[x]) + "</b></div>"; }).join("") + "</div><h4>" + t("feed") + "</h4>" +
     S.ev.map(function (e, i) {
       var st = e.kind === "shop" ? t("sts")[e.st] + (e.st ? "" : " " + e.n) : t("access");
       return '<div class="ev' + (e.me ? " me" : "") + '"><p>' + (e.me ? t("you") : P[lang][e.who]) + ": " + evText(e) + "<small>" + (e.me ? st + ", " + t("now") : e.ago + " " + t("ago")) + '</small></p><b class="num">' + money(e.m) + "</b>" + (e.me && e.kind === "shop" && e.st < 3 ? '<button class="btn sm" data-a="step" data-v="' + e.n + '">' + t("b" + e.st) + "</button>" : "") + "</div>";
     }).join("") + "</div></div>";
 }
+function studs() {
+  var row = function (name, n, owes, note, act, me) {
+    return '<div class="ev' + (me ? " me" : "") + '"><p>' + name + "<small>" + t("lesN")(n) + (note ? ". " + note : "") + '</small></p><b class="num">' + owes + "</b>" + act + "</div>";
+  };
+  return '<div class="scroll" data-keep="studs"><div class="ow">' + row(t("you"), S.ok.length, S.paidC ? (S.half ? t("sOwes") + " " + money(COURSE / 2) : t("sPaid")) : t("sFree"), "", "", true) + STUD.map(function (s, i) {
+    var due = s[2] || s[3];
+    return row(P[lang][s[0]], s[1], s[2] ? t("sOwes") + " " + money(s[2]) : t("sPaid"), s[3] ? t("quiet") : "", due ? '<button class="btn sm" data-a="remind" data-v="' + i + '"' + (S.rem[i] ? " disabled" : "") + ">" + t(S.rem[i] ? "remd" : "rem") + "</button>" : "");
+  }).join("") + "</div></div>";
+}
 function cast() {
-  return '<div class="scroll" data-keep="cast"><div class="bc"><section><p class="lab">' + t("whom") + '</p><div class="seg">' + t("segs").map(function (s, i) { return '<button data-a="seg" data-v="' + i + '" aria-pressed="' + (S.seg === i) + '"><span>' + s + '</span><span class="num">' + group(SEG[i]) + "</span></button>"; }).join("") + '</div><label class="lab" for="tx">' + t("msg") + '</label><textarea class="in" id="tx" data-i="txt" data-v="txt" maxlength="240">' + t("tpl") + '</textarea><p class="lab" style="margin-top:20px">' + t("btn") + '</p><div class="lk">' + ["shop", "learn", "club"].map(function (x) { return '<button data-a="link" data-v="' + x + '" aria-pressed="' + (S.link === x) + '">' + t(x) + "</button>"; }).join("") + '</div><button class="btn w" data-a="sendcast">' + t("sendN")(SEG[S.seg]) + "</button></section><section><h4 style=\"font-size:16px;font-weight:600;padding-bottom:8px\">" + t("past") + "</h4>" +
+  return '<div class="scroll" data-keep="cast"><div class="bc"><section><p class="lab">' + t("whom") + '</p><div class="seg">' + t("segs").map(function (s, i) { return '<button data-a="seg" data-v="' + i + '" aria-pressed="' + (S.seg === i) + '"><span>' + s + '</span><span class="num">' + group(SEG[i]) + "</span></button>"; }).join("") + '</div><label class="lab" for="tx">' + t("msg") + '</label><textarea class="in" id="tx" data-i="txt" data-v="txt" maxlength="240">' + t("tpl") + '</textarea><p class="lab" style="margin-top:20px">' + t("btn") + '</p><div class="lk">' + SECS[S.kind].map(function (x) { return '<button data-a="link" data-v="' + x + '" aria-pressed="' + (S.link === x) + '">' + t(x) + "</button>"; }).join("") + '</div><button class="btn w" data-a="sendcast">' + t("sendN")(SEG[S.seg]) + "</button></section><section><h4 style=\"font-size:16px;font-weight:600;padding-bottom:8px\">" + t("past") + "</h4>" +
     S.sent.map(function (x) { return '<div class="sent"><p>' + esc(x.old ? t("old") : x.x) + '</p><dl class="num"><div><dt>' + t("deliv") + "</dt><dd>" + group(x.d) + "</dd></div><div><dt>" + t("opened") + "</dt><dd>" + group(x.o) + "</dd></div><div><dt>" + t("bought") + "</dt><dd>" + group(x.b) + "</dd></div></dl></div>"; }).join("") + "</section></div></div>";
 }
+function reqs() {
+  var last = S.inb.filter(function (m) { return !m.out; }).pop(), row = function (name, x, note, btn, me) {
+    return '<div class="ev' + (me ? " me" : "") + '"><p>' + name + ": " + esc(x) + "<small>" + note + "</small></p><b></b>" + btn + "</div>";
+  };
+  return '<div class="scroll" data-keep="reqs"><div class="ow">' + (last ? row(t("you"), last.x, t("fromT") + ", " + t("now"), '<button class="btn sm" data-a="talk" data-v="1">' + t("ans") + "</button>", true) : "") + t("reqs").map(function (q, i) {
+    return row(q[0], q[2], q[1] + ", " + q[3] + " " + t("ago"), '<button class="btn sm" data-a="req" data-v="' + i + '"' + (S.req[i] ? " disabled" : "") + ">" + t(S.req[i] ? "ansd" : "ans") + "</button>");
+  }).join("") + "</div></div>";
+}
 function inbox() {
+  if (S.kind === "learn" && !(S.talk && S.inb.length)) return reqs();
   if (!S.inb.length) return '<p class="empty">' + (innerWidth < 1000 ? t("noMsgM") : t("noMsg")) + "</p>";
-  return '<div class="inb"><div class="scroll chat" data-end="1">' + S.inb.map(function (m) { return msg(m, m.out); }).join("") + '</div><div class="qk">' + t("quick").map(function (q, i) { return '<button data-a="quick" data-v="' + i + '">' + q + "</button>"; }).join("") + '</div><div class="say"><input class="in" data-i="an" data-v="an" data-enter="reply" placeholder="' + t("write") + '" aria-label="' + t("write") + '" maxlength="160" autocomplete="off"><button class="snd" data-a="reply" aria-label="' + t("send") + '">' + ic("paper-plane-right") + "</button></div></div>";
+  return '<div class="inb">' + (S.kind === "learn" ? '<button class="allr" data-a="talk" data-v="">' + ic("arrow-left") + t("allreq") + "</button>" : "") + '<div class="scroll chat" data-end="1">' + S.inb.map(function (m) { return msg(m, m.out); }).join("") + '</div><div class="qk">' + t("quick").map(function (q, i) { return '<button data-a="quick" data-v="' + i + '">' + q + "</button>"; }).join("") + '</div><div class="say"><input class="in" data-i="an" data-v="an" data-enter="reply" placeholder="' + t("write") + '" aria-label="' + t("write") + '" maxlength="160" autocomplete="off"><button class="snd" data-a="reply" aria-label="' + t("send") + '">' + ic("paper-plane-right") + "</button></div></div>";
 }
 
 function bot(f) { S.chat.push({ k: "ok", f: f }); }
@@ -666,7 +735,7 @@ function sale(kind, m, extra) {
   Object.keys(extra || {}).forEach(function (x) { e[x] = extra[x]; });
   S.ev.unshift(e); S.sum[kind] += m; S.cnt++; S.tab = "sales";
   if (S.fromCast) { S.fromCast.b++; S.fromCast = null; }
-  done(0); if (kind !== "shop") done(1);
+  done(0); if (kind !== "shop" && S.kind !== "learn") done(1);
   tell(t("nBuy"), "desk", "sales");
 }
 ACT.open = function (v) { S.app = true; S.slide = true; if (v) S.sec = v; S.les = null; setTimeout(function () { S.slide = false; cache.client = (cache.client || "").replace('class="sheet go"', 'class="sheet"'); }, 450); };
@@ -675,14 +744,18 @@ ACT.aback = function () { if (S.sec === "learn" && S.les !== null) { S.les = nul
 ACT.sec = function (v) { S.sec = v; S.les = null; S.wrong = null; };
 ACT.buy = function (v) { S.cart[v] = Math.min(9, (S.cart[v] || 0) + 1); };
 ACT.payshop = function () { var n = ++S.seq, s = cartSum(), it = S.cart; S.cart = {}; S.app = false; bot(function () { return t("okShop")(n, money(s)); }); sale("shop", s, { n: n, it: it }); };
-ACT.payc = function () { if (S.paidC) return; S.paidC = true; S.wrong = null; S.les = S.les !== null && S.ok.indexOf(S.les) >= 0 ? S.les + 1 : S.les; bot(function () { return t("okLearn"); }); sale("learn", COURSE); };
+ACT.payc = function () { if (S.paidC) return; S.paidC = true; S.wrong = null; S.les = S.les !== null && S.ok.indexOf(S.les) >= 0 ? S.les + 1 : S.les; var h = S.half; bot(function () { return t(h ? "okHalf" : "okLearn"); }); sale("learn", courseNow()); };
+ACT.half = function (v) { S.half = !!v; S.ask = "payc"; };
 ACT.payclub = function () { S.clubOn = true; bot(function () { return t("okClub"); }); sale("club", CLUB); };
 ACT.leave = function () { S.clubOn = false; };
 ACT.les = function (v) { S.les = +v; S.wrong = null; };
 ACT.ans = function (v) { if (S.ok.indexOf(S.les) >= 0) return; if (+v === t("qz")[S.les][2]) { S.ok.push(S.les); S.wrong = null; } else S.wrong = +v; };
 ACT.nextl = function () { S.wrong = null; S.les = S.les < 3 ? S.les + 1 : null; };
 ACT.step = function (v) { var e = S.ev.filter(function (x) { return x.n === +v; })[0]; e.st++; var st = e.st; bot(function () { return t("stat")[st](e.n); }); done(1); tell(t("nStat"), "client"); };
-ACT.tab = function (v) { S.tab = v; if (v === "inbox") S.unread = 0; };
+ACT.talk = function (v) { S.talk = !!v; };
+ACT.req = function (v) { S.req[v] = 1; tell(t("nReq")); };
+ACT.tab = function (v) { S.tab = v; S.talk = false; if (v === "inbox") S.unread = 0; if (v === "studs") done(1); };
+ACT.remind = function (v) { S.rem[v] = 1; tell(t("nRem")); };
 ACT.seg = function (v) { S.seg = +v; };
 ACT.link = function (v) { S.link = v; };
 ACT.sendcast = function () {

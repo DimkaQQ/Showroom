@@ -31,7 +31,7 @@ export const sk: Translations = {
     subtitle:
       "Sú to funkčné systémy na vzorových dátach, nie obrázky. Otvorte jeden a prekliknite ho, aby ste videli, ako by mohol vyzerať systém pre váš biznis. Každý z nich vznikol pre skutočného klienta.",
     explore: "Otvoriť ukážku",
-    caseStudy: "Prečítať prípadovú štúdiu",
+    caseStudy: "Viac informácií",
     tryOff: "Vyskúšať ukážku",
     tryOn: "Späť na posúvanie",
     projects: [
@@ -235,7 +235,7 @@ export const sk: Translations = {
       {
         title: "Vaše práva",
         body: [
-          "Môžete požiadať o prístup k údajom, ktoré o vás uchovávame, o ich opravu alebo vymazanie a podať sťažnosť dozornému orgánu na ochranu údajov vo vašej krajine. Napíšte nám na vyššie uvedenú adresu.",
+          "Môžete požiadať o prístup k údajom, ktoré o vás uchovávame, o ich opravu alebo vymazanie a podať sťažnosť dozornému orgánu na ochranu údajov vo vašej krajine. Napíšte nám na vyššie uvedenú e-mailovú adresu.",
         ],
       },
     ],

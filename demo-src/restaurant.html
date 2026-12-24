@@ -213,8 +213,8 @@ CONF = {
   calc: function () {
     var pc = function (v) { return v + "%"; };
     return { rows: [
-      { t: t("c1"), min: 20, max: 400, step: 10, v: 80, f: group }, { t: t("c2"), min: 2000, max: 30000, step: 500, v: 7000, f: money },
-      { t: t("c3"), min: 0, max: 20, step: 1, v: 3, f: pc }, { t: t("c4"), min: 0, max: 20, step: 1, v: 4, f: pc }, { t: t("c5"), min: 0, max: 10, step: 1, v: 3, f: function (v) { return v + " " + t("min"); } }],
+      { t: t("c1"), min: 20, max: 400, step: 10, v: 40, f: group }, { t: t("c2"), min: 2000, max: 30000, step: 500, v: 5000, f: money },
+      { t: t("c3"), min: 0, max: 20, step: 1, v: 2, f: pc }, { t: t("c4"), min: 0, max: 20, step: 1, v: 3, f: pc }, { t: t("c5"), min: 0, max: 10, step: 1, v: 2, f: function (v) { return v + " " + t("min"); } }],
       sum: function (v) { return [v[0] * v[1] * 30 * (v[2] + v[3]) / 100, v[0] * 30 * v[4] / 60]; } };
   }
 };
@@ -239,7 +239,7 @@ VIEWS.client = function () {
     h += '<div class="sheet"><div class="s-head"><button data-a="menu" aria-label="' + t("back") + '">' + ic("arrow-left") + "</button><h3>" + t("cart") + '</h3></div><div class="scroll" data-keep="cart"><div class="s-body">' +
       Object.keys(S.cart).map(function (id) { var m = dish(id); return '<div class="line"><span>' + esc(nm(m)) + '<small class="num">' + money(m.price * S.cart[id]) + "</small></span>" + qtyBox(id, S.cart[id]) + "</div>"; }).join("") +
       (pairs.length ? '<div class="pair"><p>' + t("often") + "</p>" + pairs.map(function (id) { var m = dish(id); return '<div class="line"><div class="im">' + pic(m) + "</div><span>" + nm(m) + '<small class="num">' + money(m.price) + '</small></span><button class="add" data-a="ups" data-v="' + id + '" aria-label="' + t("add") + ": " + nm(m) + '">' + ic("plus") + "</button></div>"; }).join("") + "</div>" : "") +
-      '</div></div><div class="dock"><div class="tot"><span>' + t("total") + '</span><span class="num">' + money(sum(S.cart)) + '</span></div><button class="btn w c" data-a="pay">' + t("pay") + "</button></div></div>";
+      '</div></div><div class="dock">' + (S.ask ? payBox(sum(S.cart)) : '<div class="tot"><span>' + t("total") + '</span><span class="num">' + money(sum(S.cart)) + '</span></div><button class="btn w c" data-a="askpay" data-v="pay">' + t("pay") + "</button>") + "</div></div>";
   }
   return h;
 };
@@ -247,6 +247,7 @@ function status() {
   var o = S.me, s = o.st;
   return '<div class="scroll" data-keep="st"><div class="st"><h3>' + t("s" + s + "h") + '</h3><p class="sub">' + t("s" + s) + '</p><ol class="way">' + t("w").map(function (w, i) { return '<li class="' + (i < s || s === 3 ? "ok" : i === s ? "now" : "") + '"><b>' + (i < s || s === 3 ? ic("check") : "") + "</b>" + w + "</li>"; }).join("") + "</ol>" +
     Object.keys(o.it).map(function (id) { return '<div class="line"><span>' + esc(nm(dish(id))) + " × " + o.it[id] + '</span><span class="num">' + money(o.pr[id] * o.it[id]) + "</span></div>"; }).join("") +
+    (o.way ? '<div class="line"><span>' + k("payW") + "</span><span>" + wayName(o.way) + "</span></div>" : "") +
     (s === 3 ? '<div class="rate up" style="margin-top:20px"><p>' + (S.stars ? t("thx") : t("ask")) + '</p><div class="stars">' + [1, 2, 3, 4, 5].map(function (i) { return '<button class="star' + (i <= S.stars ? " on" : "") + '" data-a="star" data-v="' + i + '" aria-label="' + i + '">' + ic("star") + "</button>"; }).join("") + "</div></div>" : "") +
     '<button class="btn sec w" style="margin-top:20px;min-height:52px" data-a="again">' + t("more") + "</button></div></div>";
 }
@@ -288,7 +289,7 @@ ACT.ups = function (v) { S.cart[v] = 1; S.ups[v] = 1; };
 ACT.cart = function () { S.view = "cart"; };
 ACT.menu = function () { S.view = "menu"; };
 ACT.pay = function () {
-  var o = { n: ++S.seq, tb: 7, me: true, it: S.cart, ups: S.ups, pr: {}, st: 0, t0: Date.now(), sum: sum(S.cart) };
+  var o = { n: ++S.seq, tb: 7, me: true, way: S.way, it: S.cart, ups: S.ups, pr: {}, st: 0, t0: Date.now(), sum: sum(S.cart) };
   Object.keys(o.it).forEach(function (id) { o.pr[id] = dish(id).price; });
   S.orders.push(o); S.me = o; S.cart = {}; S.ups = {}; S.view = "status"; S.stars = 0; S.tab = "kitchen"; SHOW = ".tk.me";
   done(0); tell(t("toKitchen"), "desk");

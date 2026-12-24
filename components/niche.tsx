@@ -1,16 +1,23 @@
 import { Logo } from "@/components/logo";
 import { LangMenu } from "@/components/lang-menu";
 import { siteConfig } from "@/lib/data";
-import { demoUrl, needOf } from "@/lib/demo-url";
+import { demoUrl, demoLang, needOf } from "@/lib/demo-url";
 import { homeText } from "@/lib/home-text";
 import { niches, nicheUi, nicheSlugs } from "@/lib/niches";
 import { pathFor, type Lang } from "@/lib/i18n";
 import { nicheJsonLd } from "@/lib/seo";
+import { offerText, priceRange, smallStep } from "@/lib/offer-text";
+import { pricingText } from "@/lib/pricing-text";
+import pricing from "@/lib/pricing.json";
 
 export function NichePage({ lang, slug }: { lang: Lang; slug: string }) {
   const n = niches[slug][lang];
   const ui = nicheUi[lang];
   const demo = demoUrl(niches[slug].demo, lang, niches[slug].kind);
+  const o = offerText[lang], p = pricingText[lang], need = needOf[niches[slug].demo];
+  const time = p.times[pricing.items.find((x) => x.id === need)!.time];
+  const inEnglish = demoLang(lang, niches[slug].demo) === "en" && lang !== "en";
+  const demoLabel = `${ui.demo}${inEnglish ? ` (${o.demoEn})` : ""}`;
   const others = nicheSlugs.filter((s) => s !== slug);
 
   return (
@@ -31,10 +38,24 @@ export function NichePage({ lang, slug }: { lang: Lang; slug: string }) {
         ))}
       </ul>
       <p className="case-cta">
-        <a className="btn btn-primary" href={`${pathFor(lang)}#contact`} data-need={needOf[niches[slug].demo]} data-from={slug}>{homeText[lang].cta}</a>{" "}
-        <a className="btn" href={demo} target="_blank" rel="nofollow noopener noreferrer">{ui.demo}</a>
+        <a className="btn btn-primary" href={`${pathFor(lang)}#contact`} data-need={need} data-from={slug}>{homeText[lang].cta}</a>{" "}
+        <a className="btn" href={demo} target="_blank" rel="nofollow noopener noreferrer">{demoLabel}</a>
       </p>
-      <p className="doc-date">{ui.from_}</p>
+      {/* WhatsApp and the form start with the visitor's trade */}
+      <script dangerouslySetInnerHTML={{ __html: `window.MQ_CTX=${JSON.stringify({ brand: n.name, need })}` }} />
+
+      <section className="cost">
+        <h2>{o.priceH}</h2>
+        <p className="pr-price">{priceRange(lang, need)}</p>
+        <p className="pr-time">{p.timeLabel}: {time}</p>
+        <ul className="checks">
+          {[o.low, slug === "online-school" ? o.highSchool : o.high, o.fixed, o.month.replace("{price}", priceRange(lang, "support")), o.pay].map((x) => <li key={x}>{x}</li>)}
+        </ul>
+        <div className="pr-start">
+          <h3>{o.smallT}</h3>
+          <p>{smallStep(lang)}</p>
+        </div>
+      </section>
 
       <section>
         <h2>{ui.feat}</h2>
@@ -55,7 +76,7 @@ export function NichePage({ lang, slug }: { lang: Lang; slug: string }) {
       <section>
         <h2>{ui.example}</h2>
         <p>{n.example}</p>
-        <p><a className="btn btn-light" href={demo} target="_blank" rel="nofollow noopener noreferrer">{ui.demo}</a></p>
+        <p><a className="btn btn-light" href={demo} target="_blank" rel="nofollow noopener noreferrer">{demoLabel}</a></p>
       </section>
       <section>
         <h2>{ui.faq}</h2>
@@ -66,7 +87,7 @@ export function NichePage({ lang, slug }: { lang: Lang; slug: string }) {
           </div>
         ))}
       </section>
-      <p>{ui.areas}</p>
+      <p className="areas">{ui.areas}</p>
       <section>
         <h2>{ui.others}</h2>
         <ul className="bullets">

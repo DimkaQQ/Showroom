@@ -32,7 +32,8 @@
   var quiet = navigator.globalPrivacyControl === true || navigator.doNotTrack === "1" || navigator.webdriver === true && !w.MQ_TEST || !/^https:$/.test(location.protocol) && !w.MQ_TEST;
   var queue = [], sec = 0, lastMove = Date.now(), flushTimer = 0;
   function zone() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; } }
-  function ref() { var r = /^https?:\/\/([^/:]+)/.exec(d.referrer || ""); return r && !/(^|\.)mirelli\.eu$/.test(r[1]) ? r[1] : ""; }
+  function ref() { var r = /^https?:\/\/([^/:]+)/.exec(query("from") ? "https://" + query("from") : d.referrer || ""); // ?from= is set by the language redirect on "/"
+    return r && !/(^|\.)mirelli\.eu$/.test(r[1]) ? r[1] : ""; }
   function flush() {
     clearTimeout(flushTimer); flushTimer = 0;
     if (sec) { queue.push(["time", sec]); sec = 0; }
@@ -65,7 +66,7 @@
     var t = TEXT[l], p = PRICE[need];
     if (!p) return esc(t.unsure);
     var cis = l === "ru" || l === "kk", v = cis ? p.KZT : p.EUR;
-    var g = function (n) { var s = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, l === "en" ? "," : "\u00a0"); return cis ? s : l === "en" ? "€" + s : s + "\u00a0€"; };
+    var g = function (n) { var s = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, l === "en" ? "," : l === "de" ? "." : "\u00a0"); return cis ? s : l === "en" ? "€" + s : s + "\u00a0€"; };
     var range = cis ? g(v[0]) + " - " + g(v[1]) + "\u00a0₸" : g(v[0]) + " - " + g(v[1]);
     return esc(t.est).replace("{price}", "<b>" + range + "</b>").replace("{time}", "<b>" + esc(p.time[l]) + "</b>");
   }
@@ -135,6 +136,7 @@
       fail.innerHTML = esc(text) + direct(st.need, context().brand, "");
     }
     function sent(v, lead, brand) {
+      box.className += " mq-done";
       box.innerHTML = '<div role="status"><h2 tabindex="-1">' + esc(t.ok) + '</h2><p class="mq-big">' + esc(t.okText[st.how]).replace("{c}", "<b>" + esc(v).replace(/ (?=\d)/g, "\u00a0") + "</b>") + '</p><p class="mq-sub">' + esc(t.now) + "</p>" + direct(st.need, brand, lead) + "</div>";
       box.querySelector("h2").focus();
       if (opt.onSent) opt.onSent();

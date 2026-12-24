@@ -3,7 +3,7 @@ import type { Lang } from "./i18n";
 
 // The new two-sided demos speak Russian, Kazakh and English; every other site language opens the English one.
 const TRILINGUAL = ["restaurant", "garage", "botfactory"];
-export const demoLang = (lang: Lang) => (lang === "ru" || lang === "kk" ? lang : "en");
+export const demoLang = (lang: Lang, id = "restaurant") => (TRILINGUAL.includes(id) && (lang === "ru" || lang === "kk") ? lang : "en");
 // Demos in English only still get the language: the line on top of them and the contact form speak it.
 export const demoUrl = (id: string, lang: Lang, kind?: string) => {
   const p = projects.find((x) => x.id === id)!;
@@ -15,4 +15,4 @@ export const needOf: Record<string, string> = {
   dizeltrade: "system", storage: "system", caspianflow: "system", hr: "system", shipter: "system", tradinglearn: "system",
 };
 // Those demos also have a picture per language: public/shots/<id>.webp is English.
-export const shotOf = (id: string, lang: Lang) => `/shots/${id}${TRILINGUAL.includes(id) && demoLang(lang) !== "en" ? `-${demoLang(lang)}` : ""}.webp`;
+export const shotOf = (id: string, lang: Lang) => `/shots/${id}${demoLang(lang, id) !== "en" ? `-${demoLang(lang, id)}` : ""}.webp`;

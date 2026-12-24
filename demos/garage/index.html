@@ -117,7 +117,13 @@ a { color: inherit; }
 .sw button { width: 46px; height: 46px; margin: 0 5px; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 0 0 1px var(--line); }
 .sw button[aria-pressed=true] { box-shadow: 0 0 0 2.5px var(--ink); }
 .intro .f { margin-bottom: 20px; }
-.kinds { display: grid; grid-template-columns: repeat(3, 1fr); grid-gap: 8px; margin-bottom: 20px; }
+/* payment step */
+.payb p { display: flex; justify-content: space-between; font-size: 17px; font-weight: 600; margin-bottom: 12px; }
+.payb small { display: block; margin-top: 12px; font-size: 13px; line-height: 1.35; color: var(--mut); }
+.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); grid-gap: 8px; }
+.ways button { min-height: 52px; padding: 6px 8px; border-radius: 15px; text-align: center; background: var(--b); color: #fff; font-weight: 600; }
+.calc .hint { margin-top: 10px; opacity: .72; }
+.kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); grid-gap: 8px; margin-bottom: 20px; }
 .kinds button { min-height: 48px; padding: 6px 8px; border-radius: 13px; text-align: center; background: var(--soft); font-size: 14.5px; line-height: 1.25; }
 .kinds button[aria-pressed=true] { background: var(--ink); color: #fff; font-weight: 600; }
 
@@ -325,9 +331,9 @@ var plural = function (n, a, b, c) { // ru: 1 заказ, 2 заказа, 5 за
 };
 
 var KIT = {
-  ru: { sub: "Демо. Имена и цифры придуманы", cta: "Обсудить проект", h: "Представьте, что это ваш бизнес", p: "Впишите название. Дальше пройдите путь клиента и увидьте, что происходит у вас.", name: "Название", color: "Фирменный цвет", go: "Начать", value: "Выгода", look: "Посмотреть", talk: "Обсудить", cost: "Сколько стоит такая система", more: "Посмотрите ещё", result: "Дополнительная выручка в месяц", hours: "Освободится времени в месяц", h_: "ч", want: "Обсудить для", fine: "Это расчёт по цифрам, которые вы задали сами, а не обещание. Точную картину считаем после разбора вашего процесса.", calc: "Сколько это даст вам", done: "Вы прошли весь путь. Теперь посчитайте на своих цифрах" },
-  kk: { sub: "Демо. Есімдер мен сандар ойдан алынған", cta: "Жобаны талқылау", h: "Бұл сіздің бизнесіңіз деп елестетіңіз", p: "Атауын жазыңыз. Содан кейін клиенттің жолынан өтіп, өзіңізде не болатынын көріңіз.", name: "Атауы", color: "Фирмалық түс", go: "Бастау", value: "Пайда", look: "Көру", talk: "Талқылау", cost: "Мұндай жүйе қанша тұрады", more: "Тағы көріңіз", result: "Айына қосымша түсім", hours: "Айына босайтын уақыт", h_: "сағ", want: "Талқылау:", fine: "Бұл сіз енгізген сандар бойынша есеп, уәде емес. Нақты көріністі процесіңізді талдағаннан кейін есептейміз.", calc: "Бұл сізге қанша береді", done: "Бүкіл жолдан өттіңіз. Енді өз сандарыңызбен есептеңіз" },
-  en: { sub: "Demo. Names and figures are made up", cta: "Discuss a project", h: "Imagine this is your business", p: "Type its name. Then walk the customer's path and watch what happens on your side.", name: "Name", color: "Brand colour", go: "Start", value: "Value", look: "Show me", talk: "Discuss", cost: "What a system like this costs", more: "See also", result: "Extra revenue per month", hours: "Time freed up per month", h_: "h", want: "Discuss it for", fine: "This is a calculation from the figures you set, not a promise. We work out the exact picture after studying your process.", calc: "What it would bring you", done: "You have walked the whole path. Now try your own figures" },
+  ru: { sub: "Демо. Имена и цифры придуманы", cta: "Обсудить проект", h: "Представьте, что это ваш бизнес", p: "Впишите название. Дальше пройдите путь клиента и увидьте, что происходит у вас.", name: "Название", color: "Фирменный цвет", go: "Начать", value: "Выгода", look: "Посмотреть", talk: "Обсудить", cost: "Сколько стоит такая система", more: "Посмотрите ещё", result: "Дополнительная выручка в месяц", hours: "Освободится времени в месяц", h_: "ч", want: "Обсудить для", fine: "Это прикидка по цифрам на ползунках, а не обещание. Здесь выручка, а не прибыль. Точную картину считаем вместе, когда узнаем, как у вас всё устроено.", calc: "Сколько это даст вам", hint: "Здесь стоят цифры для примера. Подвиньте ползунки под свой бизнес.", payT: "Как оплатите?", ways: [["kaspi", "Kaspi"], ["card", "Картой"], ["cash", "Наличными"]], payN: "Это демо, деньги не списываются. Подключаем ту оплату, которой вы уже пользуетесь.", payW: "Оплата", done: "Вы прошли весь путь. Теперь посчитайте на своих цифрах" },
+  kk: { sub: "Демо. Есімдер мен сандар ойдан алынған", cta: "Жобаны талқылау", h: "Бұл сіздің бизнесіңіз деп елестетіңіз", p: "Атауын жазыңыз. Содан кейін клиенттің жолынан өтіп, өзіңізде не болатынын көріңіз.", name: "Атауы", color: "Фирмалық түс", go: "Бастау", value: "Пайда", look: "Көру", talk: "Талқылау", cost: "Мұндай жүйе қанша тұрады", more: "Тағы көріңіз", result: "Айына қосымша түсім", hours: "Айына босайтын уақыт", h_: "сағ", want: "Талқылау:", fine: "Бұл жүгірткілердегі сандар бойынша шамамен есеп, уәде емес. Мұнда пайда емес, түсім көрсетілген. Нақты көріністі жұмысыңыз қалай жүретінін білгеннен кейін бірге есептейміз.", calc: "Бұл сізге қанша береді", hint: "Мұнда мысал сандар тұр. Жүгірткілерді өз бизнесіңізге қарай жылжытыңыз.", payT: "Қалай төлейсіз?", ways: [["kaspi", "Kaspi"], ["card", "Картамен"], ["cash", "Қолма-қол"]], payN: "Бұл демо, ақша алынбайды. Қазір қолданып жүрген төлеміңізді қосамыз.", payW: "Төлем", done: "Бүкіл жолдан өттіңіз. Енді өз сандарыңызбен есептеңіз" },
+  en: { sub: "Demo. Names and figures are made up", cta: "Discuss a project", h: "Imagine this is your business", p: "Type its name. Then walk the customer's path and watch what happens on your side.", name: "Name", color: "Brand colour", go: "Start", value: "Value", look: "Show me", talk: "Discuss", cost: "What a system like this costs", more: "See also", result: "Extra revenue per month", hours: "Time freed up per month", h_: "h", want: "Discuss it for", fine: "This is a rough estimate from the figures on the sliders, not a promise. It shows revenue, not profit. We work out the exact picture together once we know how you work.", calc: "What it would bring you", hint: "These are example figures. Move the sliders to match your business.", payT: "How will you pay?", ways: [["card", "Card"], ["apay", "Apple Pay"], ["cash", "Cash"]], payN: "This is a demo, no money is taken. We connect the payment service you already use.", payW: "Payment", done: "You have walked the whole path. Now try your own figures" },
 };
 var k = function (x) { return KIT[lang][x]; };
 var DEMOS = { restaurant: { ru: "Ресторан", kk: "Мейрамхана", en: "Restaurant" }, garage: { ru: "Запись", kk: "Жазылу", en: "Booking" }, botfactory: { ru: "Telegram", kk: "Telegram", en: "Telegram" } };
@@ -444,7 +450,7 @@ var calcVals = null;
 function calc(url) {
   var c = CONF.calc();
   if (!calcVals) calcVals = c.rows.map(function (r) { return r.v; });
-  $("#calc").innerHTML = '<div class="calc-in"><div><h2>' + k("calc") + '</h2><div class="rows">' + c.rows.map(function (r, i) {
+  $("#calc").innerHTML = '<div class="calc-in"><div><h2>' + k("calc") + '</h2><p class="hint">' + k("hint") + '</p><div class="rows">' + c.rows.map(function (r, i) {
     return '<div class="row"><label for="c' + i + '"><span>' + r.t + '</span><output class="num" id="o' + i + '"></output></label><input type="range" id="c' + i + '" data-c="' + i + '" min="' + r.min + '" max="' + r.max + '" step="' + r.step + '" value="' + calcVals[i] + '"></div>';
   }).join("") + '</div></div><div class="res"><p>' + (c.label || k("result")) + '</p><p class="big num" id="r0"></p><p>' + k("hours") + '</p><p class="mid num" id="r1"></p><a class="btn" id="wantbtn" href="' + url + '"></a><p class="cost"><b>' + k("cost") + '</b><span id="cost"></span></p><p class="fine">' + k("fine") + "</p></div></div>" +
     '<p class="more">' + k("more") + ":" + Object.keys(DEMOS).filter(function (d) { return d !== CONF.id; }).map(function (d) { return ' <a href="https://' + d + '.mirelli.eu/" data-go="' + d + '">' + DEMOS[d][lang] + "</a>"; }).join("") + "</p>";
@@ -483,7 +489,15 @@ ACT.bizname = function (v) { bizName = v; calcDraw(); };
 ACT.begin = function () { trk("demo_start", S.kind || ""); $("#intro").hidden = true; $("#intro").innerHTML = ""; if (CONF.begin) CONF.begin(); };
 var introWas = false;
 
-function run(name, v, el) { if (!ACT[name]) return; introWas = introOpen(); ACT[name](v, el); paint(); }
+// Payment step: a button with data-a="askpay" data-v="<action>" shows payBox(); the chosen way then runs that action.
+function payBox(m) {
+  return '<div class="payb up"><p><span>' + k("payT") + '</span><b class="num">' + money(m) + '</b></p><div class="ways">' + k("ways").filter(function (w) { return w[0] !== "cash" || !CONF.noCash; }).map(function (w) { return '<button data-a="payby" data-v="' + w[0] + '">' + w[1] + "</button>"; }).join("") + "</div><small>" + k("payN") + "</small></div>";
+}
+var wayName = function (w) { var f = k("ways").filter(function (x) { return x[0] === w; })[0]; return f ? f[1] : w; };
+ACT.askpay = function (v) { S.ask = v; };
+ACT.payby = function (v) { var a = S.ask; S.ask = null; S.way = v; if (a) ACT[a](); };
+
+function run(name, v, el) { if (!ACT[name]) return; if (name !== "payby") S.ask = null; introWas = introOpen(); ACT[name](v, el); paint(); }
 document.addEventListener("click", function (e) {
   var b = e.target.closest ? e.target.closest("[data-a]") : null;
   if (b && !b.disabled) run(b.dataset.a, b.dataset.v, b);
@@ -607,8 +621,8 @@ CONF = {
   calc: function () {
     var pc = function (v) { return v + "%"; };
     return { rows: [
-      { t: t("c1"), min: 5, max: 100, step: 1, v: 20, f: group }, { t: t("c2"), min: 3000, max: 100000, step: 1000, v: 15000, f: money },
-      { t: t("c3"), min: 0, max: 40, step: 1, v: 12, f: pc }, { t: t("c4"), min: 0, max: 80, step: 5, v: 30, f: pc }, { t: t("c5"), min: 0, max: 15, step: 1, v: 5, f: function (v) { return v + " " + t("min"); } }],
+      { t: t("c1"), min: 5, max: 100, step: 1, v: 10, f: group }, { t: t("c2"), min: 3000, max: 100000, step: 1000, v: 12000, f: money },
+      { t: t("c3"), min: 0, max: 40, step: 1, v: 10, f: pc }, { t: t("c4"), min: 0, max: 80, step: 5, v: 30, f: pc }, { t: t("c5"), min: 0, max: 15, step: 1, v: 5, f: function (v) { return v + " " + t("min"); } }],
       sum: function (v) { return [v[0] * v[1] * 26 * v[2] / 100 * v[3] / 100, v[0] * 26 * v[4] / 60]; } };
   }
 };

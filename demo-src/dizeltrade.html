@@ -442,7 +442,9 @@ const IST = { open: ['Open', ''], part: ['Part-paid', 'warn'], overdue: ['Overdu
 const balOf = (c) => r2((ix().ibc.get(c.id) || []).reduce((s, i) => s + i.gross, 0) - (ix().pbc.get(c.id) || []).reduce((s, p) => s + p.amount, 0));
 const overOf = (c) => r2((ix().ibc.get(c.id) || []).reduce((s, i) => s + (ist(i) === 'overdue' ? openOf(i) : 0), 0));
 const pipeOf = (c) => S.orders.filter((o) => o.cust === c.id && o.status !== 'cancelled').reduce((s, o) => { const q = oq(o); return s + (q.tr + q.pl + q.rem) * o.price * (c.cc === 'DE' ? 1.19 : 1); }, 0);
-S.cust.forEach((c) => { const g = (ix().ibc.get(c.id) || []).reduce((s, i) => s + i.gross, 0) / 5.3; c.limit = Math.max(50000, Math.round(g * (c.beh === 2 ? .9 : 1.6) / 25000) * 25000); });
+// credit used = unpaid invoices + open orders: the same figure in the list, the customer card, the order and the order form
+const usedOf = (c) => balOf(c) + pipeOf(c);
+S.cust.forEach((c) => { const g = (ix().ibc.get(c.id) || []).reduce((s, i) => s + i.gross, 0) / 5.3; c.limit = Math.max(50000, Math.round(g * (c.beh === 2 ? .9 : 1.6) / 25000) * 25000); if (balOf(c) <= c.limit && usedOf(c) > c.limit * .9) c.limit = Math.ceil(usedOf(c) * 1.2 / 25000) * 25000; });
 A((TODAY - 6) * 1440 + 615, 'admin', 'Customer', `Changed credit limit for ${CU(9).name} from ${eur0(CU(9).limit + 50000)} to ${eur0(CU(9).limit)}`);
 S.audit.sort((a, b) => b.t - a.t);
 function tst(t) {
@@ -493,7 +495,7 @@ function notes() {
   if (can('fleet')) S.maint.filter((m) => mst(m) === 'over' || m.due - TODAY <= 7).forEach((m) => L.push({ key: 'mt' + m.id + ':' + m.due, sev: m.due < TODAY ? 'neg' : 'warn', t: Math.min(now(), (m.due - 7) * 1440 + 360), title: m.due < TODAY ? 'Maintenance overdue' : 'Maintenance due this week', text: `${TRK(m.truck).name} (${TRK(m.truck).plate}): ${m.kind}, due ${fd(m.due)}.`, go: 'fleet' }));
   if (can('finance')) {
     const od = overdueInv(); if (od.length) L.push({ key: 'od' + od.length, sev: 'warn', t: TODAY * 1440 + 360, title: `${plural(od.length, 'invoice')} overdue`, text: `${eur(od.reduce((s, i) => s + openOf(i), 0))} past the due date.`, go: 'finance' });
-    S.cust.filter((c) => balOf(c) > c.limit).forEach((c) => L.push({ key: 'cl' + c.id, sev: 'neg', t: TODAY * 1440 + 362, title: 'Credit limit exceeded', text: `${c.name}: ${eur0(balOf(c))} of ${eur0(c.limit)}.`, go: 'customers' }));
+    S.cust.filter((c) => usedOf(c) > c.limit).forEach((c) => L.push({ key: 'cl' + c.id, sev: 'neg', t: TODAY * 1440 + 362, title: 'Credit limit exceeded', text: `${c.name}: ${eur0(usedOf(c))} of ${eur0(c.limit)}.`, go: 'customers' }));
   }
   return L.concat(EVN).sort((a, b) => b.t - a.t);
 }
@@ -771,13 +773,13 @@ function customers() {
     `<div class="card">${table({
       key: 'cust', noun: 'customers', ph: 'Search name, city, contact or VAT ID', sort: 'bal', rows: () => S.cust, open: true, label: (c) => c.name,
       text: (c) => `${c.name} ${c.city} ${c.contact} ${c.vat} ${CTRY[c.cc]}`,
-      filters: [['all', 'All', () => true], ['DE', 'Germany', (c) => c.cc === 'DE'], ['PL', 'Poland', (c) => c.cc === 'PL'], ['CZ', 'Czechia', (c) => c.cc === 'CZ'], ['over', 'Over credit limit', (c) => balOf(c) > c.limit], ['od', 'With overdue', (c) => overOf(c) > 0]],
+      filters: [['all', 'All', () => true], ['DE', 'Germany', (c) => c.cc === 'DE'], ['PL', 'Poland', (c) => c.cc === 'PL'], ['CZ', 'Czechia', (c) => c.cc === 'CZ'], ['over', 'Over credit limit', (c) => usedOf(c) > c.limit], ['od', 'With overdue', (c) => overOf(c) > 0]],
       cols: [
         { k: 'name', l: 'Customer', w: 'minmax(0,1.8fr)', v: (c) => c.name, c: (c) => `<span class="cell-main"><b>${esc(c.name)}</b><span>${esc(c.city)}, ${CTRY[c.cc]} · ${c.terms} days</span></span>` },
         { k: 'lim', l: 'Credit limit', w: '116px', cls: 'r', hm: 1, v: (c) => c.limit, c: (c) => `<span class="money">${eur0(c.limit)}</span>` },
         { k: 'bal', l: 'Balance', w: '120px', cls: 'r', v: (c) => balOf(c), c: (c) => `<span class="money ${balOf(c) > c.limit ? 'neg' : ''}">${eur0(balOf(c))}</span>` },
         { k: 'ov', l: 'Overdue', w: '110px', cls: 'r', hm: 1, v: (c) => overOf(c), c: (c) => (overOf(c) > 0 ? `<span class="money neg">${eur0(overOf(c))}</span>` : '<span class="muted">—</span>') },
-        { k: 'use', l: 'Credit used', w: '1fr', hm: 1, v: (c) => balOf(c) / c.limit, c: (c) => { const p = pct(balOf(c), c.limit); return `<div class="vq"><span class="${p > 100 ? 'neg' : p > 85 ? 'warn' : ''}">${p}%</span><div class="bar"><i style="width:${Math.min(100, p)}%;${p > 100 ? 'background:var(--neg)' : p > 85 ? 'background:var(--warn)' : ''}"></i></div></div>`; } },
+        { k: 'use', l: 'Credit used', w: '1fr', hm: 1, v: (c) => usedOf(c) / c.limit, c: (c) => { const p = pct(usedOf(c), c.limit); return `<div class="vq"><span class="${p > 100 ? 'neg' : p > 85 ? 'warn' : ''}">${p}%</span><div class="bar"><i style="width:${Math.min(100, p)}%;${p > 100 ? 'background:var(--neg)' : p > 85 ? 'background:var(--warn)' : ''}"></i></div></div>`; } },
       ],
       csv: [['Customer', 'Country', 'City', 'VAT ID', 'Contact', 'Email', 'Terms days', 'Credit limit EUR', 'Balance EUR', 'Overdue EUR'], (c) => [c.name, c.cc, c.city, c.vat, c.contact, c.email, c.terms, c.limit, balOf(c), overOf(c)]],
     })}</div>`;
@@ -895,8 +897,8 @@ function closeDrawer() {
 const drH = (title, sub, extra = '') => `<div class="dr-h"><div><h2 id="dr-t">${title}${extra}</h2><p>${sub}</p></div><button type="button" class="ib" data-act="closeDrawer" aria-label="Close panel">${ic('x')}</button></div>`;
 const kv = (pairs) => `<div class="kv">${pairs.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>`;
 function creditBox(c, extra = 0) {
-  const b = balOf(c), e = b + extra, p = pct(e, c.limit), cls = e > c.limit ? 'over' : p > 85 ? 'near' : '';
-  return `<div class="credit ${cls}"><div class="brow-t" style="margin:0"><span>${extra ? 'Exposure after this order' : 'Credit used'}</span><b>${eur0(e)} of ${eur0(c.limit)}</b></div><div class="bar"><i style="width:${Math.min(100, p)}%"></i></div><span class="muted">${e > c.limit ? `<span class="neg">Over the limit by ${eur0(e - c.limit)}. New orders need an Admin override.</span>` : `${eur0(c.limit - e)} available · ${c.terms}-day terms`}${overOf(c) > 0 ? ` · <span class="neg">${eur0(overOf(c))} overdue</span>` : ''}</span></div>`;
+  const e = usedOf(c) + extra, p = pct(e, c.limit), cls = e > c.limit ? 'over' : p > 85 ? 'near' : '';
+  return `<div class="credit ${cls}"><div class="brow-t" style="margin:0"><span>${extra ? 'Credit used with this order' : 'Credit used, open orders included'}</span><b>${eur0(e)} of ${eur0(c.limit)}</b></div><div class="bar"><i style="width:${Math.min(100, p)}%"></i></div><span class="muted">${e > c.limit ? `<span class="neg">Over the limit by ${eur0(e - c.limit)}. New orders need an Admin override.</span>` : `${eur0(c.limit - e)} available · ${c.terms}-day terms`}${overOf(c) > 0 ? ` · <span class="neg">${eur0(overOf(c))} overdue</span>` : ''}</span></div>`;
 }
 function drOrder(id) {
   const o = OR(id), c = CU(o.cust), q = oq(o), s = ost(o), ts = tripsOf(o.id), lvl = { confirmed: 0, partial: 1, scheduled: 1, transit: 2, invoiced: 3, paid: 4, cancelled: -1 }[s];
@@ -1284,8 +1286,8 @@ function orderForm(o, custId) {
     ${me === 'admin' ? '<label class="chk"><input type="checkbox" id="o-ov"> Override the credit limit (Admin). The override is recorded in the audit log.</label>' : ''}
     <div class="modal-actions"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button type="button" class="btn primary" id="o-ok">${edit ? 'Save changes' : 'Create order'}</button></div></div>`, () => {
     const extra = () => { const c = CU(+$('#o-c').value), v = +$('#o-v').value || 0, p = +$('#o-p').value || 0, base0 = edit ? o.vol * o.price : 0; return (v * p - base0) * (c.cc === 'DE' ? 1.19 : 1) + (edit ? 0 : 0); };
-    const exp = () => { const c = CU(+$('#o-c').value); return balOf(c) + pipeOf(c) - (edit ? 0 : 0) + extra(); };
-    const sync = () => { const c = CU(+$('#o-c').value); $('#o-cr').innerHTML = creditBox(c, pipeOf(c) + extra()); };
+    const exp = () => { const c = CU(+$('#o-c').value); return usedOf(c) + extra(); };
+    const sync = () => { const c = CU(+$('#o-c').value); $('#o-cr').innerHTML = creditBox(c, extra()); };
     $('#o-c').onchange = () => { const c = CU(+$('#o-c').value); $('#o-s').value = c.city; $('#o-p').value = COST[5] + c.markup; sync(); };
     $('#o-v').oninput = sync; $('#o-p').oninput = sync; sync();
     $('#o-ok').onclick = () => {

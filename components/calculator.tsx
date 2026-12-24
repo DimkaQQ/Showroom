@@ -4,12 +4,22 @@ import { useEffect, useState } from "react";
 import pricing from "@/lib/pricing.json";
 import { calcText } from "@/lib/calc-text";
 import { homeText } from "@/lib/home-text";
+import { pricingText } from "@/lib/pricing-text";
 import { pathFor, type Lang } from "@/lib/i18n";
 
 // Typical tasks per sector (indexes into calcText.tasks). Presets only pre-tick; everything stays editable.
-const PRESETS: number[][] = [[1, 2, 3, 5, 6], [0, 1, 4, 7], [1, 3, 5, 6], [1, 2, 3, 7], []];
-const HOURLY: Record<string, number> = { KZT: 3000, RUB: 600, EUR: 15, USD: 16 };
-const DEFAULT_H = 2;
+const PRESETS: number[][] = [[0, 2, 5], [0, 4, 7], [1, 3, 5], [1, 2, 3], [8, 3, 7], [1, 6]];
+// The last task is about lessons, so only schools see it; stock and drivers are not for schools.
+const SCHOOL = 4;
+const tasksOf = (sector: number) => (sector === SCHOOL ? [8, 3, 7, 0, 4, 1, 6] : [0, 1, 2, 3, 4, 5, 6, 7]);
+// What such a business usually orders (ids from lib/pricing.json): the price it is compared with.
+const ORDERS = ["booking", "booking", "system", "system", "bot", "booking"];
+// A first guess for the cost of a working hour; the visitor changes it.
+const HOURLY: Record<string, number> = { KZT: 2000, RUB: 600, EUR: 25, USD: 27 };
+const HOURLY_EUR: Partial<Record<Lang, number>> = { de: 35, fr: 35, sk: 18, cs: 18 };
+const hourOf = (lang: Lang, cur: string) => (cur === "EUR" && HOURLY_EUR[lang]) || HOURLY[cur] || 25;
+const DEFAULT_H = 5;
+const HALF = 0.5;
 const WEEKS = 52 / 12;
 const num = (v: string) => { const n = Number(v.replace(",", ".")); return Number.isFinite(n) && n >= 0 ? n : 0; };
 
@@ -17,10 +27,9 @@ export function Calculator({ lang, cur, money }: { lang: Lang; cur: string; mone
   const c = calcText[lang];
   const [sector, setSector] = useState(-1);
   const [hours, setHours] = useState<Record<number, number>>({});
-  const [hourly, setHourly] = useState(HOURLY[cur] ?? 15);
+  const [hourly, setHourly] = useState(hourOf(lang, cur));
   const [loss, setLoss] = useState(0);
-  const [cut, setCut] = useState(50);
-  useEffect(() => { setHourly(HOURLY[cur] ?? 15); }, [cur]);
+  useEffect(() => { setHourly(hourOf(lang, cur)); }, [lang, cur]);
 
   const pick = (i: number) => {
     setSector(i);
@@ -33,18 +42,18 @@ export function Calculator({ lang, cur, money }: { lang: Lang; cur: string; mone
   const weekly = Object.values(hours).reduce((a, b) => a + b, 0);
   const monthHours = weekly * WEEKS;
   const cost = monthHours * hourly + loss;
-  const freed = cost * (cut / 100);
-  const back = monthHours * (cut / 100);
-  const booking = pricing.items.find((i) => i.id === "booking")!;
-  const [pa, pb] = (booking.prices as Record<string, number[]>)[cur];
+  const freed = cost * HALF;
+  const back = monthHours * HALF;
+  const order = ORDERS[Math.max(0, sector)];
+  const [pa, pb] = (pricing.items.find((i) => i.id === order)!.prices as Record<string, number[]>)[cur];
   const hasData = Object.keys(hours).length > 0;
   const m1 = freed > 0 ? Math.max(1, Math.round(pa / freed)) : 0;
   const m2 = freed > 0 ? Math.max(1, Math.round(pb / freed)) : 0;
 
-  // Goes into the request, so that the first answer can already use these numbers.
+  // Goes into the message and the request, so that the first answer can already use it.
   useEffect(() => {
-    (window as unknown as { MQ_CTX?: object }).MQ_CTX = hasData ? { extra: `${c.outHours}: ${Math.round(monthHours)}. ${c.outCost}: ${money.format(Math.round(cost))}` } : undefined;
-  }, [hasData, monthHours, cost, c, money]);
+    (window as unknown as { MQ_CTX?: object }).MQ_CTX = sector >= 0 ? { brand: sector === c.sectors.length - 1 ? "" : c.sectors[sector], need: order, extra: hasData ? `${c.outHours}: ${Math.round(monthHours)}. ${c.outCost}: ${money.format(Math.round(cost))}` : "" } : undefined;
+  }, [sector, order, hasData, monthHours, cost, c, money]);
 
   return (
     <div className="calc" aria-labelledby="calc-h">
@@ -58,9 +67,12 @@ export function Calculator({ lang, cur, money }: { lang: Lang; cur: string; mone
         ))}
       </div>
 
+      {sector >= 0 && <>
       <p className="calc-q">{c.tasksQ}</p>
+      <p className="calc-hint">{c.hourHint}</p>
       <ul className="calc-tasks">
-        {c.tasks.map((label, t) => {
+        {tasksOf(sector).map((t) => {
+          const label = c.tasks[t];
           const on = t in hours;
           return (
             <li key={t} className={on ? "on" : ""}>
@@ -82,8 +94,8 @@ export function Calculator({ lang, cur, money }: { lang: Lang; cur: string; mone
       <div className="calc-grid">
         <label><span>{c.hourly} ({cur})</span><input className="tx" inputMode="decimal" value={hourly} onChange={(e) => setHourly(num(e.target.value))} /></label>
         <label><span>{c.lossLabel} ({cur})</span><input className="tx" inputMode="decimal" value={loss} onChange={(e) => setLoss(num(e.target.value))} /><small>{c.lossHint}</small></label>
-        <label><span>{c.cutLabel}</span><input className="tx" inputMode="decimal" value={cut} onChange={(e) => setCut(Math.min(100, num(e.target.value)))} /></label>
       </div>
+      </>}
 
       {hasData ? (
         <>
@@ -94,10 +106,10 @@ export function Calculator({ lang, cur, money }: { lang: Lang; cur: string; mone
             <div><p className="calc-k">{c.outHoursFree}</p><p className="calc-v acc">{Math.round(back)}</p></div>
           </div>
           <p className="calc-note">
-            {c.compare} {money.format(pa)} - {money.format(pb)}.
+            {c.compare} {pricingText[lang].items[order].title}, {money.format(pa)} - {money.format(pb)}.
             {m1 > 0 && <> {c.payback} {m1 === m2 ? m1 : `${m1}-${m2}`} {c.months}.</>}
           </p>
-          <p className="pr-cta"><a className="btn btn-primary" href={`${pathFor(lang)}#contact`} data-need="booking" data-from="calc">{homeText[lang].cta}</a></p>
+          <p className="pr-cta"><a className="btn btn-primary" href={`${pathFor(lang)}#contact`} data-need={order} data-from="calc">{homeText[lang].cta}</a></p>
         </>
       ) : (
         <p className="calc-note calc-empty">{c.empty}</p>

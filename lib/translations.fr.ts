@@ -31,7 +31,7 @@ export const fr: Translations = {
     subtitle:
       "Ce sont des systèmes qui fonctionnent, sur des données d'exemple, pas des images. Ouvrez-en un et parcourez-le pour voir à quoi pourrait ressembler un système pour votre activité. Chacun a été réalisé pour un vrai client.",
     explore: "Ouvrir la démo",
-    caseStudy: "Lire l'étude de cas",
+    caseStudy: "En savoir plus",
     tryOff: "Essayer la démo",
     tryOn: "Retour au défilement",
     projects: [
@@ -235,7 +235,7 @@ export const fr: Translations = {
       {
         title: "Vos droits",
         body: [
-          "Vous pouvez demander l'accès aux données vous concernant, leur rectification ou leur suppression, et déposer une réclamation auprès de l'autorité de protection des données de votre pays. Écrivez à l'adresse ci-dessus.",
+          "Vous pouvez demander l'accès aux données vous concernant, leur rectification ou leur suppression, et déposer une réclamation auprès de l'autorité de protection des données de votre pays. Écrivez à l'adresse e-mail ci-dessus.",
         ],
       },
     ],

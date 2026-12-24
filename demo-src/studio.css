@@ -102,7 +102,13 @@ a { color: inherit; }
 .sw button { width: 46px; height: 46px; margin: 0 5px; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 0 0 1px var(--line); }
 .sw button[aria-pressed=true] { box-shadow: 0 0 0 2.5px var(--ink); }
 .intro .f { margin-bottom: 20px; }
-.kinds { display: grid; grid-template-columns: repeat(3, 1fr); grid-gap: 8px; margin-bottom: 20px; }
+/* payment step */
+.payb p { display: flex; justify-content: space-between; font-size: 17px; font-weight: 600; margin-bottom: 12px; }
+.payb small { display: block; margin-top: 12px; font-size: 13px; line-height: 1.35; color: var(--mut); }
+.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); grid-gap: 8px; }
+.ways button { min-height: 52px; padding: 6px 8px; border-radius: 15px; text-align: center; background: var(--b); color: #fff; font-weight: 600; }
+.calc .hint { margin-top: 10px; opacity: .72; }
+.kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); grid-gap: 8px; margin-bottom: 20px; }
 .kinds button { min-height: 48px; padding: 6px 8px; border-radius: 13px; text-align: center; background: var(--soft); font-size: 14.5px; line-height: 1.25; }
 .kinds button[aria-pressed=true] { background: var(--ink); color: #fff; font-weight: 600; }
 
