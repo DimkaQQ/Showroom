@@ -1,10 +1,12 @@
 import { niches, nicheSlugs } from "./niches";
+import { services, serviceSlugs } from "./services";
 import { siteConfig, projects } from "./data";
 import { cases } from "./cases";
 import { translations } from "./translations";
 import { homeText } from "./home-text";
 import { clients, clientLine } from "./clients";
 import { urlOf, abs } from "./seo";
+import { priceRange } from "./offer-text";
 
 // Plain-text summary for AI assistants and search crawlers (llms.txt convention). English; Russian pages are linked.
 const en = translations.en;
@@ -46,6 +48,10 @@ export function llmsTxt(): string {
   for (const s of en.services.items) lines.push(`- [${s.title}](${abs("/")}#services): ${s.description}`);
   lines.push("");
 
+  lines.push("## Service pages with prices, timing and questions", "");
+  for (const s of serviceSlugs) lines.push(`- [${services[s].text.en.name}](${urlOf("en", `services/${s}`)}): ${services[s].text.en.description}`);
+  lines.push("");
+
   lines.push("## Work (case studies with live demos)", "");
   projects.forEach((p, i) => {
     lines.push(`- [${p.name}](${urlOf("en", `work/${p.id}`)}): ${en.showroom.projects[i].tagline}. ${en.showroom.projects[i].description}`);
@@ -73,6 +79,15 @@ export function llmsFullTxt(): string {
   const lines: string[] = [llmsTxt().split("## Services")[0].trimEnd(), ""];
   lines.push("## Services", "");
   for (const s of en.services.items) lines.push(`### ${s.title}`, s.description, "");
+  lines.push("## Service pages with prices, timing and questions", "");
+  for (const slug of serviceSlugs) {
+    const s = services[slug], x = s.text.en;
+    lines.push(`### ${x.h1}`, x.lead, "", `Price range: ${priceRange("en", s.need)}`, "");
+    for (const f of x.parts) lines.push(`- ${f.t}: ${f.d}`);
+    lines.push("");
+    for (const f of x.faq) lines.push(`Q: ${f.q}`, `A: ${f.a}`, "");
+    lines.push(`Page: ${urlOf("en", `services/${slug}`)}`, "");
+  }
   lines.push("## How a project runs", "");
   for (const st of en.process.steps) lines.push(`### ${st.title}`, st.description, "");
   lines.push("## Work", "");

@@ -76,6 +76,7 @@ function place(h, p) {
   if (x === "privacy") return "Политика";
   if (x.indexOf("for/") === 0) return "Отрасль " + x.slice(4);
   if (x.indexOf("work/") === 0) return "Проект " + x.slice(5);
+  if (x.indexOf("services/") === 0) return "Услуга " + x.slice(9);
   return x;
 }
 function source(s) {
