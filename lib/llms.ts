@@ -1,5 +1,6 @@
 import { niches, nicheSlugs } from "./niches";
 import { services, serviceSlugs } from "./services";
+import { articles, articleSlugs } from "./articles";
 import { siteConfig, projects } from "./data";
 import { cases } from "./cases";
 import { translations } from "./translations";
@@ -50,6 +51,10 @@ export function llmsTxt(): string {
 
   lines.push("## Service pages with prices, timing and questions", "");
   for (const s of serviceSlugs) lines.push(`- [${services[s].text.en.name}](${urlOf("en", `services/${s}`)}): ${services[s].text.en.description}`);
+  lines.push("");
+
+  lines.push("## Articles", "");
+  for (const s of articleSlugs) if (articles[s].text.en) lines.push(`- [${articles[s].text.en.h1}](${urlOf("en", `blog/${s}`)}): ${articles[s].text.en.description}`);
   lines.push("");
 
   lines.push("## Work (case studies with live demos)", "");

@@ -19,6 +19,7 @@ import { testimonials } from "@/lib/testimonials";
 import { jsonLdFor } from "@/lib/seo";
 import { niches, nicheUi, nicheSlugs } from "@/lib/niches";
 import { services, serviceSlugs, serviceUi } from "@/lib/services";
+import { blogUi } from "@/lib/articles";
 
 type T = (typeof translations)[Lang];
 
@@ -340,6 +341,7 @@ function Footer({ lang, t }: { lang: Lang; t: T }) {
             <p className="for-label">{siteConfig.name}</p>
             <ul>
               <li><a href={`${pathFor(lang)}price/`}>{pricingText[lang].nav}</a></li>
+              {blogUi[lang] && <li><a href={`${pathFor(lang)}blog/`}>{blogUi[lang]!.name}</a></li>}
               <li><a href={`${pathFor(lang)}privacy/`}>{t.footer.privacy}</a></li>
               {siteConfig.whatsapp && <li><a href={waLink(lang)} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>}
               <li><a href={tgLink(lang)} target="_blank" rel="noopener noreferrer">Telegram</a></li>

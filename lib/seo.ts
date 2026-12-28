@@ -3,13 +3,15 @@ import { siteConfig, projects } from "./data";
 import { cases } from "./cases";
 import { niches } from "./niches";
 import { services } from "./services";
+import { articles, articleLangs, blogUi } from "./articles";
+import { shotOf } from "./demo-url";
 import { locales, defaultLang, ogLocale, pathFor, hreflangs, type Lang } from "./i18n";
 import { translations } from "./translations";
 import { homeText } from "./home-text";
 
 export const abs = (path: string) => new URL(path, siteConfig.url).toString();
 
-// "home", "privacy", "price", "work/<project id>", "for/<trade>" or "services/<service>"
+// "home", "privacy", "price", "work/<project id>", "for/<trade>", "services/<service>", "blog" or "blog/<article>"
 export type Page = string;
 const sub = (page: Page) => (page === "home" ? "" : `${page}/`);
 export const urlOf = (lang: Lang, page: Page) => abs(pathFor(lang) + sub(page));
@@ -37,13 +39,19 @@ function textFor(lang: Lang, page: Page) {
     const s = services[page.slice(9)]?.text[lang];
     if (s) return { ...tr.meta, title: fit(s.title, 65), description: fit(s.description, 160, true) };
   }
+  const b = page === "blog" ? blogUi[lang] : page.startsWith("blog/") ? articles[page.slice(5)]?.text[lang] : undefined;
+  if (b) return { ...tr.meta, title: fit(b.title, 65), description: fit(b.description, 160, true) };
   return tr.meta;
 }
 
+// Articles are written in some languages only.
+const langsOf = (page: Page): readonly Lang[] => (page === "blog" ? articleLangs() : page.startsWith("blog/") ? articleLangs(page.slice(5)) : locales);
+
 export function metadataFor(lang: Lang, page: Page = "home"): Metadata {
   const t = textFor(lang, page);
-  const languages = hreflangs(siteConfig.url, sub(page));
-  const image = page.startsWith("work/") ? abs(`/shots/${page.slice(5)}.webp`) : abs("/og.png");
+  const languages = hreflangs(siteConfig.url, sub(page), langsOf(page));
+  const shot = page.startsWith("work/") ? `/shots/${page.slice(5)}.webp` : page.startsWith("blog/") ? shotOf(articles[page.slice(5)].demo, lang) : "";
+  const image = abs(shot || "/og.png");
 
   return {
     metadataBase: new URL(siteConfig.url),
@@ -69,8 +77,8 @@ export function metadataFor(lang: Lang, page: Page = "home"): Metadata {
       title: t.title,
       description: t.description,
       locale: ogLocale[lang],
-      alternateLocale: locales.filter((l) => l !== lang).map((l) => ogLocale[l]),
-      images: [{ url: image, width: page.startsWith("work/") ? 1200 : 1200, height: page.startsWith("work/") ? 750 : 630, alt: t.ogAlt }],
+      alternateLocale: langsOf(page).filter((l) => l !== lang).map((l) => ogLocale[l]),
+      images: [{ url: image, width: 1200, height: shot ? 750 : 630, alt: t.ogAlt }],
     },
     twitter: { card: "summary_large_image", title: t.title, description: t.description, images: [image] },
   };
@@ -207,6 +215,36 @@ export function caseJsonLd(lang: Lang, id: string) {
 
 export const nicheJsonLd = (lang: Lang, slug: string) => offerJsonLd(lang, `for/${slug}`, niches[slug][lang]);
 export const serviceJsonLd = (lang: Lang, slug: string) => offerJsonLd(lang, `services/${slug}`, services[slug].text[lang]);
+
+export function articleJsonLd(lang: Lang, slug: string) {
+  const a = articles[slug], x = a.text[lang]!, url = urlOf(lang, `blog/${slug}`);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${url}#article`,
+        headline: x.h1,
+        description: x.description,
+        image: abs(shotOf(a.demo, lang)),
+        datePublished: a.date,
+        dateModified: a.date,
+        inLanguage: lang,
+        mainEntityOfPage: url,
+        author: { "@type": "Organization", "@id": ORG_ID, name: siteConfig.name, url: abs("/") },
+        publisher: { "@type": "Organization", "@id": ORG_ID, name: siteConfig.name, url: abs("/") },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: siteConfig.name, item: urlOf(lang, "home") },
+          { "@type": "ListItem", position: 2, name: blogUi[lang]!.name, item: urlOf(lang, "blog") },
+          { "@type": "ListItem", position: 3, name: x.h1, item: url },
+        ],
+      },
+    ],
+  };
+}
 
 function offerJsonLd(lang: Lang, page: Page, n: { name: string; h1: string; description: string; faq: { q: string; a: string }[] }) {
   const url = urlOf(lang, page);
