@@ -3,6 +3,7 @@ import { siteConfig, projects } from "./data";
 import { cases } from "./cases";
 import { translations } from "./translations";
 import { homeText } from "./home-text";
+import { clients, clientLine } from "./clients";
 import { urlOf, abs } from "./seo";
 
 // Plain-text summary for AI assistants and search crawlers (llms.txt convention). English; Russian pages are linked.
@@ -21,7 +22,12 @@ export function llmsTxt(): string {
   lines.push("- Problems it solves: customers cannot book or order online, a website that brings no enquiries, spreadsheets and paper instead of a system, tools that do not talk to each other, repetitive manual work, nobody to fix the IT");
   lines.push("- Pricing: indicative ranges and time frames are on the pricing page; a written estimate with a fixed scope is agreed before any work starts");
   lines.push("- How it works: the client describes the problem, scope and price are agreed in writing, working versions are shown every week, then launch and support");
-  lines.push("- Contract: signed before work starts, with the scope, the deadline, the price and the obligations of both sides; payment is 50% before work starts and 50% on delivery; projects take from 1 week; no lock-in, with documentation so the client is never tied to the studio");
+  lines.push("- Contract: signed before work starts, with the scope, the deadline, the price and the obligations of both sides; payment is 50% before work starts and 50% on delivery; projects take from 1 week");
+  lines.push("- Refund: if the studio is more than 3 days late against the date in the contract, the client gets the money back");
+  lines.push("- Ownership: the database and the bot belong to the client, who can ask for a copy of the database at any time; the code stays with the studio and is used under a licence");
+  lines.push("- After launch: hosting on the studio's server and support for a monthly fee, replies and repairs within 24 hours; without support the system stops or moves to the client's own server for a separate fee");
+  lines.push("- Contracting parties: a sole proprietorship in Kazakhstan for clients in Kazakhstan and the CIS, MoraAgency OÜ (Estonia) for international clients");
+  lines.push("- Clients include: " + Object.keys(clients).map((id) => clientLine(id, "en").replace(/\.$/, "")).join("; "));
   lines.push("- Stack: TypeScript, React, Next.js, Node.js, Python, FastAPI, PostgreSQL, Redis, Docker, Stripe, Telegram Bot API");
   lines.push("- Hosting: fast, reliable servers, kept online around the clock; the website and demos use no cookies and no third-party requests; visit statistics are the studio's own and keep no names or IP addresses");
   lines.push(`- Contact: ${siteConfig.whatsapp ? `WhatsApp +${siteConfig.whatsapp}, ` : ""}Telegram ${siteConfig.telegramBot}, ${siteConfig.email} (existing clients: ${siteConfig.supportEmail}), contact form at ${abs("/")}#contact`, "");
