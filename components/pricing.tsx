@@ -8,6 +8,9 @@ import { homeText } from "@/lib/home-text";
 import { moneyIn, offerText, priceRange, smallStep } from "@/lib/offer-text";
 import { pathFor, type Lang } from "@/lib/i18n";
 
+// Not from lib/services.ts: this component runs in the browser and would take all the texts with it.
+const serviceByNeed: Record<string, string> = { site: "websites", bot: "telegram-bots", booking: "online-booking", system: "crm" };
+
 type Region = "cis" | "intl";
 const DEFAULT_REGION: Record<Lang, Region> = { en: "intl", de: "intl", fr: "intl", sk: "intl", cs: "intl", ru: "cis", kk: "cis" };
 // Visitors from the EU see euros and dollars only: tenge and roubles tell them nothing.
@@ -75,7 +78,7 @@ export function Pricing({ lang }: { lang: Lang }) {
           {rows.map((it) => (
             <li key={it.id} className="pr-row">
               <div className="pr-main">
-                <h3>{t.items[it.id].title}</h3>
+                <h3>{serviceByNeed[it.id] ? <a href={`${pathFor(lang)}services/${serviceByNeed[it.id]}/`}>{t.items[it.id].title}</a> : t.items[it.id].title}</h3>
                 <p>{t.items[it.id].text}</p>
               </div>
               <div className="pr-meta">

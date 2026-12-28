@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { siteConfig, projects } from "./data";
 import { cases } from "./cases";
-import { niches, nicheUi } from "./niches";
+import { niches } from "./niches";
+import { services } from "./services";
 import { locales, defaultLang, ogLocale, pathFor, hreflangs, type Lang } from "./i18n";
 import { translations } from "./translations";
 import { homeText } from "./home-text";
 
 export const abs = (path: string) => new URL(path, siteConfig.url).toString();
 
-// "home", "privacy", "price" or "work/<project id>"
+// "home", "privacy", "price", "work/<project id>", "for/<trade>" or "services/<service>"
 export type Page = string;
 const sub = (page: Page) => (page === "home" ? "" : `${page}/`);
 export const urlOf = (lang: Lang, page: Page) => abs(pathFor(lang) + sub(page));
@@ -31,6 +32,10 @@ function textFor(lang: Lang, page: Page) {
   if (page.startsWith("for/")) {
     const n = niches[page.slice(4)]?.[lang];
     if (n) return { ...tr.meta, title: fit(n.title, 65), description: fit(n.description, 160, true) };
+  }
+  if (page.startsWith("services/")) {
+    const s = services[page.slice(9)]?.text[lang];
+    if (s) return { ...tr.meta, title: fit(s.title, 65), description: fit(s.description, 160, true) };
   }
   return tr.meta;
 }
@@ -79,6 +84,7 @@ const KNOWS_ABOUT = [
   "Business process automation",
   "System integrations",
   "Custom software development",
+  "CRM development",
   "ERP systems and internal tools",
   "B2B marketplaces",
   "IT support and hosting",
@@ -199,10 +205,11 @@ export function caseJsonLd(lang: Lang, id: string) {
   };
 }
 
-export function nicheJsonLd(lang: Lang, slug: string) {
-  const n = niches[slug][lang];
-  const ui = nicheUi[lang];
-  const url = urlOf(lang, `for/${slug}`);
+export const nicheJsonLd = (lang: Lang, slug: string) => offerJsonLd(lang, `for/${slug}`, niches[slug][lang]);
+export const serviceJsonLd = (lang: Lang, slug: string) => offerJsonLd(lang, `services/${slug}`, services[slug].text[lang]);
+
+function offerJsonLd(lang: Lang, page: Page, n: { name: string; h1: string; description: string; faq: { q: string; a: string }[] }) {
+  const url = urlOf(lang, page);
   return {
     "@context": "https://schema.org",
     "@graph": [

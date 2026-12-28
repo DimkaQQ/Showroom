@@ -80,38 +80,62 @@ DM "DEMO"
 
 ## 4. Заполнение профилей (копируйте и вставляйте)
 
-**Название везде:** Mirelli Studio · **Сайт:** https://mirelli.eu · **Почта:** info@mirelli.eu · **Основана:** 2023
+Регистрируйте с почтой `info@mirelli.eu`, если площадка просит рабочую почту. Логотип: `public/brand/avatar-512.png`, обложка LinkedIn: `public/brand/banner-linkedin-1584x396.png`. Имя владельца в текстах не пишем.
 
-**LinkedIn (страница компании)**
-- Слоган (до 120 знаков): `Websites, Telegram bots and custom software for businesses worldwide`
-- Отрасль: Software Development · Размер: 1 сотрудник (self-employed)
-- О нас: `Mirelli Studio builds websites that bring enquiries, Telegram bots, online booking and ordering, and simple business systems that replace Excel and phone calls. We work with businesses around the world, remotely. You talk directly to the founder and developer: scope and price are agreed in writing before work starts, and you see a working version every week. Twelve live demos built for real clients are open at mirelli.eu.`
-- Специализации: Web development, Telegram bots, Business automation, Booking systems, ERP, Integrations
+**Одинаково везде**
+- Название: `Mirelli Studio`
+- Сайт: `https://mirelli.eu`
+- Почта: `info@mirelli.eu`
+- WhatsApp и телефон: `+7 707 363 63 69`
+- Telegram: `@Mirelli_studio_bot`
+- Год основания: 2023
 
-**GitHub (организация `mirelli-studio` или личный профиль, README):**
+**Короткое описание EN (до 120 знаков):**
+`Websites, Telegram bots, CRM and online booking for business. Fixed price, contract, live demos.`
+
+**Короткое описание RU:**
+`Сайты, Telegram-боты, CRM и онлайн-запись для бизнеса. Твёрдая цена, договор, живые демо.`
+
+**О нас EN:**
 ```
-# Mirelli Studio
-Websites, Telegram bots and custom software for businesses worldwide.
-- Website: https://mirelli.eu
-- Live demos (sample data): https://mirelli.eu/#work
-- Contact: info@mirelli.eu
+Mirelli Studio builds websites that bring enquiries, Telegram bots, CRM and online booking. We design each system around the way your company works.
+
+You get the exact price in writing before work starts, and it is fixed in the contract. You pay in two parts: 50% before the start and 50% after delivery. If we are more than 3 days late against the contract, you get your money back.
+
+You can start small: a trial version with your name and prices in 1-2 weeks.
+
+Live demos on sample data are open at https://mirelli.eu. We work remotely with companies in any country.
 ```
-Закрепите репозитории, которые не стыдно показать, и добавьте в описание каждого ссылку на mirelli.eu.
 
-**Behance / Dribbble:** по одному проекту на каждое демо: скриншоты из `public/shots/*.webp`, описание = текст страницы проекта на сайте, ссылка на живое демо.
+**О нас RU:**
+```
+Mirelli Studio делает сайты, которые приводят заявки, Telegram-боты, CRM и онлайн-запись. Каждую систему проектируем под то, как работает ваша компания.
 
-**Clutch / GoodFirms / Upwork (агентство):**
-- Заголовок: `Websites, Telegram bots and custom software`
-- Описание: тот же текст «О нас», плюс «Typical project: from a few weeks. Written estimate before we start.»
-- Услуги: Web development, Mobile-first / PWA, Telegram bot development, Business automation, Integrations.
+Точную цену вы получаете письменно до начала работы, она стоит в договоре. Оплата в два этапа: 50% до начала и 50% после сдачи. Если опоздаем больше чем на 3 дня от срока в договоре, вернём деньги.
 
-**Google Business Profile:** тип «Бизнес с выездом/онлайн», категория `Software company` (+ `Website designer`), сайт, телефон не обязателен. Описание (до 750 знаков): текст «О нас» + список услуг.
+Можно начать с малого: пробная версия с вашим названием и ценами за 1-2 недели.
 
-**Product Hunt (BotFactory):** название `BotFactory`, слоган (до 60 знаков) `Build a Telegram bot visually, no code`, ссылка на демо.
+Живые демо на тестовых данных открыты на https://mirelli.eu. Работаем удалённо с компаниями из любой страны.
+```
 
-**Telegram-канал:** название `Mirelli Studio`, описание `Websites, bots and software for business. Cases, builds, honest numbers. Bot: @Mirelli_studio_bot`.
+**Услуги (со ссылками на страницы):**
+- Websites: https://mirelli.eu/services/websites/
+- Telegram bots: https://mirelli.eu/services/telegram-bots/
+- CRM: https://mirelli.eu/services/crm/
+- Online booking: https://mirelli.eu/services/online-booking/
 
-**X / Twitter:** bio `Websites, Telegram bots & custom software for businesses worldwide. Live demos ↓` + ссылка на сайт (баннер: `public/brand/banner-x-1500x500.png`).
+**Что выбрать в полях**
+- LinkedIn: отрасль Software Development, тип Privately held, размер честно по числу людей.
+- Clutch и GoodFirms: Custom Software Development, Web Development, CRM, Chatbot. Доли услуг примерно по вашим заказам.
+- Behance: один проект на одно демо, три первых: Servisio, BotFactory, DizelTrade. Картинки из `public/shots/`, в конце ссылка на страницу проекта на mirelli.eu.
+- 2ГИС: рубрика «Разработка сайтов» или «Разработка программного обеспечения», ссылка на https://mirelli.eu/ru/.
+- Google Business Profile: только если встречаетесь с клиентами лично, иначе профиль могут закрыть.
+
+**X / Twitter:** короткое описание EN и ссылка на сайт, обложка `public/brand/banner-x-1500x500.png`.
+
+**После регистрации** пришлите ссылки на профили: их нужно добавить в данные сайта для поисковиков (`sameAs` в `lib/seo.ts`), чтобы Google и ИИ-поиск связали профили со студией.
+
+**Про ссылки с систем клиентов.** Системы на поддоменах mirelli.eu не считаются независимым упоминанием, это наш же сайт. Работают отзывы на Clutch и в 2ГИС и ссылка с собственного сайта или Instagram клиента.
 
 ---
 

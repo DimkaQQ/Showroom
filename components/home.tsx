@@ -18,6 +18,7 @@ import { offerText, smallStep } from "@/lib/offer-text";
 import { testimonials } from "@/lib/testimonials";
 import { jsonLdFor } from "@/lib/seo";
 import { niches, nicheUi, nicheSlugs } from "@/lib/niches";
+import { services, serviceSlugs, serviceUi } from "@/lib/services";
 
 type T = (typeof translations)[Lang];
 
@@ -163,6 +164,9 @@ function Custom({ lang, t }: { lang: Lang; t: T }) {
         <div className="head">
           <h2 id="custom-h">{c.title}</h2>
           <p className="sub">{c.text}</p>
+          <ul className="pick" aria-label={serviceUi[lang].label}>
+            {serviceSlugs.map((s) => <li key={s}><a className="chip" href={`${pathFor(lang)}services/${s}/`}>{services[s].text[lang].name}</a></li>)}
+          </ul>
         </div>
         <ul className="caps">
           {c.list.map((x) => (
@@ -308,6 +312,14 @@ function Footer({ lang, t }: { lang: Lang; t: T }) {
     <footer className="foot">
       <div className="wrap">
         <div className="foot-cols">
+          <nav aria-label={serviceUi[lang].label}>
+            <p className="for-label">{serviceUi[lang].label}</p>
+            <ul>
+              {serviceSlugs.map((s) => (
+                <li key={s}><a href={`${pathFor(lang)}services/${s}/`}>{services[s].text[lang].name}</a></li>
+              ))}
+            </ul>
+          </nav>
           <nav aria-label={nicheUi[lang].others}>
             <p className="for-label">{nicheUi[lang].label}</p>
             <ul>
