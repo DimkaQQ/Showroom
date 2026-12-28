@@ -5,6 +5,7 @@ import { demoUrl, demoLang, shotOf } from "@/lib/demo-url";
 import { homeText } from "@/lib/home-text";
 import { niches, nicheUi } from "@/lib/niches";
 import { services, serviceSlugs, serviceUi } from "@/lib/services";
+import { articles, articleSlugs, blogUi } from "@/lib/articles";
 import { pathFor, type Lang } from "@/lib/i18n";
 import { translations } from "@/lib/translations";
 import { serviceJsonLd } from "@/lib/seo";
@@ -21,6 +22,7 @@ export function ServicePage({ lang, slug }: { lang: Lang; slug: string }) {
   const project = projects.findIndex((i) => i.id === s.demo), name = projects[project].name;
   // With our own picture on the page the button says which demo it opens.
   const demoLabel = `${s.picture ? `${name}: ${su.demo}` : ui.demo}${lang !== "en" && demoLang(lang, s.demo) === "en" ? ` (${o.demoEn})` : ""}`;
+  const read = articleSlugs.filter((a) => articles[a].service === slug && articles[a].text[lang]);
   const client = clientLine(s.demo, lang), result = results[s.demo]?.[lang];
 
   return (
@@ -89,6 +91,12 @@ export function ServicePage({ lang, slug }: { lang: Lang; slug: string }) {
         ))}
       </section>
 
+      {read.length > 0 && (
+        <section>
+          <h2>{blogUi[lang]!.name}</h2>
+          {read.map((a) => <p key={a}><a href={`${home}blog/${a}/`}>{articles[a].text[lang]!.h1}</a></p>)}
+        </section>
+      )}
       <section>
         <h2>{su.who}</h2>
         <ul className="pick">
